@@ -393,3 +393,54 @@
   25% { opacity: 1; }
   to { opacity: 0; transform: translateX(100%); }
 }
+
+/* Homepage playground */
+.playground-game {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  align-items: center;
+  margin-top: clamp(24px, 4vw, 56px);
+  border: 1px solid var(--line);
+}
+.playground-game img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 420px;
+  object-fit: cover;
+  object-position: 70% center;
+}
+.playground-copy {
+  padding: clamp(24px, 4vw, 64px);
+}
+.playground-copy h3 {
+  margin: 0;
+  font-size: clamp(28px, 3.7vw, 56px);
+  line-height: 1;
+}
+.playground-copy p {
+  margin: 16px 0 24px;
+  max-width: 34ch;
+}
+.playground-link {
+  display: inline-flex;
+  gap: 20px;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid currentColor;
+  padding: 8px 14px;
+  font-weight: 600;
+}
+.playground-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+.playground-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+@media (max-width: 700px) {
+  .playground-game { grid-template-columns: minmax(0, 1fr); }
+  .playground-game img { height: auto; aspect-ratio: 16 / 9; }
+}
