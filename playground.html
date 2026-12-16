@@ -18,7 +18,7 @@
   <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
   <script src="theme.js?v=5"></script>
   <link rel="stylesheet" href="portfolio.css?v=21">
-  <link rel="stylesheet" href="home.css?v=29">
+  <link rel="stylesheet" href="home.css?v=30">
   <link rel="stylesheet" href="pages.css?v=9">
   <script src="site.js?v=33" defer></script>
 </head>
@@ -54,7 +54,11 @@
           <p class="playground-type">3D parkour <span aria-hidden="true">·</span> v5.6</p>
           <h2 id="dimension-title">DIMENSION <span>Skyline Shift</span></h2>
           <p class="playground-description">Jump, dash, and shift between Solar and Eclipse in a rooftop time trial.</p>
-          <a class="playground-play" href="demos/dimension/" target="_blank" rel="noopener">Play DIMENSION<span class="sr-only"> (opens in a new tab)</span></a>
+          <p class="playground-credit">I created DIMENSION with help from AI.</p>
+          <div class="playground-actions">
+            <a class="playground-play" href="demos/dimension/" target="_blank" rel="noopener">Play DIMENSION<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="playground-watch" href="#gameplay-preview">Watch gameplay</a>
+          </div>
         </div>
       </article>
       <dl class="playground-details" aria-label="DIMENSION course details">
@@ -62,6 +66,16 @@
         <div><dt>Rooftops</dt><dd>14</dd></div>
         <div><dt>Worlds</dt><dd>Solar &amp; Eclipse</dd></div>
       </dl>
+    </section>
+    <section class="frame playground-preview" id="gameplay-preview" aria-labelledby="gameplay-preview-title">
+      <div>
+        <h2 id="gameplay-preview-title">Gameplay preview</h2>
+        <p id="gameplay-preview-description">See a rooftop jump in Solar, then a midair shift to Eclipse and a wall run.</p>
+      </div>
+      <video controls playsinline preload="none" width="960" height="540" poster="assets/dimension-gameplay.webp" aria-labelledby="gameplay-preview-title" aria-describedby="gameplay-preview-description">
+        <source src="assets/dimension-gameplay.mp4" type="video/mp4">
+        <a href="assets/dimension-gameplay.mp4">Watch the DIMENSION gameplay video</a>
+      </video>
     </section>
   </main>
   <footer class="site-footer home-footer">
