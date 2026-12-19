@@ -10,7 +10,7 @@
   function sync(video) {
     const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
     const base = video.dataset.previewBase;
-    video.poster = `${base}-${theme}.jpg`;
+    video.poster = video.dataset.previewPoster || `${base}-${theme}.jpg`;
     if (paused || document.hidden || !visible.has(video)) {
       video.pause();
       return;

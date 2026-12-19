@@ -10,9 +10,9 @@
   <script src="theme.js?v=5"></script>
   <link rel="stylesheet" href="portfolio.css?v=21">
   <link rel="stylesheet" href="home.css?v=27">
-  <link rel="stylesheet" href="pages.css?v=11">
+  <link rel="stylesheet" href="pages.css?v=12">
   <script src="site.js?v=34" defer></script>
-  <script src="project-showreel.js?v=2" defer></script>
+  <script src="project-showreel.js?v=3" defer></script>
 </head>
 <body id="top" class="case-page inner-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,17 +35,33 @@
     </div>
   </header>
   <main id="main">
-    <section class="frame case-intro">
+    <section class="frame case-intro case-showcase" aria-labelledby="case-title">
       <a class="line-link back" href="work.html#archive">All case studies<span class="arrow" aria-hidden="true">←</span></a>
-      <div class="case-intro-grid">
-        <div><span class="label">Healthcare · Multi-service platform · 2026</span><h1 data-reveal>Castor Health</h1></div>
-        <p class="lead">Designing a clearer healthcare experience that helps people find the right service based on their needs, rather than navigating complex healthcare departments.</p>
+      <div class="case-showcase-grid">
+        <div class="case-showcase-copy">
+          <span class="label">Healthcare platform · Company project · 2026</span>
+          <h1 id="case-title" data-reveal>Castor Health</h1>
+          <p class="lead">Help patients and caregivers find the right healthcare service by starting with the help they need.</p>
+          <p class="case-showcase-role"><strong>My role</strong> UI/UX Designer at Arijentek Solution</p>
+          <a class="pill fill" href="#journey">See the design approach<span class="arrow" aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="case-evidence case-evidence--castor-health">
+          <div class="case-evidence-stage">
+            <div class="case-evidence-image">
+              <img src="assets/screens/ca-finder.jpg" width="1504" height="943" alt="The Castor Health finder, with six options including Families / Patients for people who need care or support at home." fetchpriority="high" decoding="async">
+            </div>
+          </div>
+          <figcaption>The guided finder matches everyday needs to Castor’s services. <a href="assets/screens/ca-finder.jpg" target="_blank" rel="noopener">Full-size image<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
+        </figure>
       </div>
     </section>
-    <figure class="frame case-cover">
-      <div class="showreel-card"><video class="project-showreel" data-project-showreel data-showreel-light="assets/projects/previews/castor-health-light.mp4" data-showreel-dark="assets/projects/previews/castor-health-dark.mp4" data-poster-light="assets/projects/previews/castor-health-light.jpg" data-poster-dark="assets/projects/previews/castor-health-dark.jpg" width="1280" height="720" poster="assets/projects/previews/castor-health-light.jpg" controls muted playsinline preload="none" aria-label="Castor Health showreel"><source src="assets/projects/previews/castor-health-light.mp4" type="video/mp4"></video><a class="line-link showreel-download" data-showreel-download href="assets/projects/previews/castor-health-light.mp4" download>Download Castor Health showreel<span class="sr-only"> (MP4)</span></a></div>
-      <figcaption><span class="label">The question it answers</span><p>What kind of healthcare support do I need?</p></figcaption>
-    </figure>
+    <details class="frame case-reel">
+      <summary>Watch Castor Health showreel<span aria-hidden="true"></span></summary>
+      <figure class="case-cover">
+        <div class="showreel-card"><video class="project-showreel" data-project-showreel data-showreel-light="assets/projects/previews/castor-health-light.mp4" data-showreel-dark="assets/projects/previews/castor-health-dark.mp4" data-poster-light="assets/projects/previews/castor-health-light.jpg" data-poster-dark="assets/projects/previews/castor-health-dark.jpg" width="1280" height="720" poster="assets/projects/previews/castor-health-light.jpg" controls muted playsinline preload="none" aria-label="Castor Health showreel" aria-describedby="showreel-description"><source src="assets/projects/previews/castor-health-light.mp4" type="video/mp4"></video><a class="line-link showreel-download" data-showreel-download href="assets/projects/previews/castor-health-light.mp4" download>Download Castor Health showreel<span class="sr-only"> (MP4)</span></a></div>
+        <p class="sr-only" id="showreel-description">The reel shows Castor’s website and its healthcare service pages in desktop mockups.</p>
+      </figure>
+    </details>
     <div class="frame case-facts"><dl class="cs-meta" style="--cols:3">
       <div><dt class="label">Role</dt><dd>UI/UX Designer</dd></div>
       <div><dt class="label">Year</dt><dd>2026</dd></div>
@@ -90,10 +106,21 @@
       <li><span class="journey__dot">04</span><span class="journey__text"><span class="journey__t">Understand</span><span class="journey__q">How does it work?</span></span></li>
       <li><span class="journey__dot">05</span><span class="journey__text"><span class="journey__t">Act</span><span class="journey__q">What should they do next?</span></span></li>
     </ol>
-    <div class="decision-grid" role="group" aria-label="Finding home care">
-      <article><span class="label">Before · Service categories</span><h3 class="h3">Start with a department</h3><p>A caregiver looking for help at home has to choose between service names such as Home Care and Home Health before seeing what support is available.</p></article>
-      <article><span class="label">After · Guided finder</span><h3 class="h3">Start with a need</h3><p>The caregiver can pick “I need care or support at home” under Families / Patients. Care Services then explains the available options and how to enquire.</p><a class="line-link" href="#care-finder-screen">See the finder screen<span class="arrow" aria-hidden="true">↓</span></a></article>
-    </div>
+    <section class="finder-comparison" aria-labelledby="finder-comparison-title">
+      <h3 class="h3" id="finder-comparison-title">Finding care at home</h3>
+      <div class="decision-grid">
+        <article><span class="label">Before · Service categories</span><h4 class="h3">Start with a department</h4><p>A caregiver looking for help at home has to choose between service names such as Home Care and Home Health before seeing what support is available.</p></article>
+        <article><span class="label">After · Guided finder</span><h4 class="h3">Start with a need</h4><p>The caregiver can pick “I need care or support at home” under Families / Patients. Care Services then explains the available options and how to enquire.</p></article>
+      </div>
+        <figure class="case-evidence case-evidence--castor-health" id="care-finder-screen">
+          <div class="case-evidence-stage">
+            <div class="case-evidence-image">
+              <img src="assets/screens/ca-finder.jpg" width="1504" height="943" alt="The Castor Health finder, with six options including Families / Patients for people who need care or support at home." loading="lazy" decoding="async">
+            </div>
+          </div>
+          <figcaption>The Families / Patients option gives caregivers a direct route to care at home. <a href="assets/screens/ca-finder.jpg" target="_blank" rel="noopener">Full-size image<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
+        </figure>
+    </section>
   </div>
 </section>
 
@@ -117,45 +144,41 @@
     <div class="sec-head"><div class="sec-head__text">
       <span class="label">Screens</span>
       <h2 class="h2" id="screens">The website</h2>
-      <p class="lead">The need-first finder, the home page, the hero for each service, and the medical supplies shop.</p>
+      <p class="lead">The home page, the main service pages, and the medical supplies shop.</p>
     </div></div>
     
     
     <div class="shots">
       <figure class="shot shot--wide">
-        <img src="assets/screens/ca-home.jpg" alt="Home — One promise for the whole organisation, with every service named in the introduction." loading="lazy">
+        <img src="assets/screens/ca-home.jpg" width="1505" height="946" alt="Home — One promise for the whole organisation, with every service named in the introduction." loading="lazy">
         <figcaption><span class="label">Home</span> <span class="shot__note">One promise for the whole organisation, with every service named in the introduction.</span></figcaption>
       </figure>
-      <figure class="shot shot--std" id="care-finder-screen">
-        <img src="assets/screens/ca-finder.jpg" alt="Find the right care — “What are you looking for?” — six plain-language options route families, referral partners, shoppers, riders, job seekers and students." loading="lazy">
-        <figcaption><span class="label">Find the right care</span> <span class="shot__note">“What are you looking for?” — six plain-language options route families, referral partners, shoppers, riders, job seekers and students.</span></figcaption>
-      </figure>
       <figure class="shot shot--std">
-        <img src="assets/screens/ca-care.jpg" alt="Care Services — Home care, home health and specialist care, each one level down in the service bar." loading="lazy">
+        <img src="assets/screens/ca-care.jpg" width="1497" height="945" alt="Care Services — Home care, home health and specialist care, each one level down in the service bar." loading="lazy">
         <figcaption><span class="label">Care Services</span> <span class="shot__note">Home care, home health and specialist care, each one level down in the service bar.</span></figcaption>
       </figure>
       <figure class="shot shot--std">
-        <img src="assets/screens/ca-supplies.jpg" alt="Medical Equipment & Supplies — The e-commerce side of Castor, with shopping and B2B enquiries as the two actions." loading="lazy">
+        <img src="assets/screens/ca-supplies.jpg" width="1502" height="944" alt="Medical Equipment & Supplies — The e-commerce side of Castor, with shopping and B2B enquiries as the two actions." loading="lazy">
         <figcaption><span class="label">Medical Equipment & Supplies</span> <span class="shot__note">The e-commerce side of Castor, with shopping and B2B enquiries as the two actions.</span></figcaption>
       </figure>
       <figure class="shot shot--std">
-        <img src="assets/screens/ca-transport.jpg" alt="Medical Transportation — Booking a ride comes first, backed by three quick reassurances." loading="lazy">
+        <img src="assets/screens/ca-transport.jpg" width="1502" height="944" alt="Medical Transportation — Booking a ride comes first, backed by three quick reassurances." loading="lazy">
         <figcaption><span class="label">Medical Transportation</span> <span class="shot__note">Booking a ride comes first, backed by three quick reassurances.</span></figcaption>
       </figure>
       <figure class="shot shot--std">
-        <img src="assets/screens/ca-institute.jpg" alt="Health Institute — Training and certification, leading to the schedule and enrolment." loading="lazy">
+        <img src="assets/screens/ca-institute.jpg" width="1504" height="946" alt="Health Institute — Training and certification, leading to the schedule and enrolment." loading="lazy">
         <figcaption><span class="label">Health Institute</span> <span class="shot__note">Training and certification, leading to the schedule and enrolment.</span></figcaption>
       </figure>
       <figure class="shot shot--std">
-        <img src="assets/screens/ca-staffing.jpg" alt="Health Care Staffing — Staffing for facilities, with a way back to the main home page." loading="lazy">
+        <img src="assets/screens/ca-staffing.jpg" width="1502" height="945" alt="Health Care Staffing — Staffing for facilities, with a way back to the main home page." loading="lazy">
         <figcaption><span class="label">Health Care Staffing</span> <span class="shot__note">Staffing for facilities, with a way back to the main home page.</span></figcaption>
       </figure>
       <figure class="shot shot--std">
-        <img src="assets/screens/ca-equipment.jpg" alt="Equipment menu — Equipment grouped by need, with durable medical equipment split by location." loading="lazy">
+        <img src="assets/screens/ca-equipment.jpg" width="1494" height="922" alt="Equipment menu — Equipment grouped by need, with durable medical equipment split by location." loading="lazy">
         <figcaption><span class="label">Equipment menu</span> <span class="shot__note">Equipment grouped by need, with durable medical equipment split by location.</span></figcaption>
       </figure>
       <figure class="shot shot--std">
-        <img src="assets/screens/ca-shop.jpg" alt="Shop — Search, a cart, twelve categories, and product cards with billing codes and stock status." loading="lazy">
+        <img src="assets/screens/ca-shop.jpg" width="1497" height="947" alt="Shop — Search, a cart, twelve categories, and product cards with billing codes and stock status." loading="lazy">
         <figcaption><span class="label">Shop</span> <span class="shot__note">Search, a cart, twelve categories, and product cards with billing codes and stock status.</span></figcaption>
       </figure>
     </div>

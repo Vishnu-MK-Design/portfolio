@@ -330,7 +330,7 @@
   .home-page::after { display: none; }
   .home-page .hero::before { background: var(--bg); }
   [data-theme="light"] .hero h1 { filter: none; }
-  [data-theme="dark"] .hero-artwork::after { filter: brightness(.5) contrast(1.12); }
+  [data-theme="dark"] .hero-artwork::after { filter: brightness(1.18); }
   .hero-grid {
     grid-template-rows: auto auto;
     gap: clamp(16px, 4vw, 28px);

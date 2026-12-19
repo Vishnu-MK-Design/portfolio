@@ -10,8 +10,8 @@
   <script src="theme.js?v=5"></script>
   <link rel="stylesheet" href="portfolio.css?v=21">
   <link rel="stylesheet" href="home.css?v=27">
-  <link rel="stylesheet" href="pages.css?v=11">
-  <script src="project-showreel.js?v=2" defer></script>
+  <link rel="stylesheet" href="pages.css?v=12">
+  <script src="project-showreel.js?v=3" defer></script>
   <script src="site.js?v=34" defer></script>
 </head>
 <body id="top" class="case-page inner-page">
@@ -35,18 +35,33 @@
     </div>
   </header>
   <main id="main">
-    <section class="frame case-intro">
+    <section class="frame case-intro case-showcase" aria-labelledby="case-title">
       <a class="line-link back" href="work.html#archive">All case studies<span class="arrow" aria-hidden="true">←</span></a>
-      <div class="case-intro-grid">
-        <div><span class="label">Product design · School administration · 2026</span><h1 data-reveal>Bellora</h1></div>
-        <div><p class="lead">A class-centred school workspace linking attendance, timetables, teacher allocation, fees, family updates, and student performance.</p><a class="pill fill" href="demos/bellora/index.html">Try the demo<span class="arrow" aria-hidden="true">↗</span></a></div>
+      <div class="case-showcase-grid">
+        <div class="case-showcase-copy">
+          <span class="label">School administration · Independent concept · 2026</span>
+          <h1 id="case-title" data-reveal>Bellora</h1>
+          <p class="lead">Help school staff take attendance and manage schedules without losing track of the class, date, or role they’re working in.</p>
+          <p class="case-showcase-role"><strong>My role</strong> Product direction, UI/UX and visual identity</p>
+          <a class="pill fill" href="demos/bellora/index.html">Try the demo<span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="case-evidence case-evidence--bellora">
+          <div class="case-evidence-stage">
+            <div class="case-evidence-image">
+              <img src="assets/projects/bellora/attendance.png" width="1270" height="714" alt="The Bellora attendance register for Class 6-A, with a class selector, attendance totals, and Present, Absent, and Late controls." fetchpriority="high" decoding="async">
+            </div>
+          </div>
+          <figcaption>Class context stays visible while staff mark the attendance register. <a href="assets/projects/bellora/attendance.png" target="_blank" rel="noopener">Full-size image<span class="sr-only"> (opens in a new tab)</span></a></figcaption>
+        </figure>
       </div>
     </section>
-    <figure class="frame case-cover">
-      <div class="showreel-card"><video class="project-showreel" data-project-showreel data-showreel-light="assets/projects/previews/bellora-light.mp4" data-showreel-dark="assets/projects/previews/bellora-dark.mp4" data-poster-light="assets/projects/previews/bellora-light.jpg" data-poster-dark="assets/projects/previews/bellora-dark.jpg" width="1280" height="720" poster="assets/projects/previews/bellora-light.jpg" controls muted playsinline preload="none" aria-label="Bellora showreel" aria-describedby="showreel-description"><source src="assets/projects/previews/bellora-light.mp4" type="video/mp4"></video><a class="line-link showreel-download" data-showreel-download href="assets/projects/previews/bellora-light.mp4" download>Download Bellora showreel<span class="sr-only"> (MP4)</span></a></div>
-      <p class="sr-only" id="showreel-description">The reel presents three Bellora screens: the school overview, the class attendance register, and the dated weekly timetable.</p>
-      <figcaption><span class="label">Design question</span><p>How can staff manage the school day while keeping the right class, date, and role in view?</p></figcaption>
-    </figure>
+    <details class="frame case-reel">
+      <summary>Watch Bellora showreel<span aria-hidden="true"></span></summary>
+      <figure class="case-cover">
+        <div class="showreel-card"><video class="project-showreel" data-project-showreel data-showreel-light="assets/projects/previews/bellora-light.mp4" data-showreel-dark="assets/projects/previews/bellora-dark.mp4" data-poster-light="assets/projects/previews/bellora-light.jpg" data-poster-dark="assets/projects/previews/bellora-dark.jpg" width="1280" height="720" poster="assets/projects/previews/bellora-light.jpg" controls muted playsinline preload="none" aria-label="Bellora showreel" aria-describedby="showreel-description"><source src="assets/projects/previews/bellora-light.mp4" type="video/mp4"></video><a class="line-link showreel-download" data-showreel-download href="assets/projects/previews/bellora-light.mp4" download>Download Bellora showreel<span class="sr-only"> (MP4)</span></a></div>
+        <p class="sr-only" id="showreel-description">The reel presents three Bellora screens: the school overview, the class attendance register, and the dated weekly timetable.</p>
+      </figure>
+    </details>
     <div class="frame case-facts"><dl class="cs-meta" style="--cols:3">
       <div><dt class="label">Project</dt><dd>Independent product concept</dd></div>
       <div><dt class="label">Role</dt><dd>Product direction, UI/UX and visual identity</dd></div>

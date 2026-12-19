@@ -37,6 +37,14 @@
   };
 
   video.addEventListener('play', () => { if (pending) pending.playing = true; });
+
+  const reel = video.closest('details');
+  reel?.addEventListener('toggle', () => {
+    if (reel.open) return;
+    if (pending) pending.playing = false;
+    video.pause();
+  });
+
   syncTheme();
   new MutationObserver(syncTheme).observe(document.documentElement, {
     attributes: true,
