@@ -1,4 +1,5 @@
 const video = document.querySelector('#vplus-showreel');
+const download = document.querySelector('[data-showreel-download]');
 const choices = [...document.querySelectorAll('[data-reel-theme]')];
 
 let activeTheme = 'dark';
@@ -10,6 +11,8 @@ function showTheme(theme) {
     activeTheme = theme;
     video.poster = `showreel/vplus-${theme}.webp`;
     video.src = `showreel/vplus-${theme}.mp4?v=2`;
+    download.href = video.src;
+    video.preload = wasPlaying || position > 0 ? 'metadata' : 'none';
     video.load();
     if (position > 0) video.currentTime = position;
     if (wasPlaying) video.play().catch(() => {});

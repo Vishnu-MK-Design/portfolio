@@ -4,7 +4,7 @@
   if (!video) return;
 
   const source = video.querySelector('source');
-  const download = video.querySelector('a');
+  const download = video.closest('.showreel-card').querySelector('[data-showreel-download]');
   let activeTheme;
   let pending;
   let metadataListener;
@@ -26,6 +26,7 @@
     pending = { position, playing };
     video.pause();
     source.src = src;
+    video.preload = playing || position > 0 ? 'metadata' : 'none';
     video.addEventListener('loadedmetadata', () => {
       const resume = pending;
       pending = null;
