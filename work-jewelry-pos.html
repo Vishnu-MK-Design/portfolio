@@ -10,8 +10,9 @@
   <script src="theme.js?v=5"></script>
   <link rel="stylesheet" href="portfolio.css?v=21">
   <link rel="stylesheet" href="home.css?v=27">
-  <link rel="stylesheet" href="pages.css?v=10">
+  <link rel="stylesheet" href="pages.css?v=13">
   <script src="site.js?v=34" defer></script>
+  <script src="project-showreel.js?v=4" defer></script>
 </head>
 <body id="top" class="case-page inner-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -34,18 +35,29 @@
     </div>
   </header>
   <main id="main">
-    <section class="frame case-intro">
+    <section class="frame case-intro case-showcase" aria-labelledby="case-title">
       <a class="line-link back" href="work.html#archive">All case studies<span class="arrow" aria-hidden="true">←</span></a>
-      <div class="case-intro-grid">
-        <div><span class="label">SaaS · Product website · 2026</span><h1 data-reveal>Jewelry POS</h1></div>
-        <p class="lead">Designing a focused product experience that makes a complex jewelry POS system easier to understand, compare and purchase.</p>
+      <div class="case-showcase-grid">
+        <div class="case-showcase-copy">
+          <span class="label">SaaS · Product website · 2026</span>
+          <h1 id="case-title" data-reveal>Jewelry POS</h1>
+          <p class="lead">Designing a focused product experience that makes a complex jewelry POS system easier to understand, compare and purchase.</p>
+          <div class="project-site-links"><a class="line-link" href="work-gemora360.html">Explore the separate Gemora360 POS app design</a></div>
+        </div>
+        <figure class="case-hero-reel" id="showreel">
+          <video class="project-showreel" data-project-showreel
+            poster="assets/projects/covers/jewelry-pos.svg" width="1280" height="720" preload="none"
+            controls muted playsinline aria-label="Jewelry POS showreel" aria-describedby="showreel-description">
+            <source src="assets/projects/previews/jewelry-pos-showreel.mp4" type="video/mp4">
+          </video>
+          <p class="sr-only" id="showreel-description">The Assay website, core POS product page, pricing, and checkout.</p>
+          <figcaption>
+            <div id="reel-caption"><span class="label">The question it answers</span><p>Is this the right POS system for my jewelry business?</p></div>
+            <a class="line-link" data-showreel-download href="assets/projects/previews/jewelry-pos-showreel.mp4" download>Download video<span class="sr-only"> for Jewelry POS (MP4)</span></a>
+          </figcaption>
+        </figure>
       </div>
-      <div class="project-site-links"><a class="line-link" href="work-gemora360.html">Explore the separate Gemora360 POS app design</a></div>
     </section>
-    <figure class="frame case-cover">
-      <img class="mockup-cover" src="assets/projects/covers/jewelry-pos.svg" width="1280" height="720" alt="Browser mockup of the Assay Jewelry POS product website" fetchpriority="high">
-      <figcaption><span class="label">The question it answers</span><p>Is this the right POS system for my jewelry business?</p></figcaption>
-    </figure>
     <div class="frame case-facts"><dl class="cs-meta" style="--cols:3">
       <div><dt class="label">Role</dt><dd>UI/UX Designer</dd></div>
       <div><dt class="label">Year</dt><dd>2026</dd></div>

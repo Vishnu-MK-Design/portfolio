@@ -1,53 +1,56 @@
-/* Keep case-study reels in step with the portfolio theme. */
+/* Start the visible hero reel muted and keep its media in step with the portfolio theme. */
 (() => {
-  const video = document.querySelector('[data-project-showreel][data-showreel-light][data-showreel-dark]');
-  if (!video) return;
+  const reel = document.querySelector('.case-hero-reel');
+  const video = reel?.querySelector('[data-project-showreel]');
+  const source = video?.querySelector('source');
+  if (!source) return;
 
-  const source = video.querySelector('source');
-  const download = video.closest('.showreel-card').querySelector('[data-showreel-download]');
-  let activeTheme;
-  let pending;
-  let metadataListener;
+  const download = reel.querySelector('[data-showreel-download]');
+  const choices = reel.querySelectorAll('[data-reel-theme]');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const portfolioTheme = () => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  let restorePosition = 0;
 
-  const syncTheme = () => {
-    const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-    if (theme === activeTheme) return;
-    activeTheme = theme;
+  const setMedia = (theme) => {
+    for (const button of choices) {
+      button.setAttribute('aria-pressed', String(button.dataset.reelTheme === theme));
+    }
 
-    const src = video.dataset[theme === 'dark' ? 'showreelDark' : 'showreelLight'];
-    video.poster = video.dataset[theme === 'dark' ? 'posterDark' : 'posterLight'];
-    if (download) download.href = src;
-    if (source.getAttribute('src') === src) return;
+    const isDark = theme === 'dark';
+    const src = isDark ? video.dataset.showreelDark : video.dataset.showreelLight;
+    if (!src || source.getAttribute('src') === src) return;
 
-    const position = pending?.position ?? video.currentTime;
-    const playing = pending?.playing ?? (!video.paused && !video.ended);
-    metadataListener?.abort();
-    metadataListener = new AbortController();
-    pending = { position, playing };
-    video.pause();
+    const wasPlaying = !video.paused && !video.ended;
+    restorePosition = restorePosition || video.currentTime;
+    video.poster = isDark ? video.dataset.posterDark : video.dataset.posterLight;
     source.src = src;
-    video.preload = playing || position > 0 ? 'metadata' : 'none';
-    video.addEventListener('loadedmetadata', () => {
-      const resume = pending;
-      pending = null;
-      if (resume.position > 0) video.currentTime = Math.min(resume.position, video.duration);
-      if (resume.playing) video.play().catch(() => {});
-    }, { once: true, signal: metadataListener.signal });
+    download.href = src;
+    video.preload = wasPlaying || restorePosition > 0 ? 'metadata' : 'none';
     video.load();
+    if (wasPlaying) video.play().catch(() => {});
   };
 
-  video.addEventListener('play', () => { if (pending) pending.playing = true; });
-
-  const reel = video.closest('details');
-  reel?.addEventListener('toggle', () => {
-    if (reel.open) return;
-    if (pending) pending.playing = false;
-    video.pause();
+  video.addEventListener('loadedmetadata', () => {
+    if (restorePosition > 0) {
+      video.currentTime = Math.min(restorePosition, video.duration);
+      restorePosition = 0;
+    }
   });
+  setMedia(portfolioTheme());
+  if (video.hasAttribute('data-showreel-dark')) {
+    new MutationObserver(() => setMedia(portfolioTheme())).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
+  }
 
-  syncTheme();
-  new MutationObserver(syncTheme).observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['data-theme']
-  });
+  for (const button of choices) {
+    button.addEventListener('click', () => setMedia(button.dataset.reelTheme));
+  }
+  const reelSwitch = reel.querySelector('.reel-switch');
+  if (reelSwitch) reelSwitch.hidden = false;
+
+  video.muted = true;
+  if (!motion.matches) video.play().catch(() => {});
+  motion.addEventListener('change', () => { if (motion.matches) video.pause(); });
 })();

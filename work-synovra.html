@@ -10,9 +10,9 @@
   <script src="theme.js?v=5"></script>
   <link rel="stylesheet" href="portfolio.css?v=21">
   <link rel="stylesheet" href="home.css?v=27">
-  <link rel="stylesheet" href="pages.css?v=11">
+  <link rel="stylesheet" href="pages.css?v=13">
   <script src="site.js?v=34" defer></script>
-  <script src="project-showreel.js?v=2" defer></script>
+  <script src="project-showreel.js?v=4" defer></script>
 </head>
 <body id="top" class="case-page inner-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,17 +35,29 @@
     </div>
   </header>
   <main id="main">
-    <section class="frame case-intro">
+    <section class="frame case-intro case-showcase" aria-labelledby="case-title">
       <a class="line-link back" href="work.html#archive">All case studies<span class="arrow" aria-hidden="true">←</span></a>
-      <div class="case-intro-grid">
-        <div><span class="label">Sustainability · Storytelling website · 2026</span><h1 data-reveal>Synovra</h1></div>
-        <p class="lead">Turning a technical battery-revival process into a visual story that makes the lifecycle easier to understand and more engaging.</p>
+      <div class="case-showcase-grid">
+        <div class="case-showcase-copy">
+          <span class="label">Sustainability · Storytelling website · 2026</span>
+          <h1 id="case-title" data-reveal>Synovra</h1>
+          <p class="lead">Turning a technical battery-revival process into a visual story that makes the lifecycle easier to understand and more engaging.</p>
+        </div>
+        <figure class="case-hero-reel" id="showreel">
+          <video class="project-showreel" data-project-showreel
+            data-showreel-light="assets/projects/previews/synovra-light.mp4" data-showreel-dark="assets/projects/previews/synovra-dark.mp4"
+            data-poster-light="assets/projects/previews/synovra-light.jpg" data-poster-dark="assets/projects/previews/synovra-dark.jpg"
+            poster="assets/projects/previews/synovra-light.jpg" width="1280" height="720" preload="none"
+            controls muted playsinline aria-label="Synovra showreel" aria-describedby="reel-caption">
+            <source src="assets/projects/previews/synovra-light.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <div id="reel-caption"><span class="label">The question it answers</span><p>What happens to a battery after it reaches the end of its life?</p></div>
+            <a class="line-link" data-showreel-download href="assets/projects/previews/synovra-light.mp4" download>Download video<span class="sr-only"> for Synovra (MP4)</span></a>
+          </figcaption>
+        </figure>
       </div>
     </section>
-    <figure class="frame case-cover">
-      <div class="showreel-card"><video class="project-showreel" data-project-showreel data-showreel-light="assets/projects/previews/synovra-light.mp4" data-showreel-dark="assets/projects/previews/synovra-dark.mp4" data-poster-light="assets/projects/previews/synovra-light.jpg" data-poster-dark="assets/projects/previews/synovra-dark.jpg" width="1280" height="720" poster="assets/projects/previews/synovra-light.jpg" controls muted playsinline preload="none" aria-label="Synovra showreel"><source src="assets/projects/previews/synovra-light.mp4" type="video/mp4"></video><a class="line-link showreel-download" data-showreel-download href="assets/projects/previews/synovra-light.mp4" download>Download Synovra showreel<span class="sr-only"> (MP4)</span></a></div>
-      <figcaption><span class="label">The question it answers</span><p>What happens to a battery after it reaches the end of its life?</p></figcaption>
-    </figure>
     <div class="frame case-facts"><dl class="cs-meta" style="--cols:3">
       <div><dt class="label">Role</dt><dd>UI/UX Designer</dd></div>
       <div><dt class="label">Year</dt><dd>2026</dd></div>

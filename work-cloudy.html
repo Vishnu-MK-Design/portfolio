@@ -10,8 +10,9 @@
   <script src="theme.js?v=5"></script>
   <link rel="stylesheet" href="portfolio.css?v=21">
   <link rel="stylesheet" href="home.css?v=27">
-  <link rel="stylesheet" href="pages.css?v=9">
+  <link rel="stylesheet" href="pages.css?v=13">
   <script src="site.js?v=34" defer></script>
+  <script src="project-showreel.js?v=4" defer></script>
 </head>
 <body id="top" class="case-page inner-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,16 +36,28 @@
   </header>
   <main id="main">
 
-      <section class="frame case-intro">
-        <a class="line-link back" href="work.html">All case studies<span class="arrow" aria-hidden="true">←</span></a>
-        <div class="case-intro-grid">
-          <div><span class="label">Case study 05 · 2024</span><h1 data-reveal>Cloudy</h1></div>
+    <section class="frame case-intro case-showcase" aria-labelledby="case-title">
+      <a class="line-link back" href="work.html">All case studies<span class="arrow" aria-hidden="true">←</span></a>
+      <div class="case-showcase-grid">
+        <div class="case-showcase-copy">
+          <span class="label">Case study 05 · 2024</span>
+          <h1 id="case-title" data-reveal>Cloudy</h1>
           <p class="lead">Designing a streaming and cloud gaming app around the moment viewers struggle with most: finding something worth watching.</p>
         </div>
-      </section>
-      <figure class="frame case-cover">
-        <img class="mockup-cover" src="assets/projects/covers/cloudy.webp" width="1280" height="720" alt="Phone mockup of the Cloudy app showing a streamer profile and game categories" fetchpriority="high"><figcaption><span class="label">The question it answers</span><p>How do I find a streamer worth watching — and a community worth joining?</p></figcaption>
-      </figure>
+        <figure class="case-hero-reel" id="showreel">
+          <video class="project-showreel" data-project-showreel
+            poster="assets/projects/covers/cloudy.webp" width="1280" height="720" preload="none"
+            controls muted playsinline aria-label="Cloudy showreel" aria-describedby="showreel-description">
+            <source src="assets/projects/previews/cloudy-showreel.mp4" type="video/mp4">
+          </video>
+          <p class="sr-only" id="showreel-description">The mockup, discovery hub, live streaming and community screens, and the flow for going live.</p>
+          <figcaption>
+            <div id="reel-caption"><span class="label">The question it answers</span><p>How do I find a streamer worth watching — and a community worth joining?</p></div>
+            <a class="line-link" data-showreel-download href="assets/projects/previews/cloudy-showreel.mp4" download>Download video<span class="sr-only"> for Cloudy (MP4)</span></a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
       <div class="frame case-facts"><dl class="cs-meta" style="--cols:3">
       <div><dt class="label">Role</dt><dd>UI/UX Designer</dd></div>
       <div><dt class="label">Year</dt><dd>2024</dd></div>

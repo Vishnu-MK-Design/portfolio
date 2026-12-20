@@ -10,9 +10,9 @@
   <script src="theme.js?v=5"></script>
   <link rel="stylesheet" href="portfolio.css?v=21">
   <link rel="stylesheet" href="home.css?v=27">
-  <link rel="stylesheet" href="pages.css?v=11">
+  <link rel="stylesheet" href="pages.css?v=13">
   <script src="site.js?v=34" defer></script>
-  <script src="project-showreel.js?v=2" defer></script>
+  <script src="project-showreel.js?v=4" defer></script>
 </head>
 <body id="top" class="case-page inner-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,11 +35,30 @@
     </div>
   </header>
   <main id="main">
-    <section class="frame case-intro"><a class="line-link back" href="work.html#archive">All case studies</a>
-      <div class="case-intro-grid"><div><span class="label">POS application · Jewelry retail · 2026</span><h1 data-reveal>Gemora360 POS App</h1></div><p class="lead">A jewelry retail workspace for the tasks inside the store: sales, inventory, customers and reporting.</p></div>
-      <div class="project-site-links"><a class="line-link" href="work-jewelry-pos.html">Explore the separate Jewelry POS sales website</a></div>
+    <section class="frame case-intro case-showcase" aria-labelledby="case-title">
+      <a class="line-link back" href="work.html#archive">All case studies<span class="arrow" aria-hidden="true">←</span></a>
+      <div class="case-showcase-grid">
+        <div class="case-showcase-copy">
+          <span class="label">POS application · Jewelry retail · 2026</span>
+          <h1 id="case-title" data-reveal>Gemora360 POS App</h1>
+          <p class="lead">A jewelry retail workspace for the tasks inside the store: sales, inventory, customers and reporting.</p>
+          <div class="project-site-links"><a class="line-link" href="work-jewelry-pos.html">Explore the separate Jewelry POS sales website</a></div>
+        </div>
+        <figure class="case-hero-reel" id="showreel">
+          <video class="project-showreel" data-project-showreel
+            data-showreel-light="assets/projects/previews/gemora360-light.mp4" data-showreel-dark="assets/projects/previews/gemora360-dark.mp4"
+            data-poster-light="assets/projects/previews/gemora360-light.jpg" data-poster-dark="assets/projects/previews/gemora360-dark.jpg"
+            poster="assets/projects/previews/gemora360-light.jpg" width="1280" height="720" preload="none"
+            controls muted playsinline aria-label="Gemora360 POS App showreel" aria-describedby="reel-caption">
+            <source src="assets/projects/previews/gemora360-light.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <div id="reel-caption"><span class="label">Application mockup</span><p>The Gemora360 POS application interface in light and dark presentations.</p></div>
+            <a class="line-link" data-showreel-download href="assets/projects/previews/gemora360-light.mp4" download>Download video<span class="sr-only"> for Gemora360 POS App (MP4)</span></a>
+          </figcaption>
+        </figure>
+      </div>
     </section>
-    <figure class="frame case-cover"><div class="showreel-card"><video class="project-showreel" data-project-showreel data-showreel-light="assets/projects/previews/gemora360-light.mp4" data-showreel-dark="assets/projects/previews/gemora360-dark.mp4" data-poster-light="assets/projects/previews/gemora360-light.jpg" data-poster-dark="assets/projects/previews/gemora360-dark.jpg" width="1280" height="720" poster="assets/projects/previews/gemora360-light.jpg" controls muted playsinline preload="none" aria-label="Gemora360 POS App showreel"><source src="assets/projects/previews/gemora360-light.mp4" type="video/mp4"></video><a class="line-link showreel-download" data-showreel-download href="assets/projects/previews/gemora360-light.mp4" download>Download Gemora360 POS App showreel<span class="sr-only"> (MP4)</span></a></div><figcaption><span class="label">Application mockup</span><p>The Gemora360 POS application interface in light and dark presentations.</p></figcaption></figure>
     <div class="frame case-facts"><dl class="cs-meta" style="--cols:3"><div><dt class="label">Role</dt><dd>UI/UX Designer</dd></div><div><dt class="label">Project</dt><dd>Jewelry retail POS application</dd></div><div><dt class="label">Deliverable</dt><dd>Application interface design</dd></div><div><dt class="label">Year</dt><dd>2026</dd></div><div><dt class="label">Focus</dt><dd>Dashboard · POS · Customer workspace · Reports</dd></div><div><dt class="label">Presentation</dt><dd>Light and dark interfaces</dd></div></dl></div>
 <div class="frame case-layout"><nav class="case-nav" aria-label="Case study sections"><span class="label">In this case study</span><div><a href="#overview">Overview</a><a href="#problem">Design focus</a><a href="#journey">Key flows</a><a href="#decisions">Decisions</a><a href="#screens">Selected views</a><a href="#summary">Summary</a></div></nav><div class="case-body"><section class="cs-section section-first" aria-labelledby="overview"><span class="label">Overview</span><h2 id="overview">A workspace for <span class="heading-muted">the working day.</span></h2><div class="prose"><p>Gemora360 is a jewelry retail POS application design. The interface brings the sales terminal, stock information, customer records and store reporting into one connected workspace. My role in this project is UI/UX design, with the application interface presented through the mockup video and selected views below.</p><p>The audience changes with the task. A salesperson needs a clear route into a transaction; a store manager needs an overview of activity; a person maintaining stock needs item-level information. The interface gives these activities a shared home without putting every tool on the dashboard.</p><p>This is a separate project from the <a class="line-link" href="work-jewelry-pos.html">Jewelry POS sales website</a>. That website explains the product and its plans; this case study covers the workspace used inside the store.</p></div></section>
 <section class="cs-section" aria-labelledby="problem"><span class="label">Design focus</span><h2 id="problem">Many daily tasks. <span class="heading-muted">One clear starting point.</span></h2><div class="prose"><p>The central design challenge is balancing a dense retail workspace with a clear next action. The dashboard needs to help someone orient themselves, while the detailed work belongs in focused modules.</p></div><ol class="numbered"><li><div><strong>Separate overview from execution</strong><span>Business indicators and workspace shortcuts sit at the overview level. Detailed sales, customer and stock tasks have their own destinations.</span></div></li><li><div><strong>Keep the operational context visible</strong><span>The navigation, store context and active section provide a stable frame as the content changes between modules.</span></div></li><li><div><strong>Make dense information easier to scan</strong><span>Cards, tables, labels and status treatments give different kinds of information their own visual hierarchy.</span></div></li></ol></section>

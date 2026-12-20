@@ -10,8 +10,9 @@
   <script src="theme.js?v=5"></script>
   <link rel="stylesheet" href="portfolio.css?v=21">
   <link rel="stylesheet" href="home.css?v=27">
-  <link rel="stylesheet" href="pages.css?v=9">
+  <link rel="stylesheet" href="pages.css?v=13">
   <script src="site.js?v=34" defer></script>
+  <script src="project-showreel.js?v=4" defer></script>
 </head>
 <body id="top" class="case-page inner-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,16 +36,28 @@
   </header>
   <main id="main">
 
-      <section class="frame case-intro">
-        <a class="line-link back" href="work.html">All case studies<span class="arrow" aria-hidden="true">←</span></a>
-        <div class="case-intro-grid">
-          <div><span class="label">Case study 08 · 2024</span><h1 data-reveal>Social Media Posters</h1></div>
+    <section class="frame case-intro case-showcase" aria-labelledby="case-title">
+      <a class="line-link back" href="work.html">All case studies<span class="arrow" aria-hidden="true">←</span></a>
+      <div class="case-showcase-grid">
+        <div class="case-showcase-copy">
+          <span class="label">Case study 08 · 2024</span>
+          <h1 id="case-title" data-reveal>Social Media Posters</h1>
           <p class="lead">Concept social posts that borrow each brand’s own visual language — and keep the product the hero.</p>
         </div>
-      </section>
-      <figure class="frame case-cover">
-        <img class="mockup-cover" src="assets/projects/covers/social-posters.webp" width="1280" height="720" alt="Presentation mockup of the ROG Carnyx social campaign graphics" fetchpriority="high"><figcaption><span class="label">The question it answers</span><p>Would this stop someone mid-scroll?</p></figcaption>
-      </figure>
+        <figure class="case-hero-reel" id="showreel">
+          <video class="project-showreel" data-project-showreel
+            poster="assets/projects/covers/social-posters.webp" width="1280" height="720" preload="none"
+            controls muted playsinline aria-label="Social Media Posters showreel" aria-describedby="showreel-description">
+            <source src="assets/projects/previews/social-posters-showreel.mp4" type="video/mp4">
+          </video>
+          <p class="sr-only" id="showreel-description">The Nothing Phone (2), Apple Vision Pro, ROG Carnyx, and Xbox controller concepts.</p>
+          <figcaption>
+            <div id="reel-caption"><span class="label">The question it answers</span><p>Would this stop someone mid-scroll?</p></div>
+            <a class="line-link" data-showreel-download href="assets/projects/previews/social-posters-showreel.mp4" download>Download video<span class="sr-only"> for Social Media Posters (MP4)</span></a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
       <div class="frame case-facts"><dl class="cs-meta" style="--cols:3">
       <div><dt class="label">Role</dt><dd>Visual designer</dd></div>
       <div><dt class="label">Year</dt><dd>2024</dd></div>

@@ -125,10 +125,36 @@
 .case-showcase-role { margin-top: 20px; color: var(--muted); }
 .case-showcase-role strong { display: block; margin-bottom: 2px; font-size: 13px; color: var(--ink); }
 .case-showcase .pill { margin-top: 20px; }
+.case-showcase .project-site-links .pill { margin-top: 0; }
 
-.case-page .case-evidence { --evidence-accent: #637dbe; margin: 0; min-width: 0; }
-.case-page .case-evidence--castor-health { --evidence-accent: #378578; }
-.case-page .case-evidence--orbit { --evidence-accent: #37558c; }
+.case-hero-reel { min-width: 0; margin: 0; }
+.case-hero-reel video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #111317;
+  box-shadow: 0 12px 40px rgb(0 0 0 / .14);
+}
+.case-hero-reel video:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.case-hero-reel figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 18px;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.case-hero-reel figcaption > div { flex: 1 1 26ch; }
+.case-hero-reel figcaption .label { margin-bottom: 2px; }
+.case-hero-reel figcaption .line-link { flex: none; color: var(--ink); }
+.case-hero-reel figcaption .line-link:hover { color: var(--accent); }
+
+.case-page .case-evidence { --evidence-accent: #378578; margin: 0; min-width: 0; }
 .case-evidence-stage {
   display: grid;
   place-items: center;
@@ -159,22 +185,6 @@
 }
 .case-evidence figcaption a { color: var(--ink); padding-block: 12px; text-decoration: underline; text-underline-offset: 3px; }
 .case-evidence figcaption a:hover { color: var(--accent); }
-.case-reel { border-block: 1px solid var(--line); margin-bottom: clamp(24px, 3vw, 42px); }
-.case-reel summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 52px;
-  list-style: none;
-  font-weight: 650;
-  cursor: pointer;
-}
-.case-reel summary::-webkit-details-marker { display: none; }
-.case-reel summary:hover { color: var(--accent); }
-.case-reel summary span::before { content: "+"; font-size: 21px; font-weight: 450; }
-.case-reel[open] summary span::before { content: "−"; }
-.case-reel .case-cover { margin: 4px 0 18px; }
 
 .finder-comparison { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .78fr); align-items: start; gap: 18px 24px; margin-top: 32px; }
 .finder-comparison > h3 { grid-column: 1 / -1; letter-spacing: -.045em; }
@@ -182,30 +192,7 @@
 .finder-comparison .decision-grid h4 { margin-block: 8px; letter-spacing: -.035em; }
 .case-page .case-body .finder-comparison .case-evidence { margin: 0; }
 .finder-comparison .case-evidence--castor-health .case-evidence-image { max-width: 270px; }
-.case-page .case-cover img { border-radius: 20px; }
-.case-page.vplus-case .case-cover .mockup-cover { aspect-ratio: 16 / 9; }
-.case-page .case-cover figcaption { padding-top: 24px; }
-.showreel-card {
-  display: grid;
-  place-items: center;
-  gap: 12px;
-  padding: clamp(20px, 4vw, 64px);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: color-mix(in srgb, var(--panel) 68%, var(--bg));
-}
-.case-page .showreel-card .project-showreel,
-.vplus-showreel .showreel-card video {
-  width: min(100%, 1040px);
-  height: auto;
-  margin-inline: auto;
-  aspect-ratio: 16 / 9;
-  border-radius: 12px;
-  box-shadow: 0 16px 48px rgb(0 0 0 / .12);
-  cursor: pointer;
-}
 .resume-link { margin-top: 10px; }
-.showreel-card video:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
 .case-page :is(.cs-meta, .v-facts .context) { gap: 16px; border: 0; }
 .case-page :is(.cs-meta > div, .v-facts .context > div) { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: color-mix(in srgb,var(--panel) 40%,transparent); }
 .case-page .case-layout { grid-template-columns: minmax(140px,.23fr) minmax(0,1fr); gap: 6%; padding-block: clamp(80px,9vw,140px); }
@@ -261,20 +248,7 @@
   .case-showcase-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .case-showcase .lead { margin-top: 12px; }
   .case-showcase-role, .case-showcase .pill { margin-top: 14px; }
-  .case-evidence--bellora .case-evidence-image { aspect-ratio: 850 / 600; }
-  .case-evidence--bellora .case-evidence-image img {
-    position: absolute;
-    width: 149.41%;
-    max-width: none;
-    inset: -16.33% auto auto -10.35%;
-  }
-  .case-evidence--orbit .case-evidence-image { aspect-ratio: 600 / 290; }
-  .case-evidence--orbit .case-evidence-image img {
-    position: absolute;
-    width: 185.83%;
-    max-width: none;
-    inset: -18.62% auto auto -43.33%;
-  }
+  .case-showcase .project-site-links { margin-top: 16px; }
   .finder-comparison { grid-template-columns: minmax(0, 1fr); }
   .work-page #case-studies { grid-template-columns: minmax(0,1fr); }
   .about-page .about-intro h1 { max-width: none; }
