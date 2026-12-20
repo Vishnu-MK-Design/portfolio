@@ -10,8 +10,8 @@
   <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
   <script src="theme.js?v=5"></script>
   <link rel="stylesheet" href="portfolio.css?v=21">
-  <link rel="stylesheet" href="home.css?v=32">
-  <script src="site.js?v=34" defer></script>
+  <link rel="stylesheet" href="home.css?v=33">
+  <script src="site.js?v=35" defer></script>
   <script src="home-motion.js?v=2" defer></script>
 </head>
 <body id="top" class="home-page">
@@ -43,7 +43,7 @@
       <div class="hero-grid">
         <div class="hero-lead">
           <p class="label hero-role">UI/UX Designer</p>
-          <p class="hero-statement">Thoughtful design. <span class="heading-muted">Everyday clarity.</span></p>
+          <p class="hero-statement"><span>Thoughtful design.</span> <span class="heading-muted">Everyday clarity.</span></p>
           <p class="hero-description">I turn complex flows into clear, intuitive experiences for apps, dashboards and the web.</p>
           <a class="pill fill hero-work-link" href="#work">View selected work<span class="arrow" aria-hidden="true">↓</span></a>
           <div class="hero-details">
@@ -59,8 +59,8 @@
 
     <section class="frame band home-work" id="work" aria-labelledby="work-title">
       <div class="home-section-heading">
-        <div class="section-title"><span class="label">2024–2026</span><h2 id="work-title">Selected <span class="heading-muted">work.</span></h2></div>
-        <a class="line-link" href="work.html">Explore all work<span class="arrow" aria-hidden="true">↗</span></a>
+        <div class="section-title"><span class="label" data-home-reveal>2024–2026</span><h2 id="work-title">Selected <span class="heading-muted">work.</span></h2></div>
+        <a class="line-link" href="work.html" data-home-reveal>Explore all work<span class="arrow" aria-hidden="true">↗</span></a>
       </div>
       <div class="home-work-grid">
         <a class="project home-work-card" href="work-castor-health.html">
@@ -88,18 +88,18 @@
     </section>
 
     <section class="frame band home-about" id="about" aria-labelledby="about-title">
-      <h2 class="label" id="about-title">About me</h2>
+      <h2 class="label" id="about-title" data-home-reveal>About me</h2>
       <div>
-        <p class="about-statement" data-reveal>I'm Vishnu MK, a UI/UX designer with a background in IT and graphic design. I design interfaces that help people find what they need and know what to do next.</p>
+        <p class="about-statement" data-reveal data-home-reveal>I'm Vishnu MK, a UI/UX designer with a background in IT and graphic design. I design interfaces that help people find what they need and know what to do next.</p>
         <p class="lead">My work spans healthcare platforms, dashboards, desktop apps and websites. I work with developers to carry design decisions through to implementation.</p>
-        <a class="line-link" href="about.html">More about me<span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="line-link" href="about.html" data-home-reveal>More about me<span class="arrow" aria-hidden="true">↗</span></a>
       </div>
     </section>
 
     <section class="frame band capability-section" id="services" aria-labelledby="capabilities-title">
       <div class="home-section-heading">
         <div class="section-title"><h2 id="capabilities-title">What <span class="heading-muted">I do.</span></h2></div>
-        <a class="line-link" href="skills.html">Skills &amp; tools <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="line-link" href="skills.html" data-home-reveal>Skills &amp; tools <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
       <div class="service-list">
         <a class="service-row" href="work.html#product">
@@ -129,9 +129,9 @@
     <section class="frame band home-playground" id="playground" aria-labelledby="playground-title">
       <div class="playground-heading">
         <div class="section-title"><h2 id="playground-title">Playground<span class="heading-muted">.</span></h2></div>
-        <a class="line-link playground-index-link" href="playground.html">Explore Playground</a>
+        <a class="line-link playground-index-link" href="playground.html" data-home-reveal>Explore Playground</a>
       </div>
-      <article class="playground-feature" aria-labelledby="dimension-title">
+      <article class="playground-feature" aria-labelledby="dimension-title" data-home-reveal>
         <img class="playground-art" src="dimension-eclipse.webp" width="1152" height="648" alt="Kestrel vaulting over a neon city under an eclipse" loading="lazy" decoding="async">
         <div class="playground-copy">
           <p class="playground-type">3D parkour <span aria-hidden="true">·</span> v5.6</p>
@@ -145,9 +145,9 @@
 
     <section class="frame band home-process" id="approach" aria-labelledby="approach-title">
       <div class="process-intro">
-        <div class="section-title"><span class="label">How I work</span><h2 id="approach-title">Good questions.<br><span class="heading-muted">Better design.</span></h2></div>
-        <div class="process-tracker" aria-hidden="true"><span class="process-current">01</span><div class="process-track"><span></span></div></div>
-        <a class="line-link" href="about.html#process">More about my process <span class="arrow" aria-hidden="true">↗</span></a>
+        <div class="section-title"><span class="label" data-home-reveal>How I work</span><h2 id="approach-title">Good questions.<br><span class="heading-muted">Better design.</span></h2></div>
+        <div class="process-tracker" aria-hidden="true" data-home-reveal><span class="process-current">01</span><div class="process-track"><span></span></div></div>
+        <a class="line-link" href="about.html#process" data-home-reveal>More about my process <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
       <ol class="process-steps" aria-label="Design process">
         <li class="is-active"><span class="label">01 / Discover</span><h3>Start with<br>the right questions.</h3><p>Understand the people, their goals and the context before designing a solution.</p><span class="process-output">Requirements &amp; context</span></li>
@@ -171,7 +171,7 @@
         <nav aria-label="Footer pages"><a href="index.html">Home</a><a href="work.html">Work</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="playground.html">Playground</a><a href="contact.html">Contact</a></nav>
         <nav aria-label="Social profiles"><a href="https://www.linkedin.com/in/vishnu-mk-a056a72b9/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/vishnu_mk" target="_blank" rel="noopener">Behance</a><a href="https://www.instagram.com/vishmk_design/" target="_blank" rel="noopener">Instagram</a></nav>
       </div>
-      <div class="footer-wordmark" aria-hidden="true"><span>VISHNU MK<b>.</b></span></div>
+      <div class="footer-wordmark" aria-hidden="true" data-home-reveal><span>VISHNU MK<b>.</b></span></div>
       <div class="footer-end"><span>© <span data-year>2026</span> Vishnu MK · Pollachi, Tamil Nadu</span><a class="line-link" href="#top">Back to top<span class="arrow" aria-hidden="true">↑</span></a></div>
     </div>
   </footer>

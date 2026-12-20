@@ -140,9 +140,8 @@
       });
     }, {threshold:.08, rootMargin:'0px 0px -6% 0px'});
     masks.forEach(({heading}) => observer.observe(heading));
-    document.querySelectorAll('.home-work-card, .service-row, .process-steps li, .home-about .lead, .footer-cta, .inner-page .project, .inner-page .portrait, .inner-page .principle-grid article, .inner-page .career li, .inner-page .discipline, .inner-page .ai-matrix article, .inner-page .tool-stack .tool, .inner-page .contact-email, .inner-page .contact-details > div, .inner-page .case-cover, .inner-page .case-body figure, .inner-page .next-case').forEach((element, index) => {
+    document.querySelectorAll('[data-home-reveal], .home-work-card, .service-row, .process-steps li, .home-about .lead, .footer-cta, .inner-page .project, .inner-page .portrait, .inner-page .principle-grid article, .inner-page .career li, .inner-page .discipline, .inner-page .ai-matrix article, .inner-page .tool-stack .tool, .inner-page .contact-email, .inner-page .contact-details > div, .inner-page .case-cover, .inner-page .case-body figure, .inner-page .next-case').forEach(element => {
       element.classList.add('section-reveal');
-      element.style.setProperty('--enter-delay', element.classList.contains('home-work-card') ? (index % 2) * 100 + 'ms' : '0ms');
       observer.observe(element);
     });
     let frame = 0;
