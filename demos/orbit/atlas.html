@@ -6,18 +6,18 @@
   <meta name="theme-color" content="#080a10">
   <meta name="description" content="Explore ORBIT's connected infrastructure atlas and trace a simulated payment incident.">
   <link rel="icon" type="image/svg+xml" href="./orbit-mark.svg">
-  <title>ORBIT — Everything connected.</title>
+  <title>ORBIT — Everything connected.</title><script>function openLegacyRoute(){if(/^#\/(overview|graph|services|incidents|case-study)(\/|$)/.test(location.hash))location.replace('./app.html'+location.hash)}openLegacyRoute();addEventListener('hashchange',openLegacyRoute)</script>
   <script type="module" crossorigin src="./assets/index-DYv5sZ33.js"></script>
   <script type="module" crossorigin src="./assets/atlas-model-6WKwsUsN.js"></script>
-  <script type="module" crossorigin src="./assets/atlas-portfolio.js"></script>
+  <script type="module" crossorigin src="./assets/atlas-B8CpYrgF.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/atlas-BXxTxI0t.css">
 </head>
 <body><noscript><style>.story-controls,.workspace-tabs,.service-browser,.chain,.trace-actions,.trace-status{display:none!important}</style></noscript>
   <a class="skip-link" href="#take-control">Skip the visual story</a>
   <header class="atlas-header">
-    <a class="brand" href="#system" aria-label="ORBIT home"><img src="./orbit-mark.svg" alt="" width="32" height="32"><span>ORBIT</span></a>
+    <a class="brand" href="./" aria-label="ORBIT home"><img src="./orbit-mark.svg" alt="" width="32" height="32"><span>ORBIT</span></a>
     <nav aria-label="Main navigation"><a href="#system">Signal Atlas</a><a href="#workspace">Workspace</a><a href="#services">Services</a><a href="#recovery">Recovery</a></nav>
-    <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="#system">Signal Atlas</a><a href="#workspace">Workspace</a><a href="#services">Services</a><a href="#recovery">Recovery</a><a href="#take-control">About</a></nav></details><a class="button small" href="#dependencies">Trace a request <span aria-hidden="true">↗</span></a>
+    <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="#system">Signal Atlas</a><a href="#workspace">Workspace</a><a href="#services">Services</a><a href="#recovery">Recovery</a><a href="#take-control">About</a></nav></details><a class="button small" href="./app.html#/overview">Open demo <span aria-hidden="true">↗</span></a>
   </header>
   <main id="main">
     <div id="story" class="atlas-story">
@@ -68,7 +68,7 @@
             <div><span>Error rate</span><strong id="incident-error-rate">12.4%</strong></div>
             <p id="incident-summary" class="sr-only" role="status"></p>
           </div>
-          <a class="button primary" href="#recovery">See recovery <span aria-hidden="true">↗</span></a>
+          <a class="button primary" href="./app.html#/incidents">Investigate in the demo <span aria-hidden="true">↗</span></a>
         </div>
       </section>
       <div class="story-controls" id="story-controls">
@@ -80,7 +80,7 @@
     <section id="workspace" class="workspace-section" aria-labelledby="workspace-title">
       <div class="section-heading centered-heading">
         <div><p class="section-tag">Product walkthrough</p><h2 id="workspace-title">Inside the <span>workspace.</span></h2></div>
-        <p>Browse four views of the fictional Northstar workspace.</p>
+        <p>Preview a view, then open it in the working demo.</p>
       </div>
       <div class="workspace-tabs" role="tablist" aria-label="Explore the workspace">
         <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-workspace="overview">Overview</button>
@@ -88,11 +88,11 @@
         <button role="tab" id="tab-services" aria-controls="panel-services" aria-selected="false" tabindex="-1" data-workspace="services">Services</button>
         <button role="tab" id="tab-incidents" aria-controls="panel-incidents" aria-selected="false" tabindex="-1" data-workspace="incidents">Incidents</button>
       </div>
-      <div class="workspace-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0" ><div class="product-frame"><div class="product-frame-bar"><span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span><span> NORTHSTAR / OVERVIEW</span><span>WORKSPACE PREVIEW</span></div><img src="./product/overview-desktop.jpg" alt="ORBIT Overview showing service health and the active payment incident" width="1265" height="712" loading="lazy"></div><div class="product-description"><div><h3>Orient before you act.</h3><p>System health, open incidents and the services that need attention.</p></div></div></div>
-      <div class="workspace-panel" id="panel-graph" role="tabpanel" aria-labelledby="tab-graph" tabindex="0" hidden><div class="product-frame"><div class="product-frame-bar"><span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span><span> NORTHSTAR / GRAPH</span><span>WORKSPACE PREVIEW</span></div><img src="./product/graph-desktop.jpg" alt="ORBIT System Graph with connected services and inspection controls" width="1265" height="712" loading="lazy"></div><div class="product-description"><div><h3>See the relationships.</h3><p>Trace dependency direction and inspect the services along a request.</p></div></div></div>
-      <div class="workspace-panel" id="panel-services" role="tabpanel" aria-labelledby="tab-services" tabindex="0" hidden><div class="product-frame"><div class="product-frame-bar"><span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span><span> NORTHSTAR / SERVICES</span><span>WORKSPACE PREVIEW</span></div><img src="./product/services-desktop.jpg" alt="ORBIT Services view with service metrics and filters" width="1265" height="712" loading="lazy"></div><div class="product-description"><div><h3>Know what changed.</h3><p>Inspect latency, errors, ownership and deployment context for each service.</p></div></div></div>
-      <div class="workspace-panel" id="panel-incidents" role="tabpanel" aria-labelledby="tab-incidents" tabindex="0" hidden><div class="product-frame"><div class="product-frame-bar"><span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span><span> NORTHSTAR / INCIDENTS</span><span>WORKSPACE PREVIEW</span></div><img src="./product/incident-desktop.jpg" alt="ORBIT incident workspace with evidence and recovery controls" width="1265" height="712" loading="lazy"></div><div class="product-description"><div><h3>Work the full incident.</h3><p>Inspect evidence, acknowledge, simulate rollback, then verify recovery.</p></div></div></div>
-      <noscript><p>JavaScript enables switching between workspace previews.</p></noscript>
+      <div class="workspace-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0" ><div class="product-frame"><div class="product-frame-bar"><span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span><span> NORTHSTAR / OVERVIEW</span><span>WORKING DEMO</span></div><img src="./product/overview-desktop.jpg" alt="ORBIT Overview showing service health and the active payment incident" width="1265" height="712" loading="lazy"></div><div class="product-description"><div><h3>Orient before you act.</h3><p>System health, open incidents and the services that need attention.</p></div><a class="button" href="./app.html#/overview">Open Overview <span aria-hidden="true">↗</span></a></div></div>
+      <div class="workspace-panel" id="panel-graph" role="tabpanel" aria-labelledby="tab-graph" tabindex="0" hidden><div class="product-frame"><div class="product-frame-bar"><span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span><span> NORTHSTAR / GRAPH</span><span>WORKING DEMO</span></div><img src="./product/graph-desktop.jpg" alt="ORBIT System Graph with connected services and inspection controls" width="1265" height="712" loading="lazy"></div><div class="product-description"><div><h3>See the relationships.</h3><p>Trace dependency direction and inspect the services along a request.</p></div><a class="button" href="./app.html#/graph">Open System Graph <span aria-hidden="true">↗</span></a></div></div>
+      <div class="workspace-panel" id="panel-services" role="tabpanel" aria-labelledby="tab-services" tabindex="0" hidden><div class="product-frame"><div class="product-frame-bar"><span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span><span> NORTHSTAR / SERVICES</span><span>WORKING DEMO</span></div><img src="./product/services-desktop.jpg" alt="ORBIT Services view with service metrics and filters" width="1265" height="712" loading="lazy"></div><div class="product-description"><div><h3>Know what changed.</h3><p>Inspect latency, errors, ownership and deployment context for each service.</p></div><a class="button" href="./app.html#/services">Open Services <span aria-hidden="true">↗</span></a></div></div>
+      <div class="workspace-panel" id="panel-incidents" role="tabpanel" aria-labelledby="tab-incidents" tabindex="0" hidden><div class="product-frame"><div class="product-frame-bar"><span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span><span> NORTHSTAR / INCIDENTS</span><span>WORKING DEMO</span></div><img src="./product/incident-desktop.jpg" alt="ORBIT incident workspace with evidence and recovery controls" width="1265" height="712" loading="lazy"></div><div class="product-description"><div><h3>Work the full incident.</h3><p>Inspect evidence, acknowledge, simulate rollback, then verify recovery.</p></div><a class="button" href="./app.html#/incidents">Open Incidents <span aria-hidden="true">↗</span></a></div></div>
+      <noscript><p>Explore the working app: <a href="./app.html#/overview">Overview</a> · <a href="./app.html#/graph">System Graph</a> · <a href="./app.html#/services">Services</a> · <a href="./app.html#/incidents">Incidents</a>.</p></noscript>
     </section>
     <section id="services" class="service-section" aria-labelledby="services-title">
       <div class="section-heading">
@@ -102,9 +102,9 @@
       <div class="service-categories" id="service-categories" role="group" aria-label="Filter services by type"></div>
       <div class="service-explorer">
         <div class="service-browser"><label for="service-select">Choose a service</label><div class="service-picker"><select id="service-select"><option value="payment">Payment API</option></select><button class="button" id="inspect-service">Inspect service ↗</button></div><p id="service-count" role="status">18 services in the sample environment</p></div>
-        <article class="service-summary" aria-labelledby="service-name"><p class="eyebrow" id="service-type">API / COMMERCE</p><h3 id="service-name">Payment API</h3><p id="service-description">Processes checkout payments through a fictional payment provider.</p><dl id="service-summary-facts"></dl></article>
+        <article class="service-summary" aria-labelledby="service-name"><p class="eyebrow" id="service-type">API / COMMERCE</p><h3 id="service-name">Payment API</h3><p id="service-description">Processes checkout payments through a fictional payment provider.</p><dl id="service-summary-facts"></dl><a id="service-open" class="text-link" href="./app.html#/services/payment">Explore this service in the demo ↗</a></article>
       </div>
-      <details class="relationships"><summary>How the checkout services connect <span aria-hidden="true">+</span></summary><p>Customer Portal submits checkout to Orders API. Orders API requests payment from Payment API. Payment API processes payments through the fictional Payment Provider.</p><p>The provider remains healthy in this scenario. The regression is in Payment API after deployment v4.8.2.</p><a href="#dependencies">Follow the checkout request ↗</a></details>
+      <details class="relationships"><summary>How the checkout services connect <span aria-hidden="true">+</span></summary><p>Customer Portal submits checkout to Orders API. Orders API requests payment from Payment API. Payment API processes payments through the fictional Payment Provider.</p><p>The provider remains healthy in this scenario. The regression is in Payment API after deployment v4.8.2.</p><a href="./app.html#/graph">Explore all relationships in the demo ↗</a></details>
     </section>
     <section id="recovery" class="recovery-section" aria-labelledby="recovery-title">
       <div class="recovery-heading centered-heading">
@@ -118,33 +118,34 @@
           <li><span class="step-index">02</span><div><h3>Act with context.</h3><p>Acknowledge the incident, then simulate restoring the previous payment configuration.</p></div></li>
           <li><span class="step-index">03</span><div><h3>Verify the way back.</h3><p>Review recovered service metrics before resolving. The timeline preserves the complete investigation.</p></div></li></ol>
       </div>
+      <a class="button section-action" href="./app.html#/incidents">Work through the incident ↗</a>
     </section>
     <section id="take-control" class="take-control" aria-labelledby="control-title">
       <div class="closing-grid">
         <div class="closing-heading">
-          <p class="section-tag">Signal Atlas</p>
-          <h2 id="control-title">Explore the <span>network.</span></h2>
+          <p class="section-tag">Interactive demo</p>
+          <h2 id="control-title">Run the <span>investigation.</span></h2>
         </div>
         <div>
-          <p>Choose a service to inspect its role in the Northstar network.</p>
-          <a class="button primary" href="#services">Browse services <span aria-hidden="true">↗</span></a>
+          <p>Start with the payment incident and take it through to recovery.</p>
+          <a class="button primary" href="./app.html#/incidents">Open demo <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="demo-boundary">
         <strong>Real interactions.<br>Fictional infrastructure.</strong>
-        <p>An interactive website built around a fictional network. The service metrics, incident and recovery are illustrative.</p>
+        <p>A personal portfolio project that runs in your browser. Monitoring, analysis and rollback are simulated. Demo progress stays in this browser.</p>
       </div>
-      <noscript><p>The story and chapter links remain available. JavaScript enables the interactive atlas.</p></noscript>
+      <noscript><p>The story and demo links remain available. JavaScript enables the interactive atlas and working demo.</p></noscript>
     </section>
   </main>
-  <aside class="inspector" id="inspector" aria-labelledby="inspector-title" hidden><div class="inspector-top"><span class="eyebrow">SERVICE INSPECTOR</span><button id="close-inspector" aria-label="Close service details">×</button></div><h2 id="inspector-title" tabindex="-1">Payment API</h2><p id="inspector-description"></p><dl id="inspector-facts"></dl></aside>
+  <aside class="inspector" id="inspector" aria-labelledby="inspector-title" hidden><div class="inspector-top"><span class="eyebrow">SERVICE INSPECTOR</span><button id="close-inspector" aria-label="Close service details">×</button></div><h2 id="inspector-title" tabindex="-1">Payment API</h2><p id="inspector-description"></p><dl id="inspector-facts"></dl><a class="text-link" id="inspector-link" href="./app.html#/services/payment">Open service in demo ↗</a></aside>
   <footer class="atlas-footer">
     <div class="footer-main">
-      <a class="footer-wordmark" href="#system" aria-label="ORBIT home"><img src="./orbit-mark.svg" alt="" width="32" height="32"><span>ORBIT</span></a>
+      <a class="footer-wordmark" href="./" aria-label="ORBIT home"><img src="./orbit-mark.svg" alt="" width="32" height="32"><span>ORBIT</span></a>
       <nav aria-label="Footer navigation"><a href="#system">Signal Atlas</a><a href="#workspace">Workspace</a><a href="#services">Services</a><a href="#recovery">Recovery</a></nav>
       <a class="button footer-return" href="#system">Back to the system ↑</a>
     </div>
-    <div class="footer-bottom"><span>Fictional infrastructure concept</span><a href="../../work-orbit.html">Portfolio case study ↗</a></div>
+    <div class="footer-bottom"><span>Fictional infrastructure demo</span><a href="./app.html#/case-study">Project notes ↗</a></div>
   </footer>
   <div class="sr-only" role="status" id="atlas-announcer" aria-live="polite"></div>
 </body>
