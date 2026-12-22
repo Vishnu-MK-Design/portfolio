@@ -1,31 +1,44 @@
 <!DOCTYPE html>
-<html lang="en" class="ld">
+<html lang="en" class="show-all">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vishnu MK | UI/UX, Branding &amp; AI Designer in Pollachi, India</title>
   <meta name="description" content="Vishnu MK designs clear digital products, bold brand identities and AI-made video, motion and websites. UI/UX designer based in Pollachi, Tamil Nadu.">
   <meta name="theme-color" content="#0b0b0b">
+  <link rel="canonical" href="https://vishnu-mk-design.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vishnu MK">
+  <meta property="og:url" content="https://vishnu-mk-design.github.io/portfolio/">
   <meta property="og:title" content="Vishnu MK | UI/UX, Branding &amp; AI Designer in Pollachi, India">
   <meta property="og:description" content="Vishnu MK designs clear digital products, bold brand identities and AI-made video, motion and websites. UI/UX designer based in Pollachi, Tamil Nadu.">
-  <meta property="og:image" content="https://vishnu-mk-design.github.io/portfolio/assets/me/portrait.jpg">
+  <meta property="og:image" content="https://vishnu-mk-design.github.io/portfolio/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Vishnu MK", "url": "https://vishnu-mk-design.github.io/portfolio/", "image": "https://vishnu-mk-design.github.io/portfolio/assets/me/portrait.jpg", "jobTitle": "UI/UX, brand and AI designer", "email": "mailto:vishnu46mk@gmail.com", "worksFor": {"@type": "Organization", "name": "Arijentek Solution"}, "address": {"@type": "PostalAddress", "addressLocality": "Pollachi", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}, "sameAs": ["https://www.linkedin.com/in/vishnu-mk-a056a72b9/", "https://www.behance.net/vishnu_mk", "https://www.instagram.com/vishmk_design/"]}</script>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/me/hero-white.webp">
-  <link rel="stylesheet" href="style.css?v=e7a5f15d">
-  <link rel="stylesheet" href="pages.css?v=e7a5f15d">
+  <link rel="stylesheet" href="style.css?v=8cf15ad6">
+  <link rel="stylesheet" href="pages.css?v=8cf15ad6">
   <script>
-    (function(){var d=document.documentElement,inside=false;
-      try{inside=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
-      if(inside||matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.remove('ld');}
+    /* html.show-all = everything visible. It is the default without JavaScript, and comes back if the scripts cannot start. */
+    (function(){var c=document.documentElement.classList,skip=false;
+      c.remove('show-all');
+      try{skip=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+      try{if(sessionStorage.getItem('vmk-in'))skip=true;sessionStorage.setItem('vmk-in','1');}catch(e){}
+      if(!skip&&!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('ld');
       window.__ldr=new Promise(function(r){window.__ldrDone=r;});
-      if(!d.classList.contains('ld'))window.__ldrDone();
+      if(!c.contains('ld'))window.__ldrDone();
+      var all=function(){c.remove('ld');c.add('show-all');window.__ldrDone();};
+      setTimeout(function(){if(!window.__go)all();},4500);
+      addEventListener('error',function(e){if(/main\.js/.test(e.filename||'')&&!c.contains('pg-in'))all();});
       window.__vt=null;
       addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;window.__vt=v;var n=function(){};v.ready.catch(n);v.finished.catch(n);v.updateCallbackDone&&v.updateCallbackDone.catch(n);});
       addEventListener('pageswap',function(e){var v=e.viewTransition;if(!v)return;var n=function(){};v.ready.catch(n);v.finished.catch(n);});
-      setTimeout(function(){window.__ldrDone();d.classList.remove('ld');},8000);
     })();
   </script>
 </head>
@@ -41,13 +54,13 @@
       </div>
     </div>
   </div>
-  <div class="gblur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="gblur" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="cur" aria-hidden="true"><span></span></div>
 
   <header class="hd" id="hd">
     <div class="hd-in wrap">
       <a class="logo" href="index.html" aria-label="Vishnu MK, home">
-        <img src="assets/me/portrait-cutout-768.webp" alt="" width="34" height="34">
+        <img src="assets/me/avatar-96.webp" alt="" width="34" height="34">
         <span>Vishnu</span>
       </a>
       <div class="hd-st" aria-hidden="true">
@@ -58,17 +71,18 @@
         <a href="work.html">Work</a>
         <a href="services.html">Services</a>
         <a href="about.html">About</a>
+        <a href="playground.html">Playground</a>
       </nav>
       <a class="btn acc sm" href="contact.html">Start a project <span class="ic"><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
       <button class="mb" type="button" aria-expanded="false" aria-controls="mnav"><span></span><b>Menu</b></button>
     </div>
   </header>
   <div class="mnav" id="mnav" data-lenis-prevent inert>
-    <ul><li><a class="big" href="index.html" style="--i:0"><i>01</i>Home</a></li><li><a class="big" href="work.html" style="--i:1"><i>02</i>Work</a></li><li><a class="big" href="services.html" style="--i:2"><i>03</i>Services</a></li><li><a class="big" href="about.html" style="--i:3"><i>04</i>About</a></li><li><a class="big" href="contact.html" style="--i:4"><i>05</i>Contact</a></li></ul>
+    <ul><li><a class="big" href="index.html" style="--i:0"><i>01</i>Home</a></li><li><a class="big" href="work.html" style="--i:1"><i>02</i>Work</a></li><li><a class="big" href="services.html" style="--i:2"><i>03</i>Services</a></li><li><a class="big" href="about.html" style="--i:3"><i>04</i>About</a></li><li><a class="big" href="playground.html" style="--i:4"><i>05</i>Playground</a></li><li><a class="big" href="contact.html" style="--i:5"><i>06</i>Contact</a></li></ul>
     <div class="mnav-f"><a href="mailto:vishnu46mk@gmail.com">vishnu46mk@gmail.com</a><span><i class="dot"></i>Available for work</span></div>
   </div>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- ================= HERO ================= -->
     <div class="ahw" data-ahw id="top">
       <section class="ah-hero" data-hero aria-label="Introduction">
@@ -77,7 +91,7 @@
           <div class="ah-grain" aria-hidden="true"></div>
 
           <a class="ah-logo" href="index.html" aria-label="Vishnu MK, home">
-            <img src="assets/me/portrait-cutout-768.webp" alt="" width="40" height="40">
+            <img src="assets/me/avatar-96.webp" alt="" width="40" height="40">
             <span>Vishnu</span>
           </a>
 
@@ -97,9 +111,9 @@
                 <li><img src="assets/logos/claude.svg" alt=""></li>
                 <li><img src="assets/logos/midjourney.svg" alt=""></li>
                 <li><img src="assets/logos/adobe-after-effects.svg" alt=""></li>
-                <li class="more">+11</li>
+                <li class="more">+7</li>
               </ul>
-              <p>Products, brands and AI visuals<br>designed in Pollachi, India</p>
+              <p>Products, brands and AI visuals designed in Pollachi, India</p>
             </div>
           </div>
         </div>
@@ -119,8 +133,8 @@
             <a class="ah-cv-card" href="assets/Vishnu-MK-Resume.pdf?v=fcfaa959a321" target="_blank" rel="noopener" data-cur="Open CV">
               <span class="ah-label-m">Résumé</span>
               <span class="ah-cv-name">Vishnu MK</span>
-              <span class="ah-cv-meta">UI/UX Designer · Arijentek Solutions</span>
-              <span class="ah-cv-btn">Download CV <span class="ah-arw"><svg viewBox="0 0 14 14"><path d="M7 1v12M2 8l5 5 5-5"/></svg><svg viewBox="0 0 14 14"><path d="M7 1v12M2 8l5 5 5-5"/></svg></span></span>
+              <span class="ah-cv-meta">UI/UX Designer · Arijentek Solution</span>
+              <span class="ah-cv-btn"><span class="ah-arw"><svg viewBox="0 0 14 14"><path d="M7 1v12M2 8l5 5 5-5"/></svg><svg viewBox="0 0 14 14"><path d="M7 1v12M2 8l5 5 5-5"/></svg></span> Download CV</span>
             </a>
             <span class="ah-cv-view">View PDF · Pollachi, India</span>
             <p class="ah-label"><i></i>Available for work</p>
@@ -171,7 +185,7 @@
           <article class="wkc"><div class="wkc-in">
             <div class="wkc-tx">
               <div><div class="wkc-top mono"><span>01 / 04</span><span>Product design</span></div>
-                <h3>Castor Health</h3><p class="wkc-sec mono">Multi-service healthcare platform</p>
+                <h3>Castor Health</h3><p class="wkc-sec"><span class="mono">Multi-service healthcare platform</span></p>
                 <p class="wkc-desc">Helping patients and caregivers find the right healthcare service by starting with the help they need.</p>
                 <ul class="wkc-tags"><li>UX/UI</li><li>Healthcare</li><li>Web app</li><li>Figma</li></ul></div>
               <div class="wkc-bot"><div class="wkc-res"><b>2026</b><span class="mono">healthcare · product</span></div>
@@ -182,7 +196,7 @@
           <article class="wkc"><div class="wkc-in">
             <div class="wkc-tx">
               <div><div class="wkc-top mono"><span>02 / 04</span><span>Brand experience</span></div>
-                <h3>Isofiniti 3D</h3><p class="wkc-sec mono">3D website &amp; new identity</p>
+                <h3>Isofiniti 3D</h3><p class="wkc-sec"><span class="mono">3D website &amp; new identity</span></p>
                 <p class="wkc-desc">A new digital identity and 3D website for a rebranded technology and delivery partner.</p>
                 <ul class="wkc-tags"><li>Branding</li><li>3D web</li><li>Motion</li><li>AI-built</li></ul></div>
               <div class="wkc-bot"><div class="wkc-res"><b>2026</b><span class="mono">rebrand · website</span></div>
@@ -193,7 +207,7 @@
           <article class="wkc"><div class="wkc-in">
             <div class="wkc-tx">
               <div><div class="wkc-top mono"><span>03 / 04</span><span>Product design</span></div>
-                <h3>Bellora</h3><p class="wkc-sec mono">School administration</p>
+                <h3>Bellora</h3><p class="wkc-sec"><span class="mono">School administration</span><span class="tagc">Concept</span></p>
                 <p class="wkc-desc">Keeping the right class, date and role in view throughout the school day.</p>
                 <ul class="wkc-tags"><li>UX research</li><li>Dashboard</li><li>Design system</li></ul></div>
               <div class="wkc-bot"><div class="wkc-res"><b>2026</b><span class="mono">education · dashboard</span></div>
@@ -204,7 +218,7 @@
           <article class="wkc"><div class="wkc-in">
             <div class="wkc-tx">
               <div><div class="wkc-top mono"><span>04 / 04</span><span>Interactive website</span></div>
-                <h3>ORBIT</h3><p class="wkc-sec mono">Infrastructure intelligence</p>
+                <h3>ORBIT</h3><p class="wkc-sec"><span class="mono">Infrastructure intelligence</span><span class="tagc">Concept</span></p>
                 <p class="wkc-desc">A checkout trace that shows where a payment slowdown spreads across connected services.</p>
                 <ul class="wkc-tags"><li>Web design</li><li>Data story</li><li>Interaction</li></ul></div>
               <div class="wkc-bot"><div class="wkc-res"><b>2026</b><span class="mono">data · storytelling</span></div>
@@ -304,8 +318,8 @@
             <span class="mono"><i class="dot"></i>Open to new projects<br>vishnu46mk@gmail.com</span>
           </div>
         </div>
-        <div class="cl-i">
-          <img src="assets/me/hero-shadow-light.webp" alt="Vishnu MK in black and white" loading="lazy">
+        <div class="cl-i cl-i--em" data-ember>
+          <canvas class="cl-em" aria-hidden="true"></canvas>
           <span class="cl-cap mono">Say hello</span>
         </div>
       </div></div>
@@ -323,7 +337,7 @@
             <p class="ft-av"><i class="dot"></i>Available for work</p>
             <p class="ft-mu">Pollachi, Tamil Nadu · Working with teams anywhere</p>
           </div>
-          <div><h4>Site</h4><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+          <div><h4>Site</h4><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="playground.html">Playground</a></li><li><a href="contact.html">Contact</a></li></ul></div>
           <div><h4>Services</h4><ul><li><a href="services.html#ui-ux">UI/UX design</a></li><li><a href="services.html#branding">Branding</a></li><li><a href="services.html#ai-video-motion">AI video &amp; motion</a></li><li><a href="services.html#ai-development">AI development</a></li><li><a href="services.html#web-design">Web design</a></li></ul></div>
           <div><h4>Follow</h4><ul><li><a href="https://www.linkedin.com/in/vishnu-mk-a056a72b9/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/vishnu_mk" target="_blank" rel="noopener">Behance</a></li><li><a href="https://www.instagram.com/vishmk_design/" target="_blank" rel="noopener">Instagram</a></li><li><a href="assets/Vishnu-MK-Resume.pdf?v=fcfaa959a321" target="_blank" rel="noopener">Résumé (PDF)</a></li></ul></div>
         </div>
@@ -339,7 +353,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="main.js?v=e7a5f15d" defer></script>
-  <script src="fx.js?v=e7a5f15d" defer></script>
+  <script src="main.js?v=8cf15ad6" defer></script>
+  <script src="fx.js?v=8cf15ad6" defer></script>
 </body>
 </html>

@@ -1,30 +1,43 @@
 <!DOCTYPE html>
-<html lang="en" class="ld">
+<html lang="en" class="show-all">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About Vishnu MK | UI/UX, brand and AI designer</title>
   <meta name="description" content="Vishnu MK is a UI/UX and brand designer from Pollachi, Tamil Nadu, building products, brands and AI visuals.">
   <meta name="theme-color" content="#0b0b0b">
+  <link rel="canonical" href="https://vishnu-mk-design.github.io/portfolio/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vishnu MK">
+  <meta property="og:url" content="https://vishnu-mk-design.github.io/portfolio/about.html">
   <meta property="og:title" content="About Vishnu MK | UI/UX, brand and AI designer">
   <meta property="og:description" content="Vishnu MK is a UI/UX and brand designer from Pollachi, Tamil Nadu, building products, brands and AI visuals.">
-  <meta property="og:image" content="https://vishnu-mk-design.github.io/portfolio/assets/me/portrait.jpg">
+  <meta property="og:image" content="https://vishnu-mk-design.github.io/portfolio/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=e7a5f15d">
-  <link rel="stylesheet" href="pages.css?v=e7a5f15d">
+  <link rel="preload" as="image" href="assets/me/portrait.jpg">
+  <link rel="stylesheet" href="style.css?v=8cf15ad6">
+  <link rel="stylesheet" href="pages.css?v=8cf15ad6">
   <script>
-    (function(){var d=document.documentElement,inside=false;
-      try{inside=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
-      if(inside||matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.remove('ld');}
+    /* html.show-all = everything visible. It is the default without JavaScript, and comes back if the scripts cannot start. */
+    (function(){var c=document.documentElement.classList,skip=false;
+      c.remove('show-all');
+      try{skip=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+      try{if(sessionStorage.getItem('vmk-in'))skip=true;sessionStorage.setItem('vmk-in','1');}catch(e){}
+      if(!skip&&!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('ld');
       window.__ldr=new Promise(function(r){window.__ldrDone=r;});
-      if(!d.classList.contains('ld'))window.__ldrDone();
+      if(!c.contains('ld'))window.__ldrDone();
+      var all=function(){c.remove('ld');c.add('show-all');window.__ldrDone();};
+      setTimeout(function(){if(!window.__go)all();},4500);
+      addEventListener('error',function(e){if(/main\.js/.test(e.filename||'')&&!c.contains('pg-in'))all();});
       window.__vt=null;
       addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;window.__vt=v;var n=function(){};v.ready.catch(n);v.finished.catch(n);v.updateCallbackDone&&v.updateCallbackDone.catch(n);});
       addEventListener('pageswap',function(e){var v=e.viewTransition;if(!v)return;var n=function(){};v.ready.catch(n);v.finished.catch(n);});
-      setTimeout(function(){window.__ldrDone();d.classList.remove('ld');},8000);
     })();
   </script>
 </head>
@@ -40,13 +53,13 @@
       </div>
     </div>
   </div>
-  <div class="gblur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="gblur" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="cur" aria-hidden="true"><span></span></div>
 
   <header class="hd" id="hd">
     <div class="hd-in wrap">
       <a class="logo" href="index.html" aria-label="Vishnu MK, home">
-        <img src="assets/me/portrait-cutout-768.webp" alt="" width="34" height="34">
+        <img src="assets/me/avatar-96.webp" alt="" width="34" height="34">
         <span>Vishnu</span>
       </a>
       <div class="hd-st" aria-hidden="true">
@@ -57,17 +70,18 @@
         <a href="work.html">Work</a>
         <a href="services.html">Services</a>
         <a href="about.html" class="is-current" aria-current="page">About</a>
+        <a href="playground.html">Playground</a>
       </nav>
       <a class="btn acc sm" href="contact.html">Start a project <span class="ic"><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
       <button class="mb" type="button" aria-expanded="false" aria-controls="mnav"><span></span><b>Menu</b></button>
     </div>
   </header>
   <div class="mnav" id="mnav" data-lenis-prevent inert>
-    <ul><li><a class="big" href="index.html" style="--i:0"><i>01</i>Home</a></li><li><a class="big" href="work.html" style="--i:1"><i>02</i>Work</a></li><li><a class="big" href="services.html" style="--i:2"><i>03</i>Services</a></li><li><a class="big" href="about.html" style="--i:3"><i>04</i>About</a></li><li><a class="big" href="contact.html" style="--i:4"><i>05</i>Contact</a></li></ul>
+    <ul><li><a class="big" href="index.html" style="--i:0"><i>01</i>Home</a></li><li><a class="big" href="work.html" style="--i:1"><i>02</i>Work</a></li><li><a class="big" href="services.html" style="--i:2"><i>03</i>Services</a></li><li><a class="big" href="about.html" style="--i:3"><i>04</i>About</a></li><li><a class="big" href="playground.html" style="--i:4"><i>05</i>Playground</a></li><li><a class="big" href="contact.html" style="--i:5"><i>06</i>Contact</a></li></ul>
     <div class="mnav-f"><a href="mailto:vishnu46mk@gmail.com">vishnu46mk@gmail.com</a><span><i class="dot"></i>Available for work</span></div>
   </div>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <section class="pg" aria-labelledby="pg-h">
       <div class="wrap">
@@ -78,36 +92,39 @@
             <a class="btn acc" href="contact.html">Start a project <span class="ic"><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
           </div>
         </div>
-        <div class="ab-hero">
-          <div class="ab-facts" data-ab-facts><div class="ab-facts-in pg-fade">
-            <p><b>Vishnu MK</b><br>UI/UX, brand &amp; AI designer<br>Pollachi, Tamil Nadu</p>
-            <p><b>15 projects</b> in the portfolio<br>Designing since 2024</p>
-            <p><b>Now</b><br>UI/UX Designer,<br>Arijentek Solutions</p>
-          </div></div>
-          <figure class="ab-ph pg-fade" data-ab-ph><img src="assets/me/hero-shadow-light.webp" alt="Vishnu MK in black and white, looking over his shoulder"><span class="mono">Pollachi, Tamil Nadu</span></figure>
-        </div>
       </div>
     </section>
 
     <section class="wrap ab-story" aria-labelledby="st-h">
-      <div class="cs-lab"><span class="mono">01</span><b id="st-h">My story</b></div>
-      <div>
+      <figure class="ab-ph pg-fade" data-ab-ph data-ap-skip>
+        <div class="ab-card"><img src="assets/me/portrait.jpg" alt="Portrait of Vishnu MK in black and white, wearing round glasses and a black shirt" width="1024" height="1536" fetchpriority="high"><span class="mono">Pollachi, Tamil Nadu</span></div>
+      </figure>
+      <div class="ab-tx pg-fade" data-ab-tx>
+        <dl class="ab-facts" data-ab-facts>
+          <div><dt>Projects in the portfolio<span class="ab-fx wall" aria-hidden="true"><span><img src="assets/work/covers/s/orbit.webp" alt="" width="360" height="280" loading="lazy"><img src="assets/work/covers/s/castor-health.webp" alt="" width="360" height="280" loading="lazy"><img src="assets/work/covers/s/synovra.webp" alt="" width="360" height="280" loading="lazy"><img src="assets/work/covers/s/bellora.webp" alt="" width="360" height="280" loading="lazy"></span><span><img src="assets/work/covers/s/isofiniti.webp" alt="" width="360" height="280" loading="lazy"><img src="assets/work/covers/s/gemora360.webp" alt="" width="360" height="280" loading="lazy"><img src="assets/work/covers/s/sunscape.webp" alt="" width="360" height="280" loading="lazy"></span><span><img src="assets/work/covers/s/dimension.webp" alt="" width="360" height="280" loading="lazy"><img src="assets/work/covers/s/jewelry-pos.webp" alt="" width="360" height="280" loading="lazy"><img src="assets/work/covers/s/playanime.webp" alt="" width="360" height="280" loading="lazy"><img src="assets/work/covers/s/isofiniti-ai.webp" alt="" width="360" height="280" loading="lazy"></span></span></dt><dd>15</dd></div>
+          <div><dt>Designing since<span class="ab-fx dial" aria-hidden="true"><i></i><svg viewBox="0 0 200 200"><circle class="t" cx="100" cy="100" r="91" pathLength="120"/><circle class="h" cx="100" cy="100" r="88" pathLength="120"/><g><path d="M100 118V14"/><circle cx="100" cy="100" r="7"/></g></svg></span></dt><dd>2024</dd></div>
+          <div class="now"><dt><i class="dot"></i>Now<span class="ab-fx lay" aria-hidden="true"><span class="iso"><i class="l1"><u></u><u></u><u></u><u></u></i><i class="l2"><u></u><u></u><u></u><u></u></i><i class="l3"><u></u><u></u><u></u><u></u></i></span></span></dt><dd>UI/UX Designer<small>Arijentek Solution</small></dd></div>
+        </dl>
+        <h2 class="ab-lab" id="st-h"><span class="mono">01</span>My story</h2>
         <p class="cs-paint" data-paint><span class="pw">Curious</span> <span class="pw">about</span> <span class="pw">how</span> <span class="pw">things</span> <span class="pw">work,</span> <span class="pw">and</span> <span class="pw">why</span> <span class="pw">they</span> <span class="pw">confuse</span> <span class="pw">people.</span> <span class="pw">I</span> <span class="pw">turn</span> <span class="pw">complex</span> <span class="pw">flows</span> <span class="pw">into</span> <span class="pw">clear,</span> <span class="pw">intuitive</span> <span class="pw">experiences</span> <span class="pw">for</span> <span class="pw">apps,</span> <span class="pw">dashboards,</span> <span class="pw">brands</span> <span class="pw">and</span> <span class="pw">the</span> <span class="pw">web.</span></p>
-        <div class="ab-p rv">
+        <div class="ab-p">
           <p>I'm a UI/UX designer with a background in graphic design and visual communication. I've worked on digital products, websites, dashboards, branding and user interfaces across several industries, and today AI is part of every stage of how I work.</p>
           <p>Successful products are built when design decisions are backed by empathy, research and clear problem-solving. On every project I try to balance four things:</p>
         </div>
-        <ul class="ab-bal rv"><li><i>01</i>User needs</li><li><i>02</i>Business objectives</li><li><i>03</i>Accessibility</li><li><i>04</i>Modern design principles</li></ul>
+        <ul class="ab-bal"><li><i>01</i>User needs</li><li><i>02</i>Business objectives</li><li><i>03</i>Accessibility</li><li><i>04</i>Modern design principles</li></ul>
       </div>
     </section>
 
     <section class="prn" aria-labelledby="prn-h">
-      <div class="wrap">
+      <div class="wrap prn-pin">
+        <div class="prn-st">
         <div class="sec-hd">
           <h2 class="h2 split" id="prn-h">What I hold to</h2>
           <div class="sec-side rv"><p>Four principles I come back to on every project.</p></div>
         </div>
-        <div class="prn-g"><article class="rv"><span class="mono">01</span><div><h3>Simplicity</h3><p>Design should remove complexity, not add to it.</p></div></article><article class="rv"><span class="mono">02</span><div><h3>Clarity</h3><p>People should never have to wonder what to do next.</p></div></article><article class="rv"><span class="mono">03</span><div><h3>Consistency</h3><p>A product should feel familiar and predictable.</p></div></article><article class="rv"><span class="mono">04</span><div><h3>Accessibility</h3><p>Good design should work for everyone.</p></div></article></div>
+        <ul class="prn-b" data-prn><li class="prn-r"><div class="prn-d d-s" aria-hidden="true"><i class="sq" style="--x:-92;--y:-46;--r:40"></i><i class="ln" style="--x:84;--y:-58;--r:-30"></i><i class="ln" style="--x:-104;--y:34;--r:75"></i><i class="sq" style="--x:98;--y:30;--r:20"></i><i class="ci" style="--x:-30;--y:-74;--r:15"></i><i class="ln" style="--x:46;--y:70;--r:-50"></i><i class="ci" style="--x:-58;--y:74;--r:10"></i><i class="ci" style="--x:112;--y:-10;--r:60"></i><b></b></div><div class="prn-tx"><h3>Simplicity</h3><p>Design should remove complexity, not add to it.</p></div></li><li class="prn-r"><div class="prn-d d-c" aria-hidden="true"><div class="win"><u></u><u></u><u></u><b>Next<svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg></b></div><svg class="ptr" viewBox="0 0 24 24"><path d="M5 2.5v17l4.6-4.3 3 6.6 3-1.4-3-6.4h6.2z"/></svg></div><div class="prn-tx"><h3>Clarity</h3><p>People should never have to wonder what to do next.</p></div></li><li class="prn-r"><div class="prn-d d-k" aria-hidden="true"><i class="t" style="--x:-9;--y:6;--r:14"></i><i class="t" style="--x:7;--y:-11;--r:-18"></i><i class="t" style="--x:12;--y:8;--r:9"></i><i class="t" style="--x:-6;--y:-9;--r:22"></i><i class="t" style="--x:10;--y:12;--r:-12"></i><i class="t" style="--x:-13;--y:4;--r:16"></i><i class="t" style="--x:5;--y:-7;--r:-24"></i><i class="t" style="--x:-8;--y:10;--r:11"></i><i class="t" style="--x:11;--y:-5;--r:-15"></i><i class="t" style="--x:-10;--y:9;--r:19"></i><i class="t" style="--x:6;--y:11;--r:-9"></i><i class="t" style="--x:9;--y:-12;--r:13"></i></div><div class="prn-tx"><h3>Consistency</h3><p>A product should feel familiar and predictable.</p></div></li><li class="prn-r"><div class="prn-d d-a" aria-hidden="true"><i></i><i></i><i></i><b><svg viewBox="0 0 48 48"><circle cx="24" cy="10.5" r="4.4"/><path d="M10.5 17.6c4.6 1.9 8.6 2.6 13.5 2.6s8.9-.7 13.5-2.6M24 20.4v8.8M24 29l-5.6 11.4M24 29l5.6 11.4"/></svg></b></div><div class="prn-tx"><h3>Accessibility</h3><p>Good design should work for everyone.</p></div></li></ul>
+        </div>
+        <i class="prn-len" aria-hidden="true"></i>
       </div>
     </section>
 
@@ -127,15 +144,27 @@
             </div>
             <p class="mono cv-foot">PDF · Pollachi, Tamil Nadu, India</p>
           </div>
-          <dl class="cv-rows rv">
-            <div class="cv-row"><dt class="mono">Now</dt><dd><b>UI/UX Designer, Arijentek Solution</b><span class="mono">Oct 2025 – present</span><p>Designed the Castor Health service finder and the Isofiniti 3D website.</p></dd></div>
-            <div class="cv-row"><dt class="mono">Before</dt><dd><b>UI/UX &amp; Graphic Designer, Nool Media</b><span class="mono">Aug 2024 – Aug 2025</span><p>Interfaces, branding and campaign graphics.</p></dd></div>
-            <div class="cv-row"><dt class="mono">Start</dt><dd><b>Graphic Designer, RR Donnelley</b><span class="mono">Jun 2024 – Aug 2024</span><p>Created and refined page layouts in Adobe InDesign.</p></dd></div>
-            <div class="cv-row"><dt class="mono">Study</dt><dd><b>Higher Certification in GUID (UI/UX &amp; Web Design)</b><span class="mono">2024</span></dd></div>
-            <div class="cv-row"><dt class="mono">IT</dt><dd><b>HC &amp; Insurance Operations Senior Rep., NTT DATA</b><span class="mono">Jul 2021 – Oct 2022</span><p>Handled day-to-day healthcare insurance operations tasks.</p></dd></div>
-            <div class="cv-row"><dt class="mono">Education</dt><dd><b>B.Sc. Information Technology</b><span class="mono">2021</span></dd></div>
-            <div class="cv-row"><dt class="mono">Tools</dt><dd><ul class="wkc-tags"><li>Figma</li><li>Illustrator</li><li>Photoshop</li><li>After Effects</li><li>InDesign</li><li>Framer</li><li>Claude Code</li><li>Midjourney</li><li>Higgsfield AI</li></ul></dd></div>
-          </dl>
+          <div class="cv-r">
+            <div class="cv-tl" data-cv-tl>
+              <i class="cv-fill" aria-hidden="true"></i>
+              <h3 class="cv-g">Work</h3>
+              <ol>
+                <li class="now"><p class="cv-when"><i class="dot"></i>Oct 2025 – present</p><h4>UI/UX Designer<span>Arijentek Solution</span></h4><p>Designed the Castor Health service finder and the Isofiniti 3D website.</p><div class="cv-work"><a href="work/castor-health.html" data-cur="View case"><span class="im"><img src="assets/work/covers/castor-health.webp" alt="" loading="lazy" width="1440" height="1120"></span><b>Castor Health<svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg></b></a><a href="work/isofiniti.html" data-cur="View case"><span class="im"><img src="assets/work/covers/isofiniti.webp" alt="" loading="lazy" width="1440" height="1120"></span><b>Isofiniti 3D<svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg></b></a></div></li>
+                <li><p class="cv-when">Aug 2024 – Aug 2025</p><h4>UI/UX &amp; Graphic Designer<span>Nool Media</span></h4><p>Interfaces, branding and campaign graphics.</p></li>
+                <li><p class="cv-when">Jun 2024 – Aug 2024</p><h4>Graphic Designer<span>RR Donnelley</span></h4><p>Created and refined page layouts in Adobe InDesign.</p></li>
+                <li><p class="cv-when">Jul 2021 – Oct 2022</p><h4>HC &amp; Insurance Operations Senior Rep.<span>NTT DATA</span></h4><p>Handled day-to-day healthcare insurance operations tasks.</p></li>
+              </ol>
+              <h3 class="cv-g">Study</h3>
+              <ol class="sm">
+                <li><p class="cv-when">2024</p><h4>Higher Certification in GUID<span>UI/UX &amp; Web Design</span></h4></li>
+                <li><p class="cv-when">2021</p><h4>B.Sc. Information Technology</h4></li>
+              </ol>
+            </div>
+            <div class="cv-tools">
+              <h3 class="cv-g">Tools</h3>
+              <ul class="wkc-tags"><li>Figma</li><li>Illustrator</li><li>Photoshop</li><li>After Effects</li><li>InDesign</li><li>Framer</li><li>Claude Code</li><li>Midjourney</li><li>Higgsfield AI</li></ul>
+            </div>
+          </div>
         </div>
 
       </div>
@@ -209,8 +238,8 @@
             <span class="mono"><i class="dot"></i>Open to new projects<br>vishnu46mk@gmail.com</span>
           </div>
         </div>
-        <div class="cl-i">
-          <img src="assets/me/hero-shadow-light.webp" alt="Vishnu MK in black and white" loading="lazy">
+        <div class="cl-i cl-i--em" data-ember>
+          <canvas class="cl-em" aria-hidden="true"></canvas>
           <span class="cl-cap mono">Say hello</span>
         </div>
       </div></div>
@@ -228,7 +257,7 @@
             <p class="ft-av"><i class="dot"></i>Available for work</p>
             <p class="ft-mu">Pollachi, Tamil Nadu · Working with teams anywhere</p>
           </div>
-          <div><h4>Site</h4><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+          <div><h4>Site</h4><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="playground.html">Playground</a></li><li><a href="contact.html">Contact</a></li></ul></div>
           <div><h4>Services</h4><ul><li><a href="services.html#ui-ux">UI/UX design</a></li><li><a href="services.html#branding">Branding</a></li><li><a href="services.html#ai-video-motion">AI video &amp; motion</a></li><li><a href="services.html#ai-development">AI development</a></li><li><a href="services.html#web-design">Web design</a></li></ul></div>
           <div><h4>Follow</h4><ul><li><a href="https://www.linkedin.com/in/vishnu-mk-a056a72b9/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/vishnu_mk" target="_blank" rel="noopener">Behance</a></li><li><a href="https://www.instagram.com/vishmk_design/" target="_blank" rel="noopener">Instagram</a></li><li><a href="assets/Vishnu-MK-Resume.pdf?v=fcfaa959a321" target="_blank" rel="noopener">Résumé (PDF)</a></li></ul></div>
         </div>
@@ -244,7 +273,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="main.js?v=e7a5f15d" defer></script>
-  <script src="fx.js?v=e7a5f15d" defer></script>
+  <script src="main.js?v=8cf15ad6" defer></script>
+  <script src="fx.js?v=8cf15ad6" defer></script>
 </body>
 </html>

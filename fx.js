@@ -3,8 +3,10 @@
    2. Modal cards: case gallery images open in a dialog that morphs out of the card
    3. Home hero: chroma waves (WebGL fragment shader, screen-blended over the hero)
    4. Ember hex sphere for the Deliver and Contact cards (loaded only when near)
+   5. Ember hex sphere for the closing card (ember.js, loaded only when near)
    Everything here is progressive: without JS, WebGL or motion the page still works. */
 (() => {
+  const SELF = document.currentScript.src;
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,6 +17,32 @@
   initModalCards();
   initWaves();
   initHex();
+  initEmber();
+
+  /* ------------------------------------------------------------
+     5. Ember hex sphere (closing card)
+     ------------------------------------------------------------ */
+  function initEmber() {
+    const box = $('[data-ember]'), cv = box && $('.cl-em', box);
+    if (!cv) return;
+    const off = () => box.classList.add('em-off');
+    // a big ball that rises from the bottom edge of the card
+    const place = (w, h) => {
+      const r = Math.min(h * .89, w * .455);
+      return { r, x: w * .5, y: h * .08 + r };
+    };
+    const near = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      near.disconnect();
+      import(SELF.replace('fx.js', 'ember.js')).then(m => {
+        const ok = m.default(cv, { place, fine, still: reduce, detail: small ? 9 : 13, maxDpr: small ? 1.75 : 2 });
+        if (!ok) return off();
+        cv.addEventListener('ember:off', off);
+        requestAnimationFrame(() => cv.classList.add('on'));
+      }).catch(off);
+    }, { rootMargin: '500px' });
+    near.observe(box);
+  }
 
   /* ------------------------------------------------------------
      1. Arrow reveal buttons
@@ -63,12 +91,14 @@
     const dlg = document.createElement('dialog');
     if (typeof dlg.showModal !== 'function') return;
     dlg.className = 'mcm'; dlg.setAttribute('aria-labelledby', 'mcm-h');
+    dlg.setAttribute('data-lenis-prevent', '');   // the page scroll is stopped, the popup itself still scrolls
     dlg.innerHTML = '<div class="mcm-p"><button class="mcm-x" type="button" aria-label="Close"></button>' +
       '<div class="mcm-im"><img alt=""></div><div class="mcm-tx"><h3 id="mcm-h"></h3><p></p></div></div>';
     document.body.appendChild(dlg);
     const panel = $('.mcm-p', dlg), img = $('img', dlg), title = $('h3', dlg), text = $('p', dlg);
     const EASE = 'cubic-bezier(.22, 1, .36, 1)';
-    let cur = null, busy = false;
+    const root = document.documentElement;
+    let cur = null, anim = null, closing = false;
 
     // FLIP: the panel starts exactly over the card (uniform scale, bottom clipped) and settles
     const fromCard = card => {
@@ -80,37 +110,45 @@
     const settled = { transform: 'none', clipPath: 'inset(0px 0px 0px 0px round 18px)' };
 
     const open = card => {
-      if (busy || dlg.open) return;
+      if (dlg.open) return;
       cur = card;
-      const im = $('img', card);
+      const im = $('img', card), w = +im.getAttribute('width') || 1600, h = +im.getAttribute('height') || 1000;
+      panel.style.setProperty('--ar', (w / h).toFixed(4)); panel.style.setProperty('--nw', w);
+      panel.style.setProperty('--cw', Math.round($('.mc-o', card).offsetWidth) + 'px');   // never smaller than the picture that was clicked
+      img.width = w; img.height = h;
       img.src = im.currentSrc || im.src; img.alt = im.alt;
       title.textContent = $('.mc-bar b', card).textContent;
       text.textContent = $('.mc-d', card).textContent;
       dlg.showModal();
       panel.scrollTop = 0;
-      document.documentElement.classList.add('mc-open'); window.lenis?.stop();
+      root.classList.add('mc-open'); window.lenis?.stop();
       requestAnimationFrame(() => dlg.classList.add('on'));
       $('.mcm-x', dlg).focus({ preventScroll: true });
       if (reduce) return;
-      busy = true;
-      const a = panel.animate([fromCard(card), settled], { duration: 620, easing: EASE });
+      anim = panel.animate([fromCard(card), settled], { duration: 620, easing: EASE });
       card.style.visibility = 'hidden';
-      a.onfinish = a.oncancel = () => { busy = false; };
+      anim.onfinish = () => { anim = null; };
     };
-    const close = () => {
-      if (!dlg.open || busy) return;
-      const card = cur;
-      const end = () => {
-        dlg.close(); busy = false;
-        if (card) { card.style.visibility = ''; $('.mc-o', card).focus({ preventScroll: true }); }
-        document.documentElement.classList.remove('mc-open'); window.lenis?.start();
-      };
+    // the clean-up hangs on the dialog's own "close" event, so it also runs when the
+    // browser closes the dialog itself (a second Escape does that without asking)
+    dlg.addEventListener('close', () => {
+      const card = cur; cur = null; closing = false;
+      anim?.cancel(); anim = null;
       dlg.classList.remove('on');
-      if (reduce || !card) { end(); return; }
-      busy = true;
+      root.classList.remove('mc-open'); window.lenis?.start();
+      if (card) { card.style.visibility = ''; $('.mc-o', card).focus({ preventScroll: true }); }
+    });
+    const close = () => {
+      if (!dlg.open || closing) return;
+      dlg.classList.remove('on');
+      if (reduce || !cur) { dlg.close(); return; }
+      closing = true;
       panel.scrollTop = 0;
-      const a = panel.animate([settled, fromCard(card)], { duration: 480, easing: 'cubic-bezier(.5, 0, .25, 1)', fill: 'forwards' });
-      a.onfinish = () => { end(); a.cancel(); };
+      // still opening: turn round from wherever the panel is now
+      let from = settled;
+      if (anim) { const cs = getComputedStyle(panel); from = { transform: cs.transform, clipPath: cs.clipPath }; anim.onfinish = null; anim.cancel(); }
+      anim = panel.animate([from, fromCard(cur)], { duration: 480, easing: 'cubic-bezier(.5, 0, .25, 1)', fill: 'forwards' });
+      anim.onfinish = () => dlg.close();
     };
 
     cards.forEach(card => $('.mc-o', card).addEventListener('click', () => open(card)));
@@ -127,7 +165,12 @@
     const gl = cv.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power' });
     if (!gl) return;
     const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-    const FS = `precision mediump float;
+    // phones often run mediump at 16 bit, which is too coarse for the noise below
+    const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
 uniform vec2 uRes; uniform float uTime; uniform vec3 uMouse; uniform float uRad; uniform float uDen; uniform float uThin;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * f * (f * (f * 6. - 15.) + 10.);
@@ -159,16 +202,23 @@ void main(){
   gl_FragColor = vec4(clamp(col, 0., 1.), 1.);
 }`;
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+    let uRes, uTime, uMouse, uRad, uDen, uThin;
+    const setup = () => {
     const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
-    if (!vs || !fs) return;
+    if (!vs || !fs) return false;
     const pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
     gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = k => gl.getUniformLocation(pr, k);
-    const uRes = U('uRes'), uTime = U('uTime'), uMouse = U('uMouse'), uRad = U('uRad'), uDen = U('uDen'), uThin = U('uThin');
+    uRes = U('uRes'); uTime = U('uTime'); uMouse = U('uMouse'); uRad = U('uRad'); uDen = U('uDen'); uThin = U('uThin');
+    return true;
+    };
+    if (!setup()) return;
+    let lost = false;
+    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; });
     // ribbon count and thinness: tuned so about 20% of the hero is lit, 80% stays black
     const look = { den: 2.3, thin: 9 };
 
@@ -199,12 +249,13 @@ void main(){
       gl.uniform1f(uDen, look.den); gl.uniform1f(uThin, look.thin);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
-    if (reduce) { draw(14); cv.classList.add('on'); return; }
+    const back = again => cv.addEventListener('webglcontextrestored', () => { lost = false; if (setup()) { size(); again(); } });
+    if (reduce) { draw(14); cv.classList.add('on'); back(() => draw(14)); return; }
 
     let vis = true, raf = 0, last = 0, t = 8, frames = 0;
     const loop = now => {
       raf = 0;
-      if (!vis || document.hidden) return;
+      if (!vis || lost || document.hidden) return;
       const dt = last ? Math.min(.05, (now - last) / 1000) : 0;
       if (last && now - last > 26 && ++slow > 40 && scale > .3) { scale *= .75; slow = 0; size(); }
       last = now; t += dt;
@@ -213,9 +264,10 @@ void main(){
       if (++frames === 2) cv.classList.add('on');
       raf = requestAnimationFrame(loop);
     };
-    const go = () => { if (!raf && vis && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } };
+    const go = () => { if (!raf && vis && !lost && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } };
     new IntersectionObserver(es => { vis = es[0].isIntersecting; go(); }).observe(cv);
     document.addEventListener('visibilitychange', go);
+    back(go);
     go();
   }
 

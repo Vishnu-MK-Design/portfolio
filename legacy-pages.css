@@ -276,7 +276,7 @@
   .about-page .career li { grid-template-columns: 86px minmax(0,1fr); }
   .about-page .process-board { grid-template-columns: minmax(0,1fr); }
   .contact-page .contact-title { gap: 24px; }
-  .case-page .case-layout { grid-template-columns: minmax(0,1fr); }
+  .case-page .case-layout { grid-template-columns: minmax(0,1fr); row-gap: 48px; }
   .case-page .case-nav { position: static; }
   .case-page .case-nav > div { display: flex; flex-wrap: wrap; gap: 6px; }
   .case-page .case-nav a { border: 1px solid var(--line); font-size: 12px; }

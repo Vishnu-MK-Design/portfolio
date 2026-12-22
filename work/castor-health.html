@@ -1,30 +1,40 @@
 <!DOCTYPE html>
-<html lang="en" class="ld">
+<html lang="en" class="show-all">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Castor Health case study | Vishnu MK</title>
   <meta name="description" content="Designing a clearer healthcare experience that helps people find the right service based on their needs, rather than navigating complex healthcare departments.">
   <meta name="theme-color" content="#0b0b0b">
+  <link rel="canonical" href="https://vishnu-mk-design.github.io/portfolio/work/castor-health.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vishnu MK">
+  <meta property="og:url" content="https://vishnu-mk-design.github.io/portfolio/work/castor-health.html">
   <meta property="og:title" content="Castor Health case study | Vishnu MK">
   <meta property="og:description" content="Designing a clearer healthcare experience that helps people find the right service based on their needs, rather than navigating complex healthcare departments.">
   <meta property="og:image" content="https://vishnu-mk-design.github.io/portfolio/assets/work/castor-health.webp">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=e7a5f15d">
-  <link rel="stylesheet" href="../pages.css?v=e7a5f15d">
+  <link rel="stylesheet" href="../style.css?v=8cf15ad6">
+  <link rel="stylesheet" href="../pages.css?v=8cf15ad6">
   <script>
-    (function(){var d=document.documentElement,inside=false;
-      try{inside=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
-      if(inside||matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.remove('ld');}
+    /* html.show-all = everything visible. It is the default without JavaScript, and comes back if the scripts cannot start. */
+    (function(){var c=document.documentElement.classList,skip=false;
+      c.remove('show-all');
+      try{skip=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+      try{if(sessionStorage.getItem('vmk-in'))skip=true;sessionStorage.setItem('vmk-in','1');}catch(e){}
+      if(!skip&&!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('ld');
       window.__ldr=new Promise(function(r){window.__ldrDone=r;});
-      if(!d.classList.contains('ld'))window.__ldrDone();
+      if(!c.contains('ld'))window.__ldrDone();
+      var all=function(){c.remove('ld');c.add('show-all');window.__ldrDone();};
+      setTimeout(function(){if(!window.__go)all();},4500);
+      addEventListener('error',function(e){if(/main\.js/.test(e.filename||'')&&!c.contains('pg-in'))all();});
       window.__vt=null;
       addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;window.__vt=v;var n=function(){};v.ready.catch(n);v.finished.catch(n);v.updateCallbackDone&&v.updateCallbackDone.catch(n);});
       addEventListener('pageswap',function(e){var v=e.viewTransition;if(!v)return;var n=function(){};v.ready.catch(n);v.finished.catch(n);});
-      setTimeout(function(){window.__ldrDone();d.classList.remove('ld');},8000);
     })();
   </script>
 </head>
@@ -40,13 +50,13 @@
       </div>
     </div>
   </div>
-  <div class="gblur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="gblur" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="cur" aria-hidden="true"><span></span></div>
 
   <header class="hd" id="hd">
     <div class="hd-in wrap">
       <a class="logo" href="../index.html" aria-label="Vishnu MK, home">
-        <img src="../assets/me/portrait-cutout-768.webp" alt="" width="34" height="34">
+        <img src="../assets/me/avatar-96.webp" alt="" width="34" height="34">
         <span>Vishnu</span>
       </a>
       <div class="hd-st" aria-hidden="true">
@@ -57,17 +67,18 @@
         <a href="../work.html" class="is-current" aria-current="page">Work</a>
         <a href="../services.html">Services</a>
         <a href="../about.html">About</a>
+        <a href="../playground.html">Playground</a>
       </nav>
       <a class="btn acc sm" href="../contact.html">Start a project <span class="ic"><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
       <button class="mb" type="button" aria-expanded="false" aria-controls="mnav"><span></span><b>Menu</b></button>
     </div>
   </header>
   <div class="mnav" id="mnav" data-lenis-prevent inert>
-    <ul><li><a class="big" href="../index.html" style="--i:0"><i>01</i>Home</a></li><li><a class="big" href="../work.html" style="--i:1"><i>02</i>Work</a></li><li><a class="big" href="../services.html" style="--i:2"><i>03</i>Services</a></li><li><a class="big" href="../about.html" style="--i:3"><i>04</i>About</a></li><li><a class="big" href="../contact.html" style="--i:4"><i>05</i>Contact</a></li></ul>
+    <ul><li><a class="big" href="../index.html" style="--i:0"><i>01</i>Home</a></li><li><a class="big" href="../work.html" style="--i:1"><i>02</i>Work</a></li><li><a class="big" href="../services.html" style="--i:2"><i>03</i>Services</a></li><li><a class="big" href="../about.html" style="--i:3"><i>04</i>About</a></li><li><a class="big" href="../playground.html" style="--i:4"><i>05</i>Playground</a></li><li><a class="big" href="../contact.html" style="--i:5"><i>06</i>Contact</a></li></ul>
     <div class="mnav-f"><a href="mailto:vishnu46mk@gmail.com">vishnu46mk@gmail.com</a><span><i class="dot"></i>Available for work</span></div>
   </div>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <article class="cs">
       <section class="cs-hero" aria-labelledby="cs-h">
@@ -80,7 +91,7 @@
               <p class="mono cs-k pg-fade">Healthcare · Multi-service platform</p>
               <div class="cs-go pg-fade"><a class="btn acc" href="https://castorcares.com/" target="_blank" rel="noopener">Visit live site <span class="ic"><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a></div>
             </div>
-            <figure class="cs-media pg-fade" data-cs-media><div class="cs-mi"><video autoplay muted loop playsinline preload="metadata" poster="../assets/cases/castor-health/castor-health-light.jpg"><source src="../assets/cases/castor-health/castor-health-light.mp4" type="video/mp4"></video></div></figure>
+            <figure class="cs-media pg-fade" data-cs-media><div class="cs-mi"><video data-auto muted loop playsinline controls preload="none" poster="../assets/cases/castor-health/castor-health-light.jpg" width="1280" height="720" aria-label="Castor Health walkthrough, silent video"><source src="../assets/cases/castor-health/castor-health-light-480.mp4" type="video/mp4" media="(max-width: 700px)"><source src="../assets/cases/castor-health/castor-health-light.mp4" type="video/mp4"></video><button class="vbtn" type="button" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path class="i-pl" d="M4 2.2v9.6L11.6 7z"/><path class="i-pa" d="M3.6 2.4h2.3v9.2H3.6zM8.1 2.4h2.3v9.2H8.1z"/></svg><span class="sr-only">Play video</span></button></div></figure>
           </div>
           <dl class="cs-facts rv"><div><dt class="mono">Role</dt><dd>UI/UX Designer</dd></div><div><dt class="mono">Company</dt><dd>Arijentek Solution · Castor Health</dd></div><div><dt class="mono">Platform</dt><dd>Responsive web</dd></div><div><dt class="mono">Year</dt><dd>2026</dd></div><div><dt class="mono">Tools</dt><dd>Figma · Figma AI · Claude Code · ChatGPT</dd></div><div><dt class="mono">Links</dt><dd><a class="u" href="https://castorcares.com/" target="_blank" rel="noopener">Live site ↗</a></dd></div></dl>
         </div>
@@ -88,7 +99,7 @@
 
       <section class="wrap cs-sec">
         <div class="cs-lab"><span class="mono">01</span><b>Overview</b></div>
-        <div class="cs-body"><h2 class="split">Making healthcare easier to navigate.</h2><p class="big rv">Castor Health brings together multiple healthcare services — home nursing, healthcare education, medical products and medical transportation. The challenge was creating a single digital experience that communicates these services clearly without overwhelming people.</p><p class="rv">As the UI/UX designer, I worked on the website structure, information architecture, user flows, wireframes and visual interface — focusing on a clear journey from understanding someone’s need to discovering the right service and taking action.</p></div>
+        <div class="cs-body"><h2 class="split">Making healthcare easier to navigate.</h2><p class="big rv">Castor Health brings together six healthcare services, including home care, health education, medical products and medical transportation. The challenge was creating a single digital experience that communicates these services clearly without overwhelming people.</p><p class="rv">As the UI/UX designer, I worked on the website structure, information architecture, user flows, wireframes and visual interface — focusing on a clear journey from understanding someone’s need to discovering the right service and taking action.</p></div>
       </section>
       <section class="wrap cs-sec">
         <div class="cs-lab"><span class="mono">02</span><b>The problem</b></div>
@@ -97,7 +108,7 @@
       <section class="wrap cs-sec">
         <div class="cs-lab"><span class="mono">03</span><b>Approach</b></div>
         <div class="cs-body"><h2 class="split">Designed around the user’s need</h2><p class="big rv">Instead of organising the experience around Castor’s internal departments, I structured the journey around what the person is trying to accomplish: need → service → information → action.</p><ol class="cs-steps rv"><li><i>01</i><div><b>Need</b><span>What does the user need?</span></div></li><li><i>02</i><div><b>Discover</b><span>Which service can help?</span></div></li><li><i>03</i><div><b>Explore</b><span>What does the service provide?</span></div></li><li><i>04</i><div><b>Understand</b><span>How does it work?</span></div></li><li><i>05</i><div><b>Act</b><span>What should they do next?</span></div></li></ol><div class="cs-dec rv"><article><span class=mono>Before · Service categories</span><b>Start with a department</b><p>A caregiver looking for help at home has to choose between service names such as Home Care and Home Health before seeing what support is available.</p></article><article><span class=mono>After · Guided finder</span><b>Start with a need</b><p>The caregiver can pick “I need care or support at home” under Families / Patients. Care Services then explains the available options and how to enquire.</p></article></div></div>
-      </section><div class="wrap"><div class="cs-gal"><figure class="mc wide" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open The Castor Health finder"><span class="im"><img src="../assets/cases/castor-health/ca-finder.jpg" alt="The Castor Health finder, with six options including Families / Patients for people who need care or support at home." loading="lazy" width="1504" height="943"></span><span class="mc-bar"><b>The Castor Health finder</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">The Castor Health finder, with six options including Families / Patients for people who need care or support at home.</figcaption></figure></div></div>
+      </section><div class="wrap"><div class="cs-gal"><figure class="mc wide" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Guided finder"><span class="im"><img src="../assets/cases/castor-health/ca-finder.jpg" alt="Guided finder — The Castor Health finder, with six options including Families / Patients for people who need care or support at home." loading="lazy" width="1504" height="943"></span><span class="mc-bar"><b>Guided finder</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">The Castor Health finder, with six options including Families / Patients for people who need care or support at home.</figcaption></figure></div></div>
       <section class="wrap cs-sec">
         <div class="cs-lab"><span class="mono">04</span><b>Key decisions</b></div>
         <div class="cs-body"><h2 class="split">Why it works the way it does</h2><div class="cs-dec rv"><article><span class=mono>Decision 01</span><b>Need-first entry</b><p>Rather than presenting a long list of services up front, the experience opens with a guided entry point based on intent — so people reach the right service without needing to understand Castor’s internal structure.</p></article><article><span class=mono>Decision 02</span><b>Dedicated service journeys</b><p>Each major service has its own focused experience, so people can understand the offering, the process, the benefits and the next step without unnecessary information.</p></article><article><span class=mono>Decision 03</span><b>Clear action hierarchy</b><p>Important actions — enquiries, service requests, admissions and contacting Castor — have clear visual priority throughout the experience.</p></article><article><span class=mono>Decision 04</span><b>Two levels of navigation</b><p>The main menu names the six services; inside each one, a light second bar holds that service’s own pages, and a teal pill always shows where you are.</p></article><article><span class=mono>Decision 05</span><b>One hero system, six services</b><p>Every service opens with the same rounded photo hero — a two-tone headline, a short promise and two actions — so very different offerings still feel like one organisation.</p></article><article><span class=mono>Decision 06</span><b>Commerce built for healthcare</b><p>The supplies shop shows billing codes and stock status on every product, and equipment is organised by need and by location.</p></article></div></div>
@@ -105,16 +116,16 @@
       <section class="wrap cs-sec">
         <div class="cs-lab"><span class="mono">05</span><b>Screens</b></div>
         <div class="cs-body"><h2 class="split">The website</h2><p class="big rv">The home page, the main service pages, and the medical supplies shop.</p></div>
-      </section><div class="wrap"><div class="cs-gal"><figure class="mc wide" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Home"><span class="im"><img src="../assets/cases/castor-health/ca-home.jpg" alt="Home — One promise for the whole organisation, with every service named in the introduction." loading="lazy" width="1505" height="946"></span><span class="mc-bar"><b>Home</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">One promise for the whole organisation, with every service named in the introduction.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Care Services"><span class="im"><img src="../assets/cases/castor-health/ca-care.jpg" alt="Care Services — Home care, home health and specialist care, each one level down in the service bar." loading="lazy" width="1497" height="945"></span><span class="mc-bar"><b>Care Services</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Home care, home health and specialist care, each one level down in the service bar.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Medical Equipment &amp; Supplies"><span class="im"><img src="../assets/cases/castor-health/ca-supplies.jpg" alt="Medical Equipment &amp; Supplies — The e-commerce side of Castor, with shopping and B2B enquiries as the two actions." loading="lazy" width="1502" height="944"></span><span class="mc-bar"><b>Medical Equipment &amp; Supplies</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">The e-commerce side of Castor, with shopping and B2B enquiries as the two actions.</figcaption></figure><figure class="mc wide" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Medical Transportation"><span class="im"><img src="../assets/cases/castor-health/ca-transport.jpg" alt="Medical Transportation — Booking a ride comes first, backed by three quick reassurances." loading="lazy" width="1502" height="944"></span><span class="mc-bar"><b>Medical Transportation</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Booking a ride comes first, backed by three quick reassurances.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Health Institute"><span class="im"><img src="../assets/cases/castor-health/ca-institute.jpg" alt="Health Institute — Training and certification, leading to the schedule and enrolment." loading="lazy" width="1504" height="946"></span><span class="mc-bar"><b>Health Institute</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Training and certification, leading to the schedule and enrolment.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Health Care Staffing"><span class="im"><img src="../assets/cases/castor-health/ca-staffing.jpg" alt="Health Care Staffing — Staffing for facilities, with a way back to the main home page." loading="lazy" width="1502" height="945"></span><span class="mc-bar"><b>Health Care Staffing</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Staffing for facilities, with a way back to the main home page.</figcaption></figure><figure class="mc wide" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Equipment menu"><span class="im"><img src="../assets/cases/castor-health/ca-equipment.jpg" alt="Equipment menu — Equipment grouped by need, with durable medical equipment split by location." loading="lazy" width="1494" height="922"></span><span class="mc-bar"><b>Equipment menu</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Equipment grouped by need, with durable medical equipment split by location.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Shop"><span class="im"><img src="../assets/cases/castor-health/ca-shop.jpg" alt="Shop — Search, a cart, twelve categories, and product cards with billing codes and stock status." loading="lazy" width="1497" height="947"></span><span class="mc-bar"><b>Shop</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Search, a cart, twelve categories, and product cards with billing codes and stock status.</figcaption></figure></div></div>
+      </section><div class="wrap"><div class="cs-gal"><figure class="mc wide" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Home"><span class="im"><img src="../assets/cases/castor-health/ca-home.jpg" alt="Home — One promise for the whole organisation, with every service named in the introduction." loading="lazy" width="1505" height="946"></span><span class="mc-bar"><b>Home</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">One promise for the whole organisation, with every service named in the introduction.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Care Services"><span class="im"><img src="../assets/cases/castor-health/ca-care.jpg" alt="Care Services — Home care, home health and specialist care, each one level down in the service bar." loading="lazy" width="1497" height="945"></span><span class="mc-bar"><b>Care Services</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Home care, home health and specialist care, each one level down in the service bar.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Medical Equipment &amp; Supplies"><span class="im"><img src="../assets/cases/castor-health/ca-supplies.jpg" alt="Medical Equipment &amp; Supplies — The e-commerce side of Castor, with shopping and B2B enquiries as the two actions." loading="lazy" width="1502" height="944"></span><span class="mc-bar"><b>Medical Equipment &amp; Supplies</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">The e-commerce side of Castor, with shopping and B2B enquiries as the two actions.</figcaption></figure><figure class="mc wide" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Medical Transportation"><span class="im"><img src="../assets/cases/castor-health/ca-transport.jpg" alt="Medical Transportation — Booking a ride comes first, backed by three quick reassurances." loading="lazy" width="1502" height="944"></span><span class="mc-bar"><b>Medical Transportation</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Booking a ride comes first, backed by three quick reassurances.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Health Institute"><span class="im"><img src="../assets/cases/castor-health/ca-institute.jpg" alt="Health Institute — Training and certification, leading to the schedule and enrolment." loading="lazy" width="1504" height="946"></span><span class="mc-bar"><b>Health Institute</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Training and certification, leading to the schedule and enrolment.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Health Care Staffing"><span class="im"><img src="../assets/cases/castor-health/ca-staffing.jpg" alt="Health Care Staffing — Staffing for facilities, with a way back to the main home page." loading="lazy" width="1502" height="945"></span><span class="mc-bar"><b>Health Care Staffing</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Staffing for facilities, with a way back to the main home page.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Equipment menu"><span class="im"><img src="../assets/cases/castor-health/ca-equipment.jpg" alt="Equipment menu — Equipment grouped by need, with durable medical equipment split by location." loading="lazy" width="1494" height="922"></span><span class="mc-bar"><b>Equipment menu</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Equipment grouped by need, with durable medical equipment split by location.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Shop"><span class="im"><img src="../assets/cases/castor-health/ca-shop.jpg" alt="Shop — Search, a cart, twelve categories, and product cards with billing codes and stock status." loading="lazy" width="1497" height="947"></span><span class="mc-bar"><b>Shop</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Search, a cart, twelve categories, and product cards with billing codes and stock status.</figcaption></figure></div></div>
       <section class="wrap cs-sec">
         <div class="cs-lab"><span class="mono">06</span><b>Visual system</b></div>
         <div class="cs-body"><h2 class="split">Colour</h2><ul class="cs-pal rv"><li><i style="background:#0E1B33"></i>Castor Navy<small>#0E1B33</small></li><li><i style="background:#198387"></i>Care Teal<small>#198387</small></li><li><i style="background:#F1F9F9"></i>Mint Wash<small>#F1F9F9</small></li><li><i style="background:#FFFFFF"></i>White<small>#FFFFFF</small></li></ul></div>
       </section>
 
       <section class="wrap cs-res">
-        <div class="cs-num"><b data-count="9">9</b><span class="mono">screens in this case study</span></div>
-        <div><p class="mono" style="color:var(--acc);margin-bottom:18px">Outcome — What changed</p>
-          <p class="cs-paint" data-paint><span class="pw">What</span> <span class="pw">changed</span></p><p class="sub rv">Want the full walkthrough of this project? <a class="u" href="../contact.html">Let’s talk</a></p><ol class="cs-list rv"><li><b>A clearer structure for a multi-service healthcare platform</b><span></span></li><li><b>Distinct but connected journeys for each healthcare offering</b><span></span></li><li><b>A need-first approach to service discovery</b><span></span></li><li><b>A modern, trustworthy and responsive healthcare interface</b><span></span></li></ol></div>
+        <div class="cs-lab"><span class="mono">07</span><b>Outcome</b></div>
+        <div><h2>The result</h2>
+          <p class="cs-paint" data-paint><span class="pw">The</span> <span class="pw">site</span> <span class="pw">opens</span> <span class="pw">with</span> <span class="pw">the</span> <span class="pw">visitor’s</span> <span class="pw">need,</span> <span class="pw">then</span> <span class="pw">leads</span> <span class="pw">to</span> <span class="pw">one</span> <span class="pw">clear</span> <span class="pw">service</span> <span class="pw">and</span> <span class="pw">one</span> <span class="pw">clear</span> <span class="pw">next</span> <span class="pw">step.</span></p><p class="sub rv">Want the full walkthrough of this project? <a class="u" href="../contact.html">Let’s talk</a></p><h3>What I delivered</h3><ol class="cs-list rv"><li><b>A clearer structure for a multi-service healthcare platform</b><span></span></li><li><b>Distinct but connected journeys for each healthcare offering</b><span></span></li><li><b>A need-first approach to service discovery</b><span></span></li><li><b>A modern, trustworthy and responsive healthcare interface</b><span></span></li></ol></div>
       </section>
       <a class="cs-next" href="../work/isofiniti.html" data-cur="Next">
         <img src="../assets/work/isofiniti.jpg" alt="" loading="lazy">
@@ -136,7 +147,7 @@
             <p class="ft-av"><i class="dot"></i>Available for work</p>
             <p class="ft-mu">Pollachi, Tamil Nadu · Working with teams anywhere</p>
           </div>
-          <div><h4>Site</h4><ul><li><a href="../index.html">Home</a></li><li><a href="../work.html">Work</a></li><li><a href="../services.html">Services</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
+          <div><h4>Site</h4><ul><li><a href="../index.html">Home</a></li><li><a href="../work.html">Work</a></li><li><a href="../services.html">Services</a></li><li><a href="../about.html">About</a></li><li><a href="../playground.html">Playground</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
           <div><h4>Services</h4><ul><li><a href="../services.html#ui-ux">UI/UX design</a></li><li><a href="../services.html#branding">Branding</a></li><li><a href="../services.html#ai-video-motion">AI video &amp; motion</a></li><li><a href="../services.html#ai-development">AI development</a></li><li><a href="../services.html#web-design">Web design</a></li></ul></div>
           <div><h4>Follow</h4><ul><li><a href="https://www.linkedin.com/in/vishnu-mk-a056a72b9/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/vishnu_mk" target="_blank" rel="noopener">Behance</a></li><li><a href="https://www.instagram.com/vishmk_design/" target="_blank" rel="noopener">Instagram</a></li><li><a href="../assets/Vishnu-MK-Resume.pdf?v=fcfaa959a321" target="_blank" rel="noopener">Résumé (PDF)</a></li></ul></div>
         </div>
@@ -152,7 +163,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="../main.js?v=e7a5f15d" defer></script>
-  <script src="../fx.js?v=e7a5f15d" defer></script>
+  <script src="../main.js?v=8cf15ad6" defer></script>
+  <script src="../fx.js?v=8cf15ad6" defer></script>
 </body>
 </html>

@@ -1,30 +1,40 @@
 <!DOCTYPE html>
-<html lang="en" class="ld">
+<html lang="en" class="show-all">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Isofiniti 3D Website case study | Vishnu MK</title>
   <meta name="description" content="Designing a bold digital presence for ISOFINITI that combines technology, visual storytelling, 3D elements and a confident brand identity.">
   <meta name="theme-color" content="#0b0b0b">
+  <link rel="canonical" href="https://vishnu-mk-design.github.io/portfolio/work/isofiniti.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vishnu MK">
+  <meta property="og:url" content="https://vishnu-mk-design.github.io/portfolio/work/isofiniti.html">
   <meta property="og:title" content="Isofiniti 3D Website case study | Vishnu MK">
   <meta property="og:description" content="Designing a bold digital presence for ISOFINITI that combines technology, visual storytelling, 3D elements and a confident brand identity.">
   <meta property="og:image" content="https://vishnu-mk-design.github.io/portfolio/assets/work/isofiniti.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=e7a5f15d">
-  <link rel="stylesheet" href="../pages.css?v=e7a5f15d">
+  <link rel="stylesheet" href="../style.css?v=8cf15ad6">
+  <link rel="stylesheet" href="../pages.css?v=8cf15ad6">
   <script>
-    (function(){var d=document.documentElement,inside=false;
-      try{inside=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
-      if(inside||matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.remove('ld');}
+    /* html.show-all = everything visible. It is the default without JavaScript, and comes back if the scripts cannot start. */
+    (function(){var c=document.documentElement.classList,skip=false;
+      c.remove('show-all');
+      try{skip=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+      try{if(sessionStorage.getItem('vmk-in'))skip=true;sessionStorage.setItem('vmk-in','1');}catch(e){}
+      if(!skip&&!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('ld');
       window.__ldr=new Promise(function(r){window.__ldrDone=r;});
-      if(!d.classList.contains('ld'))window.__ldrDone();
+      if(!c.contains('ld'))window.__ldrDone();
+      var all=function(){c.remove('ld');c.add('show-all');window.__ldrDone();};
+      setTimeout(function(){if(!window.__go)all();},4500);
+      addEventListener('error',function(e){if(/main\.js/.test(e.filename||'')&&!c.contains('pg-in'))all();});
       window.__vt=null;
       addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;window.__vt=v;var n=function(){};v.ready.catch(n);v.finished.catch(n);v.updateCallbackDone&&v.updateCallbackDone.catch(n);});
       addEventListener('pageswap',function(e){var v=e.viewTransition;if(!v)return;var n=function(){};v.ready.catch(n);v.finished.catch(n);});
-      setTimeout(function(){window.__ldrDone();d.classList.remove('ld');},8000);
     })();
   </script>
 </head>
@@ -40,13 +50,13 @@
       </div>
     </div>
   </div>
-  <div class="gblur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="gblur" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="cur" aria-hidden="true"><span></span></div>
 
   <header class="hd" id="hd">
     <div class="hd-in wrap">
       <a class="logo" href="../index.html" aria-label="Vishnu MK, home">
-        <img src="../assets/me/portrait-cutout-768.webp" alt="" width="34" height="34">
+        <img src="../assets/me/avatar-96.webp" alt="" width="34" height="34">
         <span>Vishnu</span>
       </a>
       <div class="hd-st" aria-hidden="true">
@@ -57,17 +67,18 @@
         <a href="../work.html" class="is-current" aria-current="page">Work</a>
         <a href="../services.html">Services</a>
         <a href="../about.html">About</a>
+        <a href="../playground.html">Playground</a>
       </nav>
       <a class="btn acc sm" href="../contact.html">Start a project <span class="ic"><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
       <button class="mb" type="button" aria-expanded="false" aria-controls="mnav"><span></span><b>Menu</b></button>
     </div>
   </header>
   <div class="mnav" id="mnav" data-lenis-prevent inert>
-    <ul><li><a class="big" href="../index.html" style="--i:0"><i>01</i>Home</a></li><li><a class="big" href="../work.html" style="--i:1"><i>02</i>Work</a></li><li><a class="big" href="../services.html" style="--i:2"><i>03</i>Services</a></li><li><a class="big" href="../about.html" style="--i:3"><i>04</i>About</a></li><li><a class="big" href="../contact.html" style="--i:4"><i>05</i>Contact</a></li></ul>
+    <ul><li><a class="big" href="../index.html" style="--i:0"><i>01</i>Home</a></li><li><a class="big" href="../work.html" style="--i:1"><i>02</i>Work</a></li><li><a class="big" href="../services.html" style="--i:2"><i>03</i>Services</a></li><li><a class="big" href="../about.html" style="--i:3"><i>04</i>About</a></li><li><a class="big" href="../playground.html" style="--i:4"><i>05</i>Playground</a></li><li><a class="big" href="../contact.html" style="--i:5"><i>06</i>Contact</a></li></ul>
     <div class="mnav-f"><a href="mailto:vishnu46mk@gmail.com">vishnu46mk@gmail.com</a><span><i class="dot"></i>Available for work</span></div>
   </div>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <article class="cs">
       <section class="cs-hero" aria-labelledby="cs-h">
@@ -78,11 +89,11 @@
               <h1 class="cs-t" id="cs-h" data-chars><span class="sr-only">Isofiniti 3D Website</span><span aria-hidden="true" style="display:contents"><span class="w"><span class="ch"><span style="--i:0">I</span></span><span class="ch"><span style="--i:1">s</span></span><span class="ch"><span style="--i:2">o</span></span><span class="ch"><span style="--i:3">f</span></span><span class="ch"><span style="--i:4">i</span></span><span class="ch"><span style="--i:5">n</span></span><span class="ch"><span style="--i:6">i</span></span><span class="ch"><span style="--i:7">t</span></span><span class="ch"><span style="--i:8">i</span></span></span> <span class="w"><span class="ch"><span style="--i:9">3</span></span><span class="ch"><span style="--i:10">D</span></span></span> <span class="w"><span class="ch"><span style="--i:11">W</span></span><span class="ch"><span style="--i:12">e</span></span><span class="ch"><span style="--i:13">b</span></span><span class="ch"><span style="--i:14">s</span></span><span class="ch"><span style="--i:15">i</span></span><span class="ch"><span style="--i:16">t</span></span><span class="ch"><span style="--i:17">e</span></span></span></span></h1>
               <p class="cs-lead pg-fade">Designing a bold digital presence for ISOFINITI that combines technology, visual storytelling, 3D elements and a confident brand identity.</p>
               <p class="mono cs-k pg-fade">Technology · Agency website · Brand experience</p>
-              <div class="cs-go pg-fade"><a class="btn acc" href="http://3d.isofiniti.com/" target="_blank" rel="noopener">Visit live site <span class="ic"><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a></div>
+              <div class="cs-go pg-fade"><a class="btn acc" href="https://3d.isofiniti.com/" target="_blank" rel="noopener">Visit live site <span class="ic"><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a></div>
             </div>
-            <figure class="cs-media pg-fade" data-cs-media><div class="cs-mi"><video autoplay muted loop playsinline preload="metadata" poster="../assets/cases/isofiniti/isofiniti-light.jpg"><source src="../assets/cases/isofiniti/isofiniti-light.mp4" type="video/mp4"></video></div></figure>
+            <figure class="cs-media pg-fade" data-cs-media><div class="cs-mi"><video data-auto muted loop playsinline controls preload="none" poster="../assets/cases/isofiniti/isofiniti-light.jpg" width="1280" height="720" aria-label="Isofiniti 3D Website walkthrough, silent video"><source src="../assets/cases/isofiniti/isofiniti-light-480.mp4" type="video/mp4" media="(max-width: 700px)"><source src="../assets/cases/isofiniti/isofiniti-light.mp4" type="video/mp4"></video><button class="vbtn" type="button" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path class="i-pl" d="M4 2.2v9.6L11.6 7z"/><path class="i-pa" d="M3.6 2.4h2.3v9.2H3.6zM8.1 2.4h2.3v9.2H8.1z"/></svg><span class="sr-only">Play video</span></button></div></figure>
           </div>
-          <dl class="cs-facts rv"><div><dt class="mono">Role</dt><dd>UI/UX Designer</dd></div><div><dt class="mono">Company</dt><dd>Arijentek Solution (ISOFINITI, US)</dd></div><div><dt class="mono">Platform</dt><dd>Responsive web</dd></div><div><dt class="mono">Year</dt><dd>2026</dd></div><div><dt class="mono">Tools</dt><dd>Figma · Figma AI · Claude Code · ChatGPT</dd></div><div><dt class="mono">Links</dt><dd><a class="u" href="http://3d.isofiniti.com/" target="_blank" rel="noopener">Live site ↗</a></dd></div></dl>
+          <dl class="cs-facts rv"><div><dt class="mono">Role</dt><dd>UI/UX Designer</dd></div><div><dt class="mono">Company</dt><dd>Arijentek Solution (ISOFINITI, US)</dd></div><div><dt class="mono">Platform</dt><dd>Responsive web</dd></div><div><dt class="mono">Year</dt><dd>2026</dd></div><div><dt class="mono">Tools</dt><dd>Figma · Figma AI · Claude Code · ChatGPT</dd></div><div><dt class="mono">Links</dt><dd><a class="u" href="https://3d.isofiniti.com/" target="_blank" rel="noopener">Live site ↗</a></dd></div></dl>
         </div>
       </section>
 
@@ -105,12 +116,12 @@
       <section class="wrap cs-sec">
         <div class="cs-lab"><span class="mono">05</span><b>Screens</b></div>
         <div class="cs-body"><h2 class="split">The website</h2><p class="big rv">The homepage in motion, its sections on desktop, and the same site on a phone.</p></div>
-      </section><div class="wrap"><div class="cs-gal"><figure class="mc wide" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Hero"><span class="im"><img src="../assets/cases/isofiniti/iso-hero.jpg" alt="Hero — Iso, the mascot, introduces the brand beside the headline." loading="lazy" width="1502" height="894"></span><span class="mc-bar"><b>Hero</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Iso, the mascot, introduces the brand beside the headline.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Introduction"><span class="im"><img src="../assets/cases/isofiniti/iso-intro.jpg" alt="Introduction — What ISOFINITI does, set among glass 3D icons for web, data and AI." loading="lazy" width="1520" height="897"></span><span class="mc-bar"><b>Introduction</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">What ISOFINITI does, set among glass 3D icons for web, data and AI.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Services"><span class="im"><img src="../assets/cases/isofiniti/iso-services.jpg" alt="Services — Service cards for UI/UX and 3D, full-stack platforms and AI automation." loading="lazy" width="1520" height="902"></span><span class="mc-bar"><b>Services</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Service cards for UI/UX and 3D, full-stack platforms and AI automation.</figcaption></figure><figure class="mc wide" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Case studies"><span class="im"><img src="../assets/cases/isofiniti/iso-work.jpg" alt="Case studies — Selected work presented full-bleed." loading="lazy" width="1517" height="899"></span><span class="mc-bar"><b>Case studies</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Selected work presented full-bleed.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Process"><span class="im"><img src="../assets/cases/isofiniti/iso-framework.jpg" alt="Process — The glass N mark lights the way into the framework behind the work." loading="lazy" width="1520" height="901"></span><span class="mc-bar"><b>Process</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">The glass N mark lights the way into the framework behind the work.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Point of view"><span class="im"><img src="../assets/cases/isofiniti/iso-pov.jpg" alt="Point of view — What the company stands for, with Iso at work beside it." loading="lazy" width="1520" height="897"></span><span class="mc-bar"><b>Point of view</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">What the company stands for, with Iso at work beside it.</figcaption></figure><figure class="mc wide" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Contact &amp; footer"><span class="im"><img src="../assets/cases/isofiniti/iso-contact.jpg" alt="Contact &amp; footer — A single open question and message field, above the footer." loading="lazy" width="1520" height="904"></span><span class="mc-bar"><b>Contact &amp; footer</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">A single open question and message field, above the footer.</figcaption></figure><div class="cs-phones rv"><figure><div class="im"><img src="../assets/cases/isofiniti/iso-m1.jpg" alt="Mobile — hero — The hero on a phone." loading="lazy" width="402" height="874"></div><figcaption><b>Mobile</b>hero — The hero on a phone.</figcaption></figure><figure><div class="im"><img src="../assets/cases/isofiniti/iso-m2.jpg" alt="Mobile — process — The four process steps on a phone." loading="lazy" width="402" height="874"></div><figcaption><b>Mobile</b>process — The four process steps on a phone.</figcaption></figure><figure><div class="im"><img src="../assets/cases/isofiniti/iso-m3.jpg" alt="Mobile — point of view — The point-of-view carousel on a phone." loading="lazy" width="402" height="874"></div><figcaption><b>Mobile</b>point of view — The point-of-view carousel on a phone.</figcaption></figure><figure><div class="im"><img src="../assets/cases/isofiniti/iso-m4.jpg" alt="Mobile — contact — The contact form and footer on a phone." loading="lazy" width="402" height="874"></div><figcaption><b>Mobile</b>contact — The contact form and footer on a phone.</figcaption></figure></div></div></div>
+      </section><div class="wrap"><div class="cs-gal"><figure class="mc wide" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Hero"><span class="im"><img src="../assets/cases/isofiniti/iso-hero.jpg" alt="Hero — Iso, the mascot, introduces the brand beside the headline." loading="lazy" width="1502" height="894"></span><span class="mc-bar"><b>Hero</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Iso, the mascot, introduces the brand beside the headline.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Introduction"><span class="im"><img src="../assets/cases/isofiniti/iso-intro.jpg" alt="Introduction — What ISOFINITI does, set among glass 3D icons for web, data and AI." loading="lazy" width="1520" height="897"></span><span class="mc-bar"><b>Introduction</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">What ISOFINITI does, set among glass 3D icons for web, data and AI.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Services"><span class="im"><img src="../assets/cases/isofiniti/iso-services.jpg" alt="Services — Service cards for UI/UX and 3D, full-stack platforms and AI automation." loading="lazy" width="1520" height="902"></span><span class="mc-bar"><b>Services</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Service cards for UI/UX and 3D, full-stack platforms and AI automation.</figcaption></figure><figure class="mc wide" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Case studies"><span class="im"><img src="../assets/cases/isofiniti/iso-work.jpg" alt="Case studies — Selected work presented full-bleed." loading="lazy" width="1517" height="899"></span><span class="mc-bar"><b>Case studies</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Selected work presented full-bleed.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Process"><span class="im"><img src="../assets/cases/isofiniti/iso-framework.jpg" alt="Process — The glass N mark lights the way into the framework behind the work." loading="lazy" width="1520" height="901"></span><span class="mc-bar"><b>Process</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">The glass N mark lights the way into the framework behind the work.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Point of view"><span class="im"><img src="../assets/cases/isofiniti/iso-pov.jpg" alt="Point of view — What the company stands for, with Iso at work beside it." loading="lazy" width="1520" height="897"></span><span class="mc-bar"><b>Point of view</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">What the company stands for, with Iso at work beside it.</figcaption></figure><figure class="mc wide" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Contact &amp; footer"><span class="im"><img src="../assets/cases/isofiniti/iso-contact.jpg" alt="Contact &amp; footer — A single open question and message field, above the footer." loading="lazy" width="1520" height="904"></span><span class="mc-bar"><b>Contact &amp; footer</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">A single open question and message field, above the footer.</figcaption></figure><div class="cs-phones rv"><figure><div class="im"><img src="../assets/cases/isofiniti/iso-m1.jpg" alt="Mobile hero — The hero on a phone." loading="lazy" width="402" height="874"></div><figcaption><b>Mobile hero</b>The hero on a phone.</figcaption></figure><figure><div class="im"><img src="../assets/cases/isofiniti/iso-m2.jpg" alt="Mobile process — The four process steps on a phone." loading="lazy" width="402" height="874"></div><figcaption><b>Mobile process</b>The four process steps on a phone.</figcaption></figure><figure><div class="im"><img src="../assets/cases/isofiniti/iso-m3.jpg" alt="Mobile point of view — The point-of-view carousel on a phone." loading="lazy" width="402" height="874"></div><figcaption><b>Mobile point of view</b>The point-of-view carousel on a phone.</figcaption></figure><figure><div class="im"><img src="../assets/cases/isofiniti/iso-m4.jpg" alt="Mobile contact — The contact form and footer on a phone." loading="lazy" width="402" height="874"></div><figcaption><b>Mobile contact</b>The contact form and footer on a phone.</figcaption></figure></div></div></div>
 
       <section class="wrap cs-res">
-        <div class="cs-num"><b data-count="11">11</b><span class="mono">screens in this case study</span></div>
-        <div><p class="mono" style="color:var(--acc);margin-bottom:18px">Outcome — What changed</p>
-          <p class="cs-paint" data-paint><span class="pw">This</span> <span class="pw">project</span> <span class="pw">let</span> <span class="pw">me</span> <span class="pw">work</span> <span class="pw">across</span> <span class="pw">both</span> <span class="pw">product</span> <span class="pw">and</span> <span class="pw">brand</span> <span class="pw">experience</span> <span class="pw">—</span> <span class="pw">from</span> <span class="pw">structuring</span> <span class="pw">the</span> <span class="pw">website</span> <span class="pw">to</span> <span class="pw">developing</span> <span class="pw">its</span> <span class="pw">visual</span> <span class="pw">language</span> <span class="pw">—</span> <span class="pw">and</span> <span class="pw">explore</span> <span class="pw">how</span> <span class="pw">3D,</span> <span class="pw">mascot</span> <span class="pw">design</span> <span class="pw">and</span> <span class="pw">motion</span> <span class="pw">can</span> <span class="pw">work</span> <span class="pw">together</span> <span class="pw">to</span> <span class="pw">create</span> <span class="pw">a</span> <span class="pw">stronger</span> <span class="pw">digital</span> <span class="pw">identity.</span></p><p class="sub rv">Want the full walkthrough of this project? <a class="u" href="../contact.html">Let’s talk</a></p><ol class="cs-list rv"><li><b>A new website direction for the ISOFINITI brand</b><span></span></li><li><b>A structure built around identity, capabilities, services, work and contact</b><span></span></li><li><b>A consistent visual system across the core pages</b><span></span></li><li><b>The Iso mascot integrated into the digital experience</b><span></span></li><li><b>3D and animation concepts that set it apart from a conventional agency site</b><span></span></li></ol></div>
+        <div class="cs-lab"><span class="mono">06</span><b>Outcome</b></div>
+        <div><h2>What I learned</h2>
+          <p class="cs-paint" data-paint><span class="pw">This</span> <span class="pw">project</span> <span class="pw">let</span> <span class="pw">me</span> <span class="pw">work</span> <span class="pw">across</span> <span class="pw">both</span> <span class="pw">product</span> <span class="pw">and</span> <span class="pw">brand</span> <span class="pw">experience</span> <span class="pw">—</span> <span class="pw">from</span> <span class="pw">structuring</span> <span class="pw">the</span> <span class="pw">website</span> <span class="pw">to</span> <span class="pw">developing</span> <span class="pw">its</span> <span class="pw">visual</span> <span class="pw">language</span> <span class="pw">—</span> <span class="pw">and</span> <span class="pw">explore</span> <span class="pw">how</span> <span class="pw">3D,</span> <span class="pw">mascot</span> <span class="pw">design</span> <span class="pw">and</span> <span class="pw">motion</span> <span class="pw">can</span> <span class="pw">work</span> <span class="pw">together</span> <span class="pw">to</span> <span class="pw">create</span> <span class="pw">a</span> <span class="pw">stronger</span> <span class="pw">digital</span> <span class="pw">identity.</span></p><p class="sub rv">Want the full walkthrough of this project? <a class="u" href="../contact.html">Let’s talk</a></p><h3>What I delivered</h3><ol class="cs-list rv"><li><b>A new website direction for the ISOFINITI brand</b><span></span></li><li><b>A structure built around identity, capabilities, services, work and contact</b><span></span></li><li><b>A consistent visual system across the core pages</b><span></span></li><li><b>The Iso mascot integrated into the digital experience</b><span></span></li><li><b>3D and animation concepts that set it apart from a conventional agency site</b><span></span></li></ol></div>
       </section>
       <a class="cs-next" href="../work/bellora.html" data-cur="Next">
         <img src="../assets/work/bellora.webp" alt="" loading="lazy">
@@ -132,7 +143,7 @@
             <p class="ft-av"><i class="dot"></i>Available for work</p>
             <p class="ft-mu">Pollachi, Tamil Nadu · Working with teams anywhere</p>
           </div>
-          <div><h4>Site</h4><ul><li><a href="../index.html">Home</a></li><li><a href="../work.html">Work</a></li><li><a href="../services.html">Services</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
+          <div><h4>Site</h4><ul><li><a href="../index.html">Home</a></li><li><a href="../work.html">Work</a></li><li><a href="../services.html">Services</a></li><li><a href="../about.html">About</a></li><li><a href="../playground.html">Playground</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
           <div><h4>Services</h4><ul><li><a href="../services.html#ui-ux">UI/UX design</a></li><li><a href="../services.html#branding">Branding</a></li><li><a href="../services.html#ai-video-motion">AI video &amp; motion</a></li><li><a href="../services.html#ai-development">AI development</a></li><li><a href="../services.html#web-design">Web design</a></li></ul></div>
           <div><h4>Follow</h4><ul><li><a href="https://www.linkedin.com/in/vishnu-mk-a056a72b9/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/vishnu_mk" target="_blank" rel="noopener">Behance</a></li><li><a href="https://www.instagram.com/vishmk_design/" target="_blank" rel="noopener">Instagram</a></li><li><a href="../assets/Vishnu-MK-Resume.pdf?v=fcfaa959a321" target="_blank" rel="noopener">Résumé (PDF)</a></li></ul></div>
         </div>
@@ -148,7 +159,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="../main.js?v=e7a5f15d" defer></script>
-  <script src="../fx.js?v=e7a5f15d" defer></script>
+  <script src="../main.js?v=8cf15ad6" defer></script>
+  <script src="../fx.js?v=8cf15ad6" defer></script>
 </body>
 </html>

@@ -1,98 +1,163 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="show-all">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111112">
-  <title>Playground — Vishnu MK</title>
-  <meta name="description" content="Explore Vishnu MK’s playable design experiments, including DIMENSION — Skyline Shift, a 3D rooftop parkour game.">
+  <title>Playground | Vishnu MK</title>
+  <meta name="description" content="Playable experiments in game design and interaction by Vishnu MK.">
+  <meta name="theme-color" content="#0b0b0b">
   <link rel="canonical" href="https://vishnu-mk-design.github.io/portfolio/playground.html">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://vishnu-mk-design.github.io/portfolio/playground.html">
   <meta property="og:site_name" content="Vishnu MK">
-  <meta property="og:title" content="Playground — Vishnu MK">
-  <meta property="og:description" content="Play DIMENSION — Skyline Shift, a 3D rooftop parkour time trial.">
-  <meta property="og:image" content="https://vishnu-mk-design.github.io/portfolio/dimension-eclipse.webp">
+  <meta property="og:url" content="https://vishnu-mk-design.github.io/portfolio/playground.html">
+  <meta property="og:title" content="Playground | Vishnu MK">
+  <meta property="og:description" content="Playable experiments in game design and interaction by Vishnu MK.">
+  <meta property="og:image" content="https://vishnu-mk-design.github.io/portfolio/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%230a0a0b'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='6'%20fill='%23ff3b30'/%3E%3C/svg%3E">
-  <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="theme.js?v=5"></script>
-  <link rel="stylesheet" href="portfolio.css?v=21">
-  <link rel="stylesheet" href="home.css?v=30">
-  <link rel="stylesheet" href="legacy-pages.css?v=9">
-  <script src="site.js?v=34" defer></script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="dimension-eclipse.webp">
+  <link rel="stylesheet" href="style.css?v=8cf15ad6">
+  <link rel="stylesheet" href="pages.css?v=8cf15ad6">
+  <script>
+    /* html.show-all = everything visible. It is the default without JavaScript, and comes back if the scripts cannot start. */
+    (function(){var c=document.documentElement.classList,skip=false;
+      c.remove('show-all');
+      try{skip=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+      try{if(sessionStorage.getItem('vmk-in'))skip=true;sessionStorage.setItem('vmk-in','1');}catch(e){}
+      if(!skip&&!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('ld');
+      window.__ldr=new Promise(function(r){window.__ldrDone=r;});
+      if(!c.contains('ld'))window.__ldrDone();
+      var all=function(){c.remove('ld');c.add('show-all');window.__ldrDone();};
+      setTimeout(function(){if(!window.__go)all();},4500);
+      addEventListener('error',function(e){if(/main\.js/.test(e.filename||'')&&!c.contains('pg-in'))all();});
+      window.__vt=null;
+      addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;window.__vt=v;var n=function(){};v.ready.catch(n);v.finished.catch(n);v.updateCallbackDone&&v.updateCallbackDone.catch(n);});
+      addEventListener('pageswap',function(e){var v=e.viewTransition;if(!v)return;var n=function(){};v.ready.catch(n);v.finished.catch(n);});
+    })();
+  </script>
 </head>
-<body id="top" class="playground-page inner-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="header-inner frame">
-      <a class="signature" href="index.html" aria-label="VishnuMK, home">VishnuMK</a>
-      <div class="header-controls">
-        <button class="theme" type="button" aria-pressed="false" aria-label="Dark mode" hidden>
-          <span class="theme-icon" aria-hidden="true"><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 15.5A9 9 0 0 1 8.5 3.1 9 9 0 1 0 20.9 15.5Z"/></svg></span>
-        </button>
-        <a class="header-cta" href="contact.html">Let’s talk<span class="arrow" aria-hidden="true">↗</span></a>
-        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation" hidden><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+<body class="pg-play">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="ldr" aria-hidden="true">
+    <div class="ldr-c">
+      <div class="ldr-line"><div class="ldr-word"><span style="--i:0">V</span><span style="--i:1">I</span><span style="--i:2">S</span><span style="--i:3">H</span><span style="--i:4">N</span><span style="--i:5">U</span><span class="ldr-sp"> </span><span style="--i:7">M</span><span style="--i:8">K</span></div></div>
+      <div class="ldr-meta">
+        <div class="ldr-rule"><i></i></div>
+        <div class="ldr-info"><span><i class="dot"></i>Vishnu MK — Portfolio 2026</span><span class="ldr-n">000</span></div>
       </div>
-      <nav class="main-nav" id="main-navigation" aria-label="Main navigation">
+    </div>
+  </div>
+  <div class="gblur" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="cur" aria-hidden="true"><span></span></div>
+
+  <header class="hd" id="hd">
+    <div class="hd-in wrap">
+      <a class="logo" href="index.html" aria-label="Vishnu MK, home">
+        <img src="assets/me/avatar-96.webp" alt="" width="34" height="34">
+        <span>Vishnu</span>
+      </a>
+      <div class="hd-st" aria-hidden="true">
+        <p><i class="dot"></i><b>Available for projects<span>vishnu46mk@gmail.com</span></b></p>
+        <p><b>UI/UX, brand &amp; AI designer<span>Pollachi, India · Worldwide</span></b></p>
+      </div>
+      <nav class="nav" aria-label="Main">
         <a href="work.html">Work</a>
+        <a href="services.html">Services</a>
         <a href="about.html">About</a>
-        <a href="skills.html">Skills</a>
-        <a href="playground.html" aria-current="page">Playground</a>
+        <a href="playground.html" class="is-current" aria-current="page">Playground</a>
       </nav>
+      <a class="btn acc sm" href="contact.html">Start a project <span class="ic"><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
+      <button class="mb" type="button" aria-expanded="false" aria-controls="mnav"><span></span><b>Menu</b></button>
     </div>
   </header>
-  <main id="main">
-    <section class="frame playground-library" aria-labelledby="playground-title">
-      <div class="playground-heading playground-library-heading">
-        <h1 id="playground-title">Playground<span class="heading-muted">.</span></h1>
-        <p class="lead">Playable experiments in game design and interaction.</p>
-      </div>
-      <article class="playground-feature" aria-labelledby="dimension-title">
-        <img class="playground-art" src="dimension-eclipse.webp" width="1152" height="648" alt="Kestrel vaulting over a neon city under an eclipse" fetchpriority="high" decoding="async">
-        <div class="playground-copy">
-          <p class="playground-type">3D parkour <span aria-hidden="true">·</span> v5.6</p>
-          <h2 id="dimension-title">DIMENSION <span>Skyline Shift</span></h2>
-          <p class="playground-description">Jump, dash, and shift between Solar and Eclipse in a rooftop time trial.</p>
-          <p class="playground-credit">I created DIMENSION with help from AI.</p>
-          <div class="playground-actions">
-            <a class="playground-play" href="demos/dimension/" target="_blank" rel="noopener">Play DIMENSION<span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="playground-watch" href="#gameplay-preview">Watch gameplay</a>
+  <div class="mnav" id="mnav" data-lenis-prevent inert>
+    <ul><li><a class="big" href="index.html" style="--i:0"><i>01</i>Home</a></li><li><a class="big" href="work.html" style="--i:1"><i>02</i>Work</a></li><li><a class="big" href="services.html" style="--i:2"><i>03</i>Services</a></li><li><a class="big" href="about.html" style="--i:3"><i>04</i>About</a></li><li><a class="big" href="playground.html" style="--i:4"><i>05</i>Playground</a></li><li><a class="big" href="contact.html" style="--i:5"><i>06</i>Contact</a></li></ul>
+    <div class="mnav-f"><a href="mailto:vishnu46mk@gmail.com">vishnu46mk@gmail.com</a><span><i class="dot"></i>Available for work</span></div>
+  </div>
+
+  <main id="main" tabindex="-1">
+
+    <section class="pg" aria-labelledby="pg-h">
+      <div class="wrap">
+        <div class="pg-hd">
+          <h1 class="pg-t pl-t" id="pg-h" data-chars><span class="sr-only">Playground</span><span aria-hidden="true" style="display:contents"><span class="w"><span class="ch"><span style="--i:0">P</span></span><span class="ch"><span style="--i:1">l</span></span><span class="ch"><span style="--i:2">a</span></span><span class="ch"><span style="--i:3">y</span></span><span class="ch"><span style="--i:4">g</span></span><span class="ch"><span style="--i:5">r</span></span><span class="ch"><span style="--i:6">o</span></span><span class="ch"><span style="--i:7">u</span></span><span class="ch"><span style="--i:8">n</span></span><span class="ch"><span style="--i:9">d</span></span></span></span></h1>
+          <div class="pg-side pg-fade">
+            <p>Playable experiments in game design and interaction.</p>
+            <a class="u" href="work.html">See all projects</a>
           </div>
         </div>
-      </article>
-      <dl class="playground-details" aria-label="DIMENSION course details">
-        <div><dt>Distance</dt><dd>406 m</dd></div>
-        <div><dt>Rooftops</dt><dd>14</dd></div>
-        <div><dt>Worlds</dt><dd>Solar &amp; Eclipse</dd></div>
-      </dl>
-    </section>
-    <section class="frame playground-preview" id="gameplay-preview" aria-labelledby="gameplay-preview-title">
-      <div>
-        <h2 id="gameplay-preview-title">Gameplay preview</h2>
-        <p id="gameplay-preview-description">See a rooftop jump in Solar, then a midair shift to Eclipse and a wall run.</p>
+        <article class="pl-card pg-fade">
+          <a class="pl-im" href="https://vishnu-mk-design.github.io/portfolio/demos/dimension/" target="_blank" rel="noopener" data-cur="Play" tabindex="-1" aria-hidden="true"><img src="dimension-eclipse.webp" alt="" width="1152" height="648" fetchpriority="high"></a>
+          <div class="pl-tx">
+            <p class="mono">3D parkour · v5.6</p>
+            <h2>DIMENSION <span>Skyline Shift</span></h2>
+            <p>Jump, dash, and shift between Solar and Eclipse in a rooftop time trial. I created DIMENSION with help from AI.</p>
+            <dl><div><dt class="mono">Distance</dt><dd>406 m</dd></div><div><dt class="mono">Rooftops</dt><dd>14</dd></div><div><dt class="mono">Worlds</dt><dd>Solar &amp; Eclipse</dd></div></dl>
+            <a class="btn acc lg" href="https://vishnu-mk-design.github.io/portfolio/demos/dimension/" target="_blank" rel="noopener">Play DIMENSION <span class="ic"><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
+            <a class="u" href="work/dimension.html">Read the case study</a>
+          </div>
+        </article>
       </div>
-      <video controls playsinline preload="none" width="960" height="540" poster="assets/dimension-gameplay.webp" aria-labelledby="gameplay-preview-title" aria-describedby="gameplay-preview-description">
-        <source src="assets/dimension-gameplay.mp4" type="video/mp4">
-        <a href="assets/dimension-gameplay.mp4">Watch the DIMENSION gameplay video</a>
-      </video>
     </section>
-  </main>
-  <footer class="site-footer home-footer">
-    <div class="frame">
+    <section class="wrap cs-sec" aria-labelledby="gp-h">
+      <div class="pl-gp">
+        <h2 class="h2 split" id="gp-h">Gameplay preview</h2>
+        <p class="rv">See a rooftop jump in Solar, then a midair shift to Eclipse and a wall run.</p>
+      </div>
+      <figure class="cs-media" data-ap-skip><div class="cs-mi"><video data-auto muted loop playsinline controls preload="none" poster="assets/dimension-gameplay.webp" width="960" height="540" aria-label="DIMENSION gameplay, silent video"><source src="assets/dimension-gameplay.mp4" type="video/mp4"></video><button class="vbtn" type="button" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path class="i-pl" d="M4 2.2v9.6L11.6 7z"/><path class="i-pa" d="M3.6 2.4h2.3v9.2H3.6zM8.1 2.4h2.3v9.2H8.1z"/></svg><span class="sr-only">Play video</span></button></div></figure>
+    </section>
 
-      <div class="footer-cta">
-        <div><span class="label">Let's work together</span><h2 data-reveal>Let's make<br><span class="heading-muted">something clear.</span></h2><p class="lead">Open to UI/UX roles and design collaborations.</p></div>
-        <a class="pill fill" href="contact.html">Let’s talk<span class="arrow" aria-hidden="true">↗</span></a>
+    <section class="closing" id="contact" aria-labelledby="close-h">
+      <div class="wrap"><div class="cl-card">
+        <div class="cl-t">
+          <h2 class="h2 split" id="close-h">Your next idea starts with <em>one short message.</em></h2>
+          <div class="row">
+            <a class="btn acc lg" href="contact.html">Start a project <span class="ic"><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
+            <span class="mono"><i class="dot"></i>Open to new projects<br>vishnu46mk@gmail.com</span>
+          </div>
+        </div>
+        <div class="cl-i cl-i--em" data-ember>
+          <canvas class="cl-em" aria-hidden="true"></canvas>
+          <span class="cl-cap mono">Say hello</span>
+        </div>
+      </div></div>
+    </section>
+
+  </main>
+
+  <footer class="ft" data-ft>
+    <div class="ft-in">
+      <div class="wrap">
+        <div class="ft-top">
+          <div class="ft-mail">
+            <span class="mono">Say hello</span>
+            <a href="mailto:vishnu46mk@gmail.com">vishnu46mk@gmail.com <span class="ic"><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
+            <p class="ft-av"><i class="dot"></i>Available for work</p>
+            <p class="ft-mu">Pollachi, Tamil Nadu · Working with teams anywhere</p>
+          </div>
+          <div><h4>Site</h4><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="playground.html">Playground</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+          <div><h4>Services</h4><ul><li><a href="services.html#ui-ux">UI/UX design</a></li><li><a href="services.html#branding">Branding</a></li><li><a href="services.html#ai-video-motion">AI video &amp; motion</a></li><li><a href="services.html#ai-development">AI development</a></li><li><a href="services.html#web-design">Web design</a></li></ul></div>
+          <div><h4>Follow</h4><ul><li><a href="https://www.linkedin.com/in/vishnu-mk-a056a72b9/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/vishnu_mk" target="_blank" rel="noopener">Behance</a></li><li><a href="https://www.instagram.com/vishmk_design/" target="_blank" rel="noopener">Instagram</a></li><li><a href="assets/Vishnu-MK-Resume.pdf?v=fcfaa959a321" target="_blank" rel="noopener">Résumé (PDF)</a></li></ul></div>
+        </div>
+        <p class="ft-word" aria-hidden="true"><span class="fwc"><span>V</span></span><span class="fwc"><span>i</span></span><span class="fwc"><span>s</span></span><span class="fwc"><span>h</span></span><span class="fwc"><span>n</span></span><span class="fwc"><span>u</span></span><span class="fwc fwc--sp"> </span><span class="fwc"><span>M</span></span><span class="fwc"><span>K</span></span></p>
+        <div class="ft-bot">
+          <p>© 2026 Vishnu MK. UI/UX, branding and AI design.</p>
+          <button type="button" data-top>Back to top ↑</button>
+        </div>
       </div>
-      <div class="footer-links">
-        <div><a href="mailto:vishnu46mk@gmail.com">vishnu46mk@gmail.com</a></div>
-        <nav aria-label="Footer pages"><a href="index.html">Home</a><a href="work.html">Work</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="playground.html" aria-current="page">Playground</a><a href="contact.html">Contact</a></nav>
-        <nav aria-label="Social profiles"><a href="https://www.linkedin.com/in/vishnu-mk-a056a72b9/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/vishnu_mk" target="_blank" rel="noopener">Behance</a><a href="https://www.instagram.com/vishmk_design/" target="_blank" rel="noopener">Instagram</a></nav>
-      </div>
-      <div class="footer-wordmark" aria-hidden="true"><span>VISHNU MK<b>.</b></span></div>
-      <div class="footer-end"><span>© <span data-year>2026</span> Vishnu MK · Pollachi, Tamil Nadu</span><a class="line-link" href="#top">Back to top<span class="arrow" aria-hidden="true">↑</span></a></div>
     </div>
   </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="main.js?v=8cf15ad6" defer></script>
+  <script src="fx.js?v=8cf15ad6" defer></script>
 </body>
 </html>

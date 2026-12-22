@@ -1,30 +1,40 @@
 <!DOCTYPE html>
-<html lang="en" class="ld">
+<html lang="en" class="show-all">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Isofiniti AI Website case study | Vishnu MK</title>
   <meta name="description" content="UI/UX design for the Isofiniti AI website, presenting AI services, custom software and connected business systems.">
   <meta name="theme-color" content="#0b0b0b">
+  <link rel="canonical" href="https://vishnu-mk-design.github.io/portfolio/work/isofiniti-ai.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vishnu MK">
+  <meta property="og:url" content="https://vishnu-mk-design.github.io/portfolio/work/isofiniti-ai.html">
   <meta property="og:title" content="Isofiniti AI Website case study | Vishnu MK">
   <meta property="og:description" content="UI/UX design for the Isofiniti AI website, presenting AI services, custom software and connected business systems.">
   <meta property="og:image" content="https://vishnu-mk-design.github.io/portfolio/assets/work/isofiniti-ai.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=e7a5f15d">
-  <link rel="stylesheet" href="../pages.css?v=e7a5f15d">
+  <link rel="stylesheet" href="../style.css?v=8cf15ad6">
+  <link rel="stylesheet" href="../pages.css?v=8cf15ad6">
   <script>
-    (function(){var d=document.documentElement,inside=false;
-      try{inside=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
-      if(inside||matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.remove('ld');}
+    /* html.show-all = everything visible. It is the default without JavaScript, and comes back if the scripts cannot start. */
+    (function(){var c=document.documentElement.classList,skip=false;
+      c.remove('show-all');
+      try{skip=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+      try{if(sessionStorage.getItem('vmk-in'))skip=true;sessionStorage.setItem('vmk-in','1');}catch(e){}
+      if(!skip&&!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('ld');
       window.__ldr=new Promise(function(r){window.__ldrDone=r;});
-      if(!d.classList.contains('ld'))window.__ldrDone();
+      if(!c.contains('ld'))window.__ldrDone();
+      var all=function(){c.remove('ld');c.add('show-all');window.__ldrDone();};
+      setTimeout(function(){if(!window.__go)all();},4500);
+      addEventListener('error',function(e){if(/main\.js/.test(e.filename||'')&&!c.contains('pg-in'))all();});
       window.__vt=null;
       addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;window.__vt=v;var n=function(){};v.ready.catch(n);v.finished.catch(n);v.updateCallbackDone&&v.updateCallbackDone.catch(n);});
       addEventListener('pageswap',function(e){var v=e.viewTransition;if(!v)return;var n=function(){};v.ready.catch(n);v.finished.catch(n);});
-      setTimeout(function(){window.__ldrDone();d.classList.remove('ld');},8000);
     })();
   </script>
 </head>
@@ -40,13 +50,13 @@
       </div>
     </div>
   </div>
-  <div class="gblur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="gblur" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="cur" aria-hidden="true"><span></span></div>
 
   <header class="hd" id="hd">
     <div class="hd-in wrap">
       <a class="logo" href="../index.html" aria-label="Vishnu MK, home">
-        <img src="../assets/me/portrait-cutout-768.webp" alt="" width="34" height="34">
+        <img src="../assets/me/avatar-96.webp" alt="" width="34" height="34">
         <span>Vishnu</span>
       </a>
       <div class="hd-st" aria-hidden="true">
@@ -57,17 +67,18 @@
         <a href="../work.html" class="is-current" aria-current="page">Work</a>
         <a href="../services.html">Services</a>
         <a href="../about.html">About</a>
+        <a href="../playground.html">Playground</a>
       </nav>
       <a class="btn acc sm" href="../contact.html">Start a project <span class="ic"><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
       <button class="mb" type="button" aria-expanded="false" aria-controls="mnav"><span></span><b>Menu</b></button>
     </div>
   </header>
   <div class="mnav" id="mnav" data-lenis-prevent inert>
-    <ul><li><a class="big" href="../index.html" style="--i:0"><i>01</i>Home</a></li><li><a class="big" href="../work.html" style="--i:1"><i>02</i>Work</a></li><li><a class="big" href="../services.html" style="--i:2"><i>03</i>Services</a></li><li><a class="big" href="../about.html" style="--i:3"><i>04</i>About</a></li><li><a class="big" href="../contact.html" style="--i:4"><i>05</i>Contact</a></li></ul>
+    <ul><li><a class="big" href="../index.html" style="--i:0"><i>01</i>Home</a></li><li><a class="big" href="../work.html" style="--i:1"><i>02</i>Work</a></li><li><a class="big" href="../services.html" style="--i:2"><i>03</i>Services</a></li><li><a class="big" href="../about.html" style="--i:3"><i>04</i>About</a></li><li><a class="big" href="../playground.html" style="--i:4"><i>05</i>Playground</a></li><li><a class="big" href="../contact.html" style="--i:5"><i>06</i>Contact</a></li></ul>
     <div class="mnav-f"><a href="mailto:vishnu46mk@gmail.com">vishnu46mk@gmail.com</a><span><i class="dot"></i>Available for work</span></div>
   </div>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <article class="cs">
       <section class="cs-hero" aria-labelledby="cs-h">
@@ -80,7 +91,7 @@
               <p class="mono cs-k pg-fade">AI &amp; software · Company website</p>
               <div class="cs-go pg-fade"><a class="btn acc" href="https://www.isofiniti.com/" target="_blank" rel="noopener">Visit live site <span class="ic"><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a></div>
             </div>
-            <figure class="cs-media pg-fade" data-cs-media><div class="cs-mi"><video autoplay muted loop playsinline preload="metadata" poster="../assets/cases/isofiniti-ai/isofiniti-ai-light.jpg"><source src="../assets/cases/isofiniti-ai/isofiniti-ai-light.mp4" type="video/mp4"></video></div></figure>
+            <figure class="cs-media pg-fade" data-cs-media><div class="cs-mi"><video data-auto muted loop playsinline controls preload="none" poster="../assets/cases/isofiniti-ai/isofiniti-ai-light.jpg" width="1280" height="720" aria-label="Isofiniti AI Website walkthrough, silent video"><source src="../assets/cases/isofiniti-ai/isofiniti-ai-light-480.mp4" type="video/mp4" media="(max-width: 700px)"><source src="../assets/cases/isofiniti-ai/isofiniti-ai-light.mp4" type="video/mp4"></video><button class="vbtn" type="button" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path class="i-pl" d="M4 2.2v9.6L11.6 7z"/><path class="i-pa" d="M3.6 2.4h2.3v9.2H3.6zM8.1 2.4h2.3v9.2H8.1z"/></svg><span class="sr-only">Play video</span></button></div></figure>
           </div>
           <dl class="cs-facts rv"><div><dt class="mono">Role</dt><dd>UI/UX Designer</dd></div><div><dt class="mono">Project</dt><dd>AI &amp; software company website</dd></div><div><dt class="mono">Platform</dt><dd>Responsive web</dd></div><div><dt class="mono">Year</dt><dd>2026</dd></div><div><dt class="mono">Focus</dt><dd>Information hierarchy · Services · Responsive UI</dd></div><div><dt class="mono">Links</dt><dd><a class="u" href="https://www.isofiniti.com/" target="_blank" rel="noopener">Live site ↗</a></dd></div></dl>
         </div>
@@ -88,7 +99,7 @@
 
       <section class="wrap cs-sec">
         <div class="cs-lab"><span class="mono">01</span><b>Overview</b></div>
-        <div class="cs-body"><h2 class="split">Making a technical offering easier to navigate.</h2><p class="big rv">Isofiniti AI Website is a responsive company website design for an AI and software business. My role is UI/UX design. The project brings together a service introduction, business challenges, project examples and a route to contact the team.</p><p class="rv">The design needs to serve visitors who arrive with different levels of technical knowledge. Some know the service they want; others can describe a business problem but do not yet know what kind of solution fits. The page structure gives both groups a way forward.</p><p class="rv">This is a separate direction from the Isofiniti 3D Website . The AI website uses editorial hierarchy and service-focused content to explain the offering, supported by restrained visual and motion details.</p></div>
+        <div class="cs-body"><h2 class="split">Making a technical offering easier to navigate.</h2><p class="big rv">Isofiniti AI Website is a responsive company website design for an AI and software business. My role is UI/UX design. The project brings together a service introduction, business challenges, project examples and a route to contact the team.</p><p class="rv">The design needs to serve visitors who arrive with different levels of technical knowledge. Some know the service they want; others can describe a business problem but do not yet know what kind of solution fits. The page structure gives both groups a way forward.</p><p class="rv">This is a separate direction from the Isofiniti 3D Website. The AI website uses editorial hierarchy and service-focused content to explain the offering, supported by restrained visual and motion details.</p></div>
       </section>
       <section class="wrap cs-sec">
         <div class="cs-lab"><span class="mono">02</span><b>Design focus</b></div>
@@ -96,7 +107,7 @@
       </section>
       <section class="wrap cs-sec">
         <div class="cs-lab"><span class="mono">03</span><b>Visitor journey</b></div>
-        <div class="cs-body"><h2 class="split">From recognition to an enquiry.</h2><p class="big rv">The page moves from a broad introduction into more specific information. Its structure lets a visitor scan first and investigate further when a section matches their needs.</p><p class="rv">This is a content journey rather than a fixed funnel. A visitor can move directly into a service, open the work, or get in touch from an earlier point. Repeated contact actions keep the next step available without making every section visually compete for attention.</p><ol class="cs-list rv"><li><b>Understand Identify the company’s AI and software focus.</b><span></span></li><li><b>Recognise Connect the business challenge to the offering.</b><span></span></li><li><b>Explore Find the relevant service category.</b><span></span></li><li><b>Evaluate Review project examples and the company’s approach.</b><span></span></li><li><b>Enquire Describe the need through the contact route.</b><span></span></li></ol></div>
+        <div class="cs-body"><h2 class="split">From recognition to an enquiry.</h2><p class="big rv">The page moves from a broad introduction into more specific information. Its structure lets a visitor scan first and investigate further when a section matches their needs.</p><p class="rv">This is a content journey rather than a fixed funnel. A visitor can move directly into a service, open the work, or get in touch from an earlier point. Repeated contact actions keep the next step available without making every section visually compete for attention.</p><ol class="cs-list rv"><li><b>Understand</b><span>Identify the company’s AI and software focus.</span></li><li><b>Recognise</b><span>Connect the business challenge to the offering.</span></li><li><b>Explore</b><span>Find the relevant service category.</span></li><li><b>Evaluate</b><span>Review project examples and the company’s approach.</span></li><li><b>Enquire</b><span>Describe the need through the contact route.</span></li></ol></div>
       </section>
       <section class="wrap cs-sec">
         <div class="cs-lab"><span class="mono">04</span><b>Design decisions</b></div>
@@ -104,12 +115,12 @@
       </section>
       <section class="wrap cs-sec">
         <div class="cs-lab"><span class="mono">05</span><b>Selected views</b></div>
-        <div class="cs-body"><h2 class="split">The website across devices.</h2><p class="big rv">The mockups show how the typography, content hierarchy and navigation work across desktop, tablet and phone presentations. The selected frames below expand on the walkthrough at the top of the page.</p><p class="rv">The two presentations keep the same content structure. Backgrounds, surfaces and text contrast change while the placement of key actions remains familiar.</p></div>
+        <div class="cs-body"><h2 class="split">The website across devices.</h2><p class="big rv">The mockups show how the typography, content hierarchy and navigation work across desktop, tablet and phone presentations. The selected frames below expand on the walkthrough at the top of the page.</p><p class="rv">The light and dark versions keep the same content structure. Backgrounds, surfaces and text contrast change while the placement of key actions remains familiar.</p></div>
       </section><div class="wrap"><div class="cs-gal"><figure class="mc wide" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Desktop introduction"><span class="im"><img src="../assets/cases/isofiniti-ai/isofiniti-ai-hero-light.jpg" alt="Desktop introduction: A direct headline and a restrained layout establish the AI and software offering." loading="lazy" width="1600" height="900"></span><span class="mc-bar"><b>Desktop introduction</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">A direct headline and a restrained layout establish the AI and software offering.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Project examples"><span class="im"><img src="../assets/cases/isofiniti-ai/isofiniti-ai-project-examples-light.jpg" alt="Project examples: Laptop and phone views show the work presentation and a route into a more detailed example." loading="lazy" width="1600" height="900"></span><span class="mc-bar"><b>Project examples</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Laptop and phone views show the work presentation and a route into a more detailed example.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Mobile reading order"><span class="im"><img src="../assets/cases/isofiniti-ai/isofiniti-ai-mobile-light.jpg" alt="Mobile reading order: The phone presentation stacks the introduction, contact action and business-challenge content." loading="lazy" width="1600" height="900"></span><span class="mc-bar"><b>Mobile reading order</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">The phone presentation stacks the introduction, contact action and business-challenge content.</figcaption></figure><figure class="mc wide" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Service presentation"><span class="im"><img src="../assets/cases/isofiniti-ai/isofiniti-ai-services-light.jpg" alt="Service presentation: Tablet and phone views retain the service headings and supporting descriptions in a clear reading sequence." loading="lazy" width="1600" height="900"></span><span class="mc-bar"><b>Service presentation</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Tablet and phone views retain the service headings and supporting descriptions in a clear reading sequence.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Introduction · dark"><span class="im"><img src="../assets/cases/isofiniti-ai/isofiniti-ai-hero-dark.jpg" alt="Introduction · dark: The desktop opening keeps its hierarchy while the surface and text colours change." loading="lazy" width="1600" height="900"></span><span class="mc-bar"><b>Introduction · dark</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">The desktop opening keeps its hierarchy while the surface and text colours change.</figcaption></figure><figure class="mc" data-mc><button class="mc-o" type="button" aria-haspopup="dialog" aria-label="Open Work · dark"><span class="im"><img src="../assets/cases/isofiniti-ai/isofiniti-ai-project-examples-dark.jpg" alt="Work · dark: Project examples remain part of the same visual system in the darker presentation." loading="lazy" width="1600" height="900"></span><span class="mc-bar"><b>Work · dark</b><i class="mc-plus" aria-hidden="true"></i></span></button><figcaption class="mc-d">Project examples remain part of the same visual system in the darker presentation.</figcaption></figure></div></div>
 
       <section class="wrap cs-res">
-        <div class="cs-num"><b data-count="6">6</b><span class="mono">screens in this case study</span></div>
-        <div><p class="mono" style="color:var(--acc);margin-bottom:18px">Design summary — A service-led website with clear routes forward.</p>
+        <div class="cs-lab"><span class="mono">06</span><b>Design summary</b></div>
+        <div><h2>A service-led website with clear routes forward.</h2>
           <p class="cs-paint" data-paint><span class="pw">The</span> <span class="pw">finished</span> <span class="pw">design</span> <span class="pw">presentation</span> <span class="pw">connects</span> <span class="pw">a</span> <span class="pw">broad</span> <span class="pw">service</span> <span class="pw">offering</span> <span class="pw">to</span> <span class="pw">a</span> <span class="pw">readable</span> <span class="pw">site</span> <span class="pw">structure.</span> <span class="pw">It</span> <span class="pw">demonstrates</span> <span class="pw">editorial</span> <span class="pw">typography,</span> <span class="pw">repeated</span> <span class="pw">information</span> <span class="pw">patterns</span> <span class="pw">and</span> <span class="pw">responsive</span> <span class="pw">layouts,</span> <span class="pw">with</span> <span class="pw">multiple</span> <span class="pw">routes</span> <span class="pw">from</span> <span class="pw">the</span> <span class="pw">introduction</span> <span class="pw">to</span> <span class="pw">a</span> <span class="pw">relevant</span> <span class="pw">service</span> <span class="pw">or</span> <span class="pw">enquiry.</span></p><p class="sub rv">The focus is clarity at each stage: explain the offering, make the sections easy to scan, and give the visitor a useful next step. The desktop, tablet and phone mockups show how that structure carries across formats.</p></div>
       </section>
       <a class="cs-next" href="../work/jewelry-pos.html" data-cur="Next">
@@ -132,7 +143,7 @@
             <p class="ft-av"><i class="dot"></i>Available for work</p>
             <p class="ft-mu">Pollachi, Tamil Nadu · Working with teams anywhere</p>
           </div>
-          <div><h4>Site</h4><ul><li><a href="../index.html">Home</a></li><li><a href="../work.html">Work</a></li><li><a href="../services.html">Services</a></li><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
+          <div><h4>Site</h4><ul><li><a href="../index.html">Home</a></li><li><a href="../work.html">Work</a></li><li><a href="../services.html">Services</a></li><li><a href="../about.html">About</a></li><li><a href="../playground.html">Playground</a></li><li><a href="../contact.html">Contact</a></li></ul></div>
           <div><h4>Services</h4><ul><li><a href="../services.html#ui-ux">UI/UX design</a></li><li><a href="../services.html#branding">Branding</a></li><li><a href="../services.html#ai-video-motion">AI video &amp; motion</a></li><li><a href="../services.html#ai-development">AI development</a></li><li><a href="../services.html#web-design">Web design</a></li></ul></div>
           <div><h4>Follow</h4><ul><li><a href="https://www.linkedin.com/in/vishnu-mk-a056a72b9/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/vishnu_mk" target="_blank" rel="noopener">Behance</a></li><li><a href="https://www.instagram.com/vishmk_design/" target="_blank" rel="noopener">Instagram</a></li><li><a href="../assets/Vishnu-MK-Resume.pdf?v=fcfaa959a321" target="_blank" rel="noopener">Résumé (PDF)</a></li></ul></div>
         </div>
@@ -148,7 +159,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="../main.js?v=e7a5f15d" defer></script>
-  <script src="../fx.js?v=e7a5f15d" defer></script>
+  <script src="../main.js?v=8cf15ad6" defer></script>
+  <script src="../fx.js?v=8cf15ad6" defer></script>
 </body>
 </html>

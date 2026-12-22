@@ -4,6 +4,7 @@
    entrances, stacking cards, sliding service highlight,
    filterable work grid / index, scroll-scrubbed case screens. */
 (() => {
+  window.__go = 1;                     // tells the head script that this file is running
   const doc = document.documentElement, body = document.body;
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -11,9 +12,17 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const G = window.gsap, ST = window.ScrollTrigger;
   const hasG = !!(G && ST);
-  const motion = hasG && !reduce;
+  // the scripts came so late that the page is already shown in full: leave it still
+  const late = doc.classList.contains('show-all');
+  const motion = hasG && !reduce && !late;
   const done = () => { window.__ldrDone && window.__ldrDone(); };
   const pad = n => String(n).padStart(2, '0');
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  // web fonts, but never wait longer than 2.5s for them
+  const fontsIn = Promise.race([document.fonts ? document.fonts.ready : 0, wait(2500)]);
+  const byHash = h => { try { return document.getElementById(decodeURIComponent(h.slice(1))); } catch (_) { return null; } };
+  // send keyboard focus along with a jump, so the next Tab continues from there
+  const focusOn = t => { if (!t.matches('a, button, input, textarea, select, [tabindex]')) t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); };
 
   /* ------------------------------------------------------------
      1. Split headings into masked words (.wm > .wd, --d = index)
@@ -53,10 +62,10 @@
   function initAppear() {
     const main = $('main'); if (!main || !motion || initAppear.done) return;
     initAppear.done = true;
-    const SKIP = '.ahw, .cs-hero, .pg, .ldr, .bento, .wk-grid, .wk-index, .wprev, .dock, .split, [data-chars], .pg-fade, .cs-mi, [data-scr] .scr-v, .cs-paint, dialog, [data-ap-skip]';
-    const PANEL = '.sv-cta, .cs-phones, .scr, .cl-card, .sv-m, .wkc, .cs-next, .ct-info > div, .cv-card, .nx-g > article, .prn-g > article, .cs-gal > figure.mc';
-    const LINE = '.cv-rows, .acc:not(.btn), .ai-flow';
-    const UP = 'h2:not(.split), h3, h4, p, li, dt, dd, blockquote, .btn, .sec-side, .ix-r, .acc-i, .cs-lab, .chips, .mono, .u';
+    const SKIP = '.ahw, .cs-hero, .pg, .ldr, .bento, .wk-grid, .wk-index, .wprev, .dock, .split, [data-chars], .pg-fade, .cs-mi, [data-scr] .scr-v, .cs-paint, .ab-tx, .prn-r, .cv-r, dialog, [data-ap-skip]';
+    const PANEL = '.sv-cta, .cs-phones, .scr, .cl-card, .sv-p, .wkc, .cs-next, .ct-info > div, .cv-card, .nx-g > article, .prn-b, .cs-gal > figure.mc';
+    const LINE = '.acc:not(.btn), .ai-flow';
+    const UP = 'h2:not(.split), h3, h4, p, li, dt, dd, blockquote, .btn, .sec-side, .ix-r, .acc-i, .cs-lab, .chips, .mono, .u, .wkc-res b';
     const MEDIA = 'figure, img, video, .viz';
     const ok = el => !el.closest(SKIP) && !el.closest('[data-ap="media"]');
     const mark = (el, k) => { el.dataset.ap = k; };
@@ -106,23 +115,45 @@
     setTimeout(check, 60);
   }
 
+  /* Endless CSS animations (small drawings, pulsing dots) rest while their block is off screen. */
+  const restLoops = () => {
+    if (!document.getAnimations || !('IntersectionObserver' in window)) return;
+    const watch = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('rest', !e.isIntersecting)), { rootMargin: '80px' });
+    const seen = new Set();
+    document.getAnimations().forEach(a => {
+      const el = a.animationName && a.effect?.getComputedTiming().iterations === Infinity && a.effect.target;
+      const box = el && (el.closest('.viz, .gen, .b2, .sv-shot, .sv-stack, .ab-facts') || el.parentElement);
+      if (box && !seen.has(box) && !box.closest('.ldr')) { seen.add(box); watch.observe(box); }
+    });
+  };
+  wait(2500).then(restLoops);
+
   /* page entrance: letters rise, side copy fades. After a view transition
      the new page is still sliding up, so wait for it to be mostly in. */
   const pageIn = () => {
-    const go = () => requestAnimationFrame(() => doc.classList.add('pg-in'));
-    if (window.__vt && !reduce) setTimeout(go, 380); else go();
+    const go = () => doc.classList.add('pg-in');
+    // ask inside the frame: the browser reports the transition just before the first one
+    requestAnimationFrame(() => { if (window.__vt && !reduce) setTimeout(go, 380); else go(); });
   };
 
   /* ------------------------------------------------------------
      Shared behaviour (works with or without GSAP)
      ------------------------------------------------------------ */
+  // A click while the new page is still sliding in lands on <html>: finish the slide at once and pass the click on.
+  addEventListener('click', e => {
+    const v = window.__vt;
+    if (!v || e.target !== doc || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const { clientX: x, clientY: y } = e;
+    v.skipTransition();
+    v.finished.catch(() => {}).then(() => document.elementFromPoint(x, y)?.closest('a, button')?.click());
+  });
   const ft = $('[data-ft]'), hd = $('#hd'), heroEl = $('[data-hero]');
   const onScrollUI = () => {
     hd && hd.classList.toggle('is-scr', scrollY > 24);
     if (heroEl) body.classList.toggle('ah-past', heroEl.getBoundingClientRect().bottom < 90);
     if (ft) {
       const t = ft.getBoundingClientRect().top;
-      body.classList.toggle('over-ft', t < Math.min(96, innerHeight - ft.offsetHeight + 40) || t < innerHeight * .55);
+      body.classList.toggle('over-ft', scrollY > 24 && (t < Math.min(96, innerHeight - ft.offsetHeight + 40) || t < innerHeight * .55));
     }
     body.classList.toggle('gb-on', scrollY > 24 && !body.classList.contains('over-ft') &&
       (!body.classList.contains('is-home') || body.classList.contains('ah-past')));
@@ -144,6 +175,7 @@
   initFooterWord();
   initWork();
   initCopy();
+  initVideos();
   $('[data-top]')?.addEventListener('click', () => {
     if (window.lenis) window.lenis.scrollTo(0, { duration: 1.6 });
     else scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
@@ -160,6 +192,7 @@
     $$('.rv, .split').forEach(el => el.classList.add('in'));
     $$('.cs-paint .pw').forEach(w => w.classList.add('on'));
     doc.classList.add('pg-in');
+    doc.classList.remove('show-all');
     initIndex();
     staticHero();
     return;
@@ -185,11 +218,13 @@
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href');
     if (id.length < 2) return;
-    const t = id === '#top' ? 0 : $(id);
+    const t = id === '#top' ? 0 : byHash(id);
     if (t === null) return;
     e.preventDefault();
-    history.replaceState(null, '', id === '#top' ? location.pathname : id);
-    scrollToEl(t);
+    const skip = a.classList.contains('skip');
+    if (!skip) history.replaceState(null, '', id === '#top' ? location.pathname : id);
+    scrollToEl(t, skip);
+    if (t) focusOn(t);
   }));
   new ResizeObserver(() => { clearTimeout(window.__rz); window.__rz = setTimeout(() => ST.refresh(), 160); }).observe($('main'));
 
@@ -199,41 +234,43 @@
      ------------------------------------------------------------ */
   const ldr = $('.ldr');
   const runLoader = after => {
+    // about 2.2 seconds from the first letter to the page
     if (!doc.classList.contains('ld') || !ldr) { ldr?.remove(); done(); after(); return; }
     scrollTo(0, 0); lenis?.stop();
     const line = $('.ldr-line', ldr), word = $('.ldr-word', ldr), letters = $$('.ldr-word span:not(.ldr-sp)', ldr);
     const num = $('.ldr-n', ldr), rule = $('.ldr-rule i', ldr);
     const imgs = $$('main img').filter(i => i.loading !== 'lazy' && i.getBoundingClientRect().top < innerHeight * 1.2).slice(0, 8);
-    const waits = [document.fonts ? document.fonts.ready : Promise.resolve(), ...imgs.map(i => i.complete ? Promise.resolve() : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }))];
+    const waits = [fontsIn, ...imgs.map(i => i.complete ? Promise.resolve() : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }))];
     let got = 0, target = 0; const total = waits.length;
     waits.forEach(p => p.then(() => { got++; target = got / total; }));
-    setTimeout(() => { target = 1; }, 1400);
+    setTimeout(() => { target = 1; }, 1100);
     const fit = () => {
       line.style.fontSize = '100px';
       const w = word.getBoundingClientRect().width || 1;
       line.style.fontSize = Math.min(100 * line.clientWidth * .96 / w, innerHeight * .5) + 'px';
     };
-    // the wordmark is built as the load passes each letter's share; a minimum of ~2s keeps it readable
-    const MIN = 2, n = letters.length, reached = new Array(n).fill(0);
+    // the wordmark is built as the load passes each letter's share; a minimum of ~1s keeps it readable
+    const MIN = .82, n = letters.length, reached = new Array(n).fill(0);
     let t0 = 0, p = 0, last = 0, exited = false;
     const tick = () => {
       const now = performance.now();
       const goal = Math.min(target, Math.min(1, (now - t0) / 1000 / MIN));
       const k = Math.min(30, (now - (last || now - 16.7)) / 16.7); last = now;
       p += (goal - p) * (1 - Math.pow(.86, k));
-      if (goal === 1 && p > .995) p = 1;
+      if (goal === 1 && p > .985) p = 1;
       num.textContent = String(Math.round(p * 100)).padStart(3, '0');
       rule.style.transform = `scaleX(${p})`;
-      letters.forEach((el, j) => { if (!reached[j] && now - t0 > 150 && p >= (j / n) * .9) { reached[j] = now; el.classList.add('up'); } });
-      if (p >= 1 && reached.every(Boolean) && now - Math.max(...reached) > 700) { G.ticker.remove(tick); exit(); }
+      letters.forEach((el, j) => { if (!reached[j] && now - t0 > 80 && p >= (j / n) * .85) { reached[j] = now; el.classList.add('up'); } });
+      if (p >= 1 && reached.every(Boolean) && now - Math.max(...reached) > 320) { G.ticker.remove(tick); exit(); }
     };
-    Promise.race([document.fonts ? document.fonts.load('900 100px "Archivo"') : 0, new Promise(r => setTimeout(r, 600))]).then(() => {
+    Promise.race([document.fonts ? document.fonts.load('900 100px "Archivo"') : 0, wait(900)]).catch(() => {}).then(() => {
       fit(); line.classList.add('ok'); ldr.classList.add('is-on');
       t0 = performance.now(); G.ticker.add(tick);
     });
     addEventListener('resize', fit);
+    document.fonts?.ready.then(() => { if (!exited) fit(); });
     // safety net: background tabs pause animation frames, so never leave the page locked
-    setTimeout(() => { if (exited) return; G.ticker.remove(tick); exited = true; doc.classList.remove('ld'); ldr.remove(); done(); after(); }, 8000);
+    setTimeout(() => { if (exited) return; G.ticker.remove(tick); if (!document.hidden) { exit(); return; } exited = true; doc.classList.remove('ld'); ldr.remove(); done(); after(); }, 6000);
 
     const exit = () => {
       if (exited) return; exited = true;
@@ -242,10 +279,10 @@
       letters.forEach(el => el.classList.add('out'));
       const main = $('#main');
       G.timeline({ onComplete: () => { G.set(main, { clearProps: 'transform' }); done(); after(); } })
-        .fromTo(ldr, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: .95, ease: 'expo.inOut' }, .38)
-        .fromTo(main, { y: () => innerHeight * .12 }, { y: 0, duration: .95, ease: 'expo.out' }, .55)
-        .add(() => { done(); pageIn(); }, .6)
-        .add(() => { doc.classList.remove('ld'); ldr.remove(); }, 1.4);
+        .fromTo(ldr, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: .85, ease: 'expo.inOut' }, .12)
+        .fromTo(main, { y: () => innerHeight * .12 }, { y: 0, duration: .95, ease: 'expo.out' }, .28)
+        .add(() => { done(); pageIn(); }, .32)
+        .add(() => { doc.classList.remove('ld'); ldr.remove(); }, .98);
     };
   };
 
@@ -272,20 +309,21 @@
     let mx = 0, hx = 0;
     addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; });
     if (fine) G.ticker.add(() => { hx += (mx - hx) * .06; if (cut) cut.style.transform = wide() ? `translateX(${hx * 14}px)` : ''; });
-    Promise.all([document.fonts ? document.fonts.ready : 0, Promise.race([window.__ldr, new Promise(r => setTimeout(r, 7000))])]).then(() => {
+    document.fonts?.ready.then(fitName);
+    Promise.all([fontsIn, Promise.race([window.__ldr, wait(7000)])]).then(() => {
       fitName();
-      const show = () => requestAnimationFrame(() => ahw.classList.add('is-in'));
-      window.__vt ? setTimeout(show, 380) : show();
+      const show = () => ahw.classList.add('is-in');
+      requestAnimationFrame(() => { window.__vt ? setTimeout(show, 380) : show(); });
     });
   }
 
   runLoader(() => {
     lenis?.start(); ST.refresh(); startReveals(); pageIn();
-    const t = location.hash.length > 1 && $(location.hash);
+    const t = location.hash.length > 1 && byHash(location.hash);
     if (t) {
       const jump = () => { ST.refresh(); requestAnimationFrame(() => requestAnimationFrame(() => scrollToEl(t, true))); };
       const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => addEventListener('load', r, { once: true }));
-      Promise.all([loaded, document.fonts ? document.fonts.ready : 0]).then(jump);
+      Promise.all([loaded, fontsIn]).then(jump);
     }
   });
 
@@ -333,23 +371,94 @@
     ST.batch(b2s, { start: 'top 88%', once: true, onEnter: b => G.to(b, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: .08 }) });
   }
   if ($('.me-ph img')) G.fromTo('.me-ph img', { yPercent: -6, scale: 1.12 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.me-ph', start: 'top bottom', end: 'bottom top', scrub: true } });
-  // About: the portrait expands as it scrolls over the facts column.
-  const abPh = $('[data-ab-ph]');
+  // About: the portrait grows into place, holds there while the story scrolls past, and drifts slowly inside its card.
+  // The text beside it comes in with the same scroll: it rises and grows while the portrait does.
+  const abPh = $('[data-ab-ph]'), abTx = $('[data-ab-tx]');
+  // place in the page without transforms, so a text that is still moving is measured where it will end up
+  const pos = el => { let t = 0; for (; el; el = el.offsetParent) t += el.offsetTop; return t; };
+  const abTop = () => pos(abPh.parentElement) - 96;
+  const abIn = (el, from, at, len) => {
+    const start = () => Math.max(innerWidth > 1000 ? abTop() * .75 : 0, pos(el) - innerHeight * at);
+    G.fromTo(el, { opacity: 0, ...from }, { opacity: 1, y: 0, scale: 1, ease: 'power1.out',
+      scrollTrigger: { start, end: () => start() + innerHeight * len, scrub: .6, invalidateOnRefresh: true } });
+  };
   if (abPh) {
-    const facts = $('[data-ab-facts]');
-    G.from($('img', abPh), { opacity: 0, scale: 1.16, duration: 2, ease: 'power3.out' });
-    G.matchMedia().add({ desktop: '(min-width: 1001px)', widescreen: '(min-width: 1201px)' }, ({ conditions }) => {
-      if (!conditions.desktop) return;
-      const host = abPh.parentElement;
-      const crossAt = gapPx => { const w = host.clientWidth, fw = facts ? facts.offsetWidth : 0; return Math.min(1, Math.max(0, ((w * .36 - fw) - gapPx) / (w * .36))); };
-      const tl = G.timeline({ scrollTrigger: { trigger: abPh, start: () => 0, end: () => abPh.getBoundingClientRect().top + scrollY - 90, scrub: .6, invalidateOnRefresh: true } });
-      tl.fromTo(abPh, { width: '64%' }, { width: '100%', ease: 'none', duration: 1 }, 0);
-      if (conditions.widescreen) {
-        tl.fromTo(abPh, { '--portrait-expansion': 0 }, { '--portrait-expansion': 1, ease: 'none', duration: 1 }, 0);
+    const card = $('.ab-card', abPh), img = $('img', card), story = abPh.parentElement;
+    G.matchMedia().add({ wide: '(min-width: 1001px)', narrow: '(max-width: 1000px)' }, ({ conditions }) => {
+      if (conditions.narrow) {
+        G.fromTo(img, { yPercent: 0, scale: 1.1 }, { yPercent: -7, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true } });
+        $$('.ab-facts > div, .ab-lab, .cs-paint, .ab-p p, .ab-bal', abTx).forEach(el => abIn(el, { y: 60, scale: .94, transformOrigin: '0 0' }, .98, .24));
+        return;
       }
-      if (facts) { const a = crossAt(56), b = crossAt(8); tl.fromTo(facts, { opacity: 1 }, { opacity: 0, ease: 'none', immediateRender: false, duration: Math.max(.01, b - a) }, a); }
-      return () => { G.set([abPh, facts].filter(Boolean), { clearProps: 'width,opacity,--portrait-expansion' }); };
+      const top = 96, y0 = () => story.getBoundingClientRect().top + scrollY - top;
+      // the three fact cards fill the room beside the small photo, then the growing photo pushes them into their row
+      const facts = $('[data-ab-facts]', abTx), S0 = .58, now = { k: 1, v: 1 };
+      const put = () => { facts.classList.toggle('sm', now.v < .55); facts.style.setProperty('--k', now.k); facts.style.setProperty('--v', now.v); };
+      const fit = () => {
+        facts.classList.remove('big');
+        const cards = $$(':scope > div', facts), w = facts.offsetWidth, h = facts.offsetHeight, dx = abPh.offsetWidth * (1 - S0);
+        const tall = Math.max(h, Math.min(abPh.offsetHeight * S0, innerHeight - pos(facts) - 24)), pad = parseFloat(getComputedStyle(cards[0]).paddingLeft);
+        const room = cards.map(c => {
+          const r = document.createRange(); r.selectNodeContents($('dd', c));
+          const k = c.offsetWidth / w, tw = r.getBoundingClientRect().width / (G.getProperty($('dd', c), 'scaleX') || 1);
+          return Math.min(((w + dx) * k - pad * 2) * .96 / tw, tall / h, 2.1);
+        });
+        const same = Math.max(1, Math.min(room[0], room[1]));
+        [same, same, Math.max(1, room[2])].forEach((s, i) => cards[i].style.setProperty('--s', s.toFixed(3)));
+        [['--dx', dx], ['--fh', h], ['--dh', tall - h]].forEach(([n, v]) => facts.style.setProperty(n, v + 'px'));
+        facts.classList.toggle('low', tall < 320);
+        facts.classList.add('big');
+      };
+      fit(); put(); ST.addEventListener('refreshInit', fit); ST.addEventListener('refresh', put);
+      G.timeline({ scrollTrigger: { start: 0, end: y0, scrub: .6, invalidateOnRefresh: true } })
+        .fromTo(now, { k: 1 }, { k: 0, ease: 'none', onUpdate: put }, 0)
+        .fromTo(now, { v: 1 }, { v: 0, ease: 'none', duration: .34, onUpdate: put }, 0)
+        .fromTo(card, { scale: S0 }, { scale: 1, ease: 'none' }, 0)
+        .fromTo(img, { scale: 1.3 }, { scale: 1.1, ease: 'none' }, 0)
+        .fromTo($('.mono', card), { opacity: 0 }, { opacity: 1, ease: 'none', duration: .2 }, .25); // too small to read before that
+      const tl = G.timeline({ defaults: { ease: 'power1.out' }, scrollTrigger: { start: 0, end: y0, scrub: .6, invalidateOnRefresh: true } });
+      const grow = (el, y, at, duration) => tl.fromTo(el, { opacity: 0, y, scale: .78, transformOrigin: '0 0' }, { opacity: 1, y: 0, scale: 1, duration }, at);
+      grow($('.ab-lab', abTx), 130, .5, .42);
+      grow($('.cs-paint', abTx), 170, .54, .46);
+      $$('.ab-p p, .ab-bal', abTx).forEach(el => abIn(el, { y: 90 }, .98, .3));
+      $$('.ab-bal li', abTx).forEach((el, i) => abIn(el, { y: 50 + i * 26 }, .96 - i * .03, .3));
+      G.fromTo(img, { yPercent: 0 }, { yPercent: -6, ease: 'none', scrollTrigger: { start: y0, end: () => y0() + Math.max(1, story.offsetHeight - abPh.offsetHeight), scrub: .6, invalidateOnRefresh: true } });
+      return () => { ST.removeEventListener('refreshInit', fit); ST.removeEventListener('refresh', put); facts.classList.remove('big', 'low'); };
     });
+  }
+
+  // About: one principle panel is open. The scroll moves it on while the row holds still,
+  // the mouse or a tap can open another one. A panel tidies its picture when it opens.
+  const prn = $('[data-prn]');
+  if (prn) {
+    const rows = $$('.prn-r', prn), pin = prn.closest('.prn-pin'), len = $('.prn-len', pin);
+    let at = 0, cur = -1, seen = false, hold = null;
+    const open = i => { cur = i; rows.forEach((r, k) => { r.classList.toggle('open', k === i); r.classList.toggle('ok', seen && (k <= at || k === i)); }); };
+    const read = () => {
+      const box = prn.getBoundingClientRect(), left = (len.getBoundingClientRect().bottom - box.bottom) / (len.offsetHeight || 1);
+      const i = Math.round(Math.max(0, Math.min(1, 1 - left)) * (rows.length - 1)), s = box.top < innerHeight * .7;
+      hold = [];
+      if (i !== at || s !== seen) { at = i; seen = s; open(i); }
+    };
+    pin.classList.add('prn-on'); open(0);
+    ST.create({ trigger: pin, start: 'top bottom', end: 'bottom top', onUpdate: read, onRefresh: read });
+    prn.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      // a hand resting on the mouse while scrolling must not steal the open panel
+      if (hold) { if (!hold.length) hold = [e.clientX, e.clientY]; if (Math.hypot(e.clientX - hold[0], e.clientY - hold[1]) < 14) return; hold = null; }
+      const i = rows.indexOf(e.target.closest('.prn-r')); if (i > -1 && i !== cur) open(i);
+    });
+    prn.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && cur !== at) open(at); });
+    prn.addEventListener('click', e => { const i = rows.indexOf(e.target.closest('.prn-r')); if (i > -1 && i !== cur) open(i); });
+  }
+  // About: the career line fills down to the reading height and lights each stop as it passes
+  const cvTl = $('[data-cv-tl]');
+  if (cvTl) {
+    const stops = $$('li', cvTl);
+    cvTl.classList.add('live');
+    G.fromTo('.cv-fill', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: cvTl, start: 'top 68%', end: 'bottom 68%', scrub: .3,
+      onUpdate: s => { const y = s.progress * cvTl.offsetHeight; stops.forEach(li => li.classList.toggle('on', pos(li) - pos(cvTl) + 8 <= y)); } } });
+    $$('.cv-g, li:not(.cv-tools li), .cv-tools ul', cvTl.parentElement).forEach(el => abIn(el, { y: 70 }, .98, .24));
   }
 
   /* ------------------------------------------------------------
@@ -358,25 +467,31 @@
   const csm = $('[data-cs-media]');
   if (csm) G.fromTo($('.cs-mi', csm), { scale: .94 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: csm, start: 'top bottom', end: 'center center', scrub: true } });
   $$('[data-scr]').forEach(f => {
-    const v = $('.scr-v', f), im = $('img', v);
+    const v = $('.scr-v', f), im = $('img', v), fr = $('.scr-f', f);
+    const hold = () => {
+      f.style.setProperty('--hold', '0px');
+      const run = im.offsetHeight - v.clientHeight, way = f.offsetHeight + innerHeight * .4;
+      const h = innerWidth > 1000 && fr.offsetHeight < innerHeight - 120 ? Math.min(innerHeight * 1.6, Math.max(0, run / 3 - way)) : 0;
+      f.style.setProperty('--hold', Math.round(h) + 'px');
+      f.style.setProperty('--top', Math.round((innerHeight + 64 - fr.offsetHeight) / 2) + 'px');
+    };
+    hold(); ST.addEventListener('refreshInit', hold);
     G.to(im, { y: () => -Math.max(0, im.offsetHeight - v.clientHeight), ease: 'none', scrollTrigger: { trigger: f, start: 'top 70%', end: 'bottom 30%', scrub: .6, invalidateOnRefresh: true } });
   });
   $$('[data-paint]').forEach(p => {
-    const ws = $$('.pw', p), n = ws.length;
-    ST.create({ trigger: p, start: 'top 82%', end: 'bottom 48%', scrub: true,
+    const ws = $$('.pw', p), n = ws.length, ab = p.closest('[data-ab-tx]');
+    // on About the words fill only once the text is coming in
+    const from = () => Math.max(innerWidth > 1000 ? abTop() * .6 : 0, pos(p) - innerHeight * .82);
+    ST.create({ trigger: p, start: ab ? from : 'top 82%', end: ab ? () => Math.max(from() + 240, pos(p) + p.offsetHeight - innerHeight * .48) : 'bottom 48%', scrub: true,
       onUpdate: s => { const k = Math.round(s.progress * n); ws.forEach((w, j) => w.classList.toggle('on', j < k)); } });
-  });
-  $$('[data-count]').forEach(b => {
-    const n = +b.dataset.count, o = { v: 0 };
-    b.textContent = '0';
-    ST.create({ trigger: b, start: 'top 85%', once: true, onEnter: () => G.to(o, { v: n, duration: 1.4, ease: 'expo.out', onUpdate: () => { b.textContent = Math.round(o.v); } }) });
   });
 
   /* ------------------------------------------------------------
      12. Footer: reveal from under, letters rise, weight wave
      ------------------------------------------------------------ */
   if (ft) {
-    G.fromTo('.ft-in', { yPercent: -28 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: ft, start: 'top bottom', end: 'bottom bottom', scrub: true } });
+    // the text never moves up by more than the footer's own top padding, so its top edge cannot cut a line
+    G.fromTo('.ft-in', { y: () => -parseFloat(getComputedStyle(ft).paddingTop) * .6 }, { y: 0, ease: 'none', scrollTrigger: { trigger: ft, start: 'top bottom', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
   }
 
   /* ============================================================
@@ -446,7 +561,10 @@
   // floating, tilted image that trails the pointer over a list
   function followPreview(list, rows, pv) {
     if (!pv || !fine || !motion) return;
-    const pims = $$('img', pv); let px = 0, py = 0, sx = 0, sy = 0;
+    const pims = $$('img', pv); let px = 0, py = 0, sx = 0, sy = 0, off = 40;
+    // the pictures load when the list is first pointed at, not with the page
+    const load = () => pims.forEach(im => { if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } });
+    list.addEventListener('pointerenter', load, { once: true });
     rows.forEach(r => r.addEventListener('pointerenter', () => { const n = +r.dataset.i; pims.forEach((im, j) => im.classList.toggle('on', j === n)); }));
     list.addEventListener('pointerenter', e => { sx = px = e.clientX; sy = py = e.clientY; pv.classList.add('on'); });
     list.addEventListener('pointerleave', () => pv.classList.remove('on'));
@@ -454,7 +572,9 @@
     G.ticker.add(() => {
       if (!pv.classList.contains('on') && getComputedStyle(pv).opacity === '0') return;
       const dx = px - sx; sx += dx * .14; sy += (py - sy) * .14;
-      pv.style.transform = `translate3d(${sx + 40}px,${sy - pv.offsetHeight / 2}px,0) rotate(${G.utils.clamp(-8, 8, dx * .05)}deg)`;
+      // near the right edge the picture moves over to the left of the pointer
+      off += ((px + 56 + pv.offsetWidth > innerWidth ? -40 - pv.offsetWidth : 40) - off) * .16;
+      pv.style.transform = `translate3d(${sx + off}px,${sy - pv.offsetHeight / 2}px,0) rotate(${G.utils.clamp(-8, 8, dx * .05)}deg)`;
     });
   }
 
@@ -462,42 +582,48 @@
   function initWork() {
     const grid = $('[data-grid]'), index = $('[data-index]'); if (!grid || !index) return;
     const cards = $$('.wg', grid), rows = $$('.wi', index), chips = $$('.chip[data-f]'), views = $$('.vt button');
-    let f = 'all', busy = false;
+    const all = [...cards, ...rows], count = $('[data-wk-n]');
+    let f = 'all', run = 0;              // run: only the latest click may finish
+    const still = () => { G.killTweensOf(all); all.forEach(x => { x.style.transition = 'none'; }); };
+    const free = me => { if (me === run) all.forEach(x => { x.style.transition = ''; }); };
     const match = el => f === 'all' || el.dataset.tags.split(' ').includes(f);
     const apply = () => {
       cards.forEach(c => { c.hidden = !match(c); });
       rows.forEach(r => { r.hidden = !match(r); });
+      if (count) { const n = cards.filter(match).length; count.textContent = `${n} project${n === 1 ? '' : 's'} shown`; }
       window.ScrollTrigger?.refresh();
     };
     chips.forEach(ch => ch.addEventListener('click', () => {
-      if (busy || ch.dataset.f === f) return;
+      if (ch.dataset.f === f) return;
       f = ch.dataset.f;
       chips.forEach(c => { c.classList.toggle('on', c === ch); c.setAttribute('aria-pressed', String(c === ch)); });
       if (!motion) { apply(); return; }
-      busy = true;
-      [...cards, ...rows].forEach(x => { x.style.transition = 'none'; });
+      const me = ++run;
+      still();
       const shown = (grid.hidden ? rows : cards).filter(x => !x.hidden);
       G.to(shown, { opacity: 0, y: 24, duration: .3, ease: 'power2.in', stagger: .02, onComplete: () => {
         apply();
+        G.set(all, { clearProps: 'transform,opacity' });
         const next = (grid.hidden ? rows : cards).filter(x => !x.hidden);
         next.forEach(x => x.classList.add('in'));
-        G.fromTo(next, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .9, ease: 'expo.out', stagger: .05, clearProps: 'transform,opacity', onComplete: () => { busy = false; [...cards, ...rows].forEach(x => { x.style.transition = ''; }); } });
+        G.fromTo(next, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .9, ease: 'expo.out', stagger: .05, clearProps: 'transform,opacity', onComplete: () => free(me) });
       } });
     }));
     views.forEach(v => v.addEventListener('click', () => {
       const idx = v.dataset.v === 'index';
       views.forEach(b => { b.classList.toggle('on', b === v); b.setAttribute('aria-pressed', String(b === v)); });
+      const me = ++run;
+      if (motion) { still(); G.set(all, { clearProps: 'transform,opacity' }); apply(); }
       grid.hidden = idx; index.hidden = !idx;
       window.ScrollTrigger?.refresh();
       cards.forEach(c => c.classList.add('in'));
       if (motion) {
         const items = (idx ? rows : cards).filter(x => !x.hidden);
-        items.forEach(x => { x.style.transition = 'none'; });
-        G.fromTo(items, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .8, ease: 'expo.out', stagger: .035, clearProps: 'transform,opacity', onComplete: () => items.forEach(x => { x.style.transition = ''; }) });
+        G.fromTo(items, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .8, ease: 'expo.out', stagger: .035, clearProps: 'transform,opacity', onComplete: () => free(me) });
       }
     }));
-    // preview reels play on hover
-    if (fine) cards.forEach(c => {
+    // preview reels play on hover (not for people who asked for less motion)
+    if (fine && !reduce) cards.forEach(c => {
       const v = $('video', c); if (!v) return;
       c.addEventListener('pointerenter', () => {
         if (!v.src) v.src = v.dataset.src;
@@ -515,11 +641,38 @@
     }
   }
 
-  /* Contact form: 4 steps, then opens an email draft (nothing is sent elsewhere) */
+  /* Reels on case pages: play only while on screen, with a pause button.
+     Nothing plays by itself for people who asked for less motion. */
+  function initVideos() {
+    $$('video[data-auto]').forEach(v => {
+      const b = v.nextElementSibling; if (!b || !b.matches('.vbtn')) return;
+      const lab = $('.sr-only', b);
+      let want = !reduce, seen = false;
+      v.removeAttribute('controls'); b.hidden = false;
+      const play = () => { const p = v.play(); p && p.catch(() => {}); };
+      const show = () => { b.classList.toggle('is-on', !v.paused); lab.textContent = v.paused ? 'Play video' : 'Pause video'; };
+      v.addEventListener('play', show); v.addEventListener('pause', show);
+      b.addEventListener('click', () => { want = v.paused; want ? play() : v.pause(); });
+      new IntersectionObserver(es => {
+        seen = es[es.length - 1].isIntersecting;
+        if (!seen) v.pause(); else if (want) play();
+      }, { threshold: .15 }).observe(v);
+      show();
+    });
+  }
+
   // Contact: copy the email address
   function initCopy() {
+    // the current time where Vishnu is, so a visitor knows when a message lands
+    $$('[data-clock]').forEach(t => {
+      try {
+        const f = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: t.dataset.clock });
+        const set = () => { t.textContent = f.format(new Date()); };
+        set(); setInterval(set, 10000);
+      } catch { t.remove(); }
+    });
     $$('[data-copy]').forEach(b => {
-      const lab = $('[data-copy-l]', b); let t;
+      const lab = $('[data-copy-l]', b), say = $('[data-copy-s]'); let t;
       b.addEventListener('click', async () => {
         let ok = false;
         try { await navigator.clipboard.writeText(b.dataset.copy); ok = true; }
@@ -528,8 +681,10 @@
           document.body.appendChild(ta); ta.select(); try { ok = document.execCommand('copy'); } catch (_) {} ta.remove();
         }
         if (!lab) return;
-        lab.textContent = ok ? 'Copied' : 'Press Ctrl+C'; b.classList.toggle('is-done', ok);
-        clearTimeout(t); t = setTimeout(() => { lab.textContent = 'Copy address'; b.classList.remove('is-done'); }, 2200);
+        lab.textContent = ok ? 'Copied' : 'Press Ctrl+C';
+        if (say) say.textContent = ok ? 'Email address copied' : 'Could not copy. Select the address and copy it.';
+        b.classList.toggle('is-done', ok);
+        clearTimeout(t); t = setTimeout(() => { lab.textContent = 'Copy address'; if (say) say.textContent = ''; b.classList.remove('is-done'); }, 2200);
       });
     });
   }

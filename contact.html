@@ -1,30 +1,42 @@
 <!DOCTYPE html>
-<html lang="en" class="ld">
+<html lang="en" class="show-all">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | Let&#x27;s talk — Vishnu MK</title>
   <meta name="description" content="Email Vishnu MK about a product, brand, website or AI video and motion project.">
   <meta name="theme-color" content="#0b0b0b">
+  <link rel="canonical" href="https://vishnu-mk-design.github.io/portfolio/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vishnu MK">
+  <meta property="og:url" content="https://vishnu-mk-design.github.io/portfolio/contact.html">
   <meta property="og:title" content="Contact | Let&#x27;s talk — Vishnu MK">
   <meta property="og:description" content="Email Vishnu MK about a product, brand, website or AI video and motion project.">
-  <meta property="og:image" content="https://vishnu-mk-design.github.io/portfolio/assets/me/portrait.jpg">
+  <meta property="og:image" content="https://vishnu-mk-design.github.io/portfolio/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=e7a5f15d">
-  <link rel="stylesheet" href="pages.css?v=e7a5f15d">
+  <link rel="stylesheet" href="style.css?v=8cf15ad6">
+  <link rel="stylesheet" href="pages.css?v=8cf15ad6">
   <script>
-    (function(){var d=document.documentElement,inside=false;
-      try{inside=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
-      if(inside||matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.remove('ld');}
+    /* html.show-all = everything visible. It is the default without JavaScript, and comes back if the scripts cannot start. */
+    (function(){var c=document.documentElement.classList,skip=false;
+      c.remove('show-all');
+      try{skip=!!document.referrer&&new URL(document.referrer).origin===location.origin;}catch(e){}
+      try{if(sessionStorage.getItem('vmk-in'))skip=true;sessionStorage.setItem('vmk-in','1');}catch(e){}
+      if(!skip&&!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('ld');
       window.__ldr=new Promise(function(r){window.__ldrDone=r;});
-      if(!d.classList.contains('ld'))window.__ldrDone();
+      if(!c.contains('ld'))window.__ldrDone();
+      var all=function(){c.remove('ld');c.add('show-all');window.__ldrDone();};
+      setTimeout(function(){if(!window.__go)all();},4500);
+      addEventListener('error',function(e){if(/main\.js/.test(e.filename||'')&&!c.contains('pg-in'))all();});
       window.__vt=null;
       addEventListener('pagereveal',function(e){var v=e.viewTransition;if(!v)return;window.__vt=v;var n=function(){};v.ready.catch(n);v.finished.catch(n);v.updateCallbackDone&&v.updateCallbackDone.catch(n);});
       addEventListener('pageswap',function(e){var v=e.viewTransition;if(!v)return;var n=function(){};v.ready.catch(n);v.finished.catch(n);});
-      setTimeout(function(){window.__ldrDone();d.classList.remove('ld');},8000);
     })();
   </script>
 </head>
@@ -40,13 +52,13 @@
       </div>
     </div>
   </div>
-  <div class="gblur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="gblur" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="cur" aria-hidden="true"><span></span></div>
 
   <header class="hd" id="hd">
     <div class="hd-in wrap">
       <a class="logo" href="index.html" aria-label="Vishnu MK, home">
-        <img src="assets/me/portrait-cutout-768.webp" alt="" width="34" height="34">
+        <img src="assets/me/avatar-96.webp" alt="" width="34" height="34">
         <span>Vishnu</span>
       </a>
       <div class="hd-st" aria-hidden="true">
@@ -57,17 +69,18 @@
         <a href="work.html">Work</a>
         <a href="services.html">Services</a>
         <a href="about.html">About</a>
+        <a href="playground.html">Playground</a>
       </nav>
       <a class="btn acc sm" href="contact.html">Start a project <span class="ic"><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
       <button class="mb" type="button" aria-expanded="false" aria-controls="mnav"><span></span><b>Menu</b></button>
     </div>
   </header>
   <div class="mnav" id="mnav" data-lenis-prevent inert>
-    <ul><li><a class="big" href="index.html" style="--i:0"><i>01</i>Home</a></li><li><a class="big" href="work.html" style="--i:1"><i>02</i>Work</a></li><li><a class="big" href="services.html" style="--i:2"><i>03</i>Services</a></li><li><a class="big" href="about.html" style="--i:3"><i>04</i>About</a></li><li><a class="big" href="contact.html" style="--i:4"><i>05</i>Contact</a></li></ul>
+    <ul><li><a class="big" href="index.html" style="--i:0"><i>01</i>Home</a></li><li><a class="big" href="work.html" style="--i:1"><i>02</i>Work</a></li><li><a class="big" href="services.html" style="--i:2"><i>03</i>Services</a></li><li><a class="big" href="about.html" style="--i:3"><i>04</i>About</a></li><li><a class="big" href="playground.html" style="--i:4"><i>05</i>Playground</a></li><li><a class="big" href="contact.html" style="--i:5"><i>06</i>Contact</a></li></ul>
     <div class="mnav-f"><a href="mailto:vishnu46mk@gmail.com">vishnu46mk@gmail.com</a><span><i class="dot"></i>Available for work</span></div>
   </div>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <section class="pg ct" aria-labelledby="pg-h">
       <div class="wrap">
@@ -81,18 +94,19 @@
           <a class="ct-mail" href="mailto:vishnu46mk@gmail.com">vishnu46mk@gmail.com</a>
           <div class="ct-acts">
             <a class="btn acc lg" href="mailto:vishnu46mk@gmail.com">Write an email <span class="ic"><svg viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6"/></svg><svg viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6"/></svg></span></a>
-            <button class="ct-copy" type="button" data-copy="vishnu46mk@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span data-copy-l>Copy address</span></button>
+            <button class="ct-copy" type="button" data-copy="vishnu46mk@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg><span data-copy-l>Copy address</span></button><span class="sr-only" role="status" data-copy-s></span>
           </div>
         </div>
 
         <div class="ct-info">
-          <div class="rv"><span class="mono">Elsewhere</span><ul>
-            <li><a class="u" href="https://www.linkedin.com/in/vishnu-mk-a056a72b9/" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a class="u" href="https://www.behance.net/vishnu_mk" target="_blank" rel="noopener">Behance</a></li>
-            <li><a class="u" href="https://www.instagram.com/vishmk_design/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
-          <div class="rv"><span class="mono">Based in</span><p>Pollachi, Tamil Nadu, India<small>India Standard Time (UTC+5:30)</small></p></div>
-          <div class="rv"><span class="mono">Currently</span><p>UI/UX Designer at Arijentek Solutions<small>Open to new projects and conversations</small></p></div>
-          <div class="rv ct-cv"><a class="btn light" href="assets/Vishnu-MK-Resume.pdf?v=fcfaa959a321" download>Download résumé (PDF) <span class="ic"><svg viewBox="0 0 14 14"><path d="M7 1v12M2 8l5 5 5-5"/></svg><svg viewBox="0 0 14 14"><path d="M7 1v12M2 8l5 5 5-5"/></svg></span></a></div>
+          <div class="ct-so"><h2>Elsewhere</h2><ul>
+            <li><a href="https://www.linkedin.com/in/vishnu-mk-a056a72b9/" target="_blank" rel="noopener"><svg class="so" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.300 3.700a1.900 1.900 0 1 1-3.800 0 1.900 1.900 0 0 1 3.800 0ZM1.750 7.600h3.300V20.500h-3.300ZM7.700 7.600h3.160v1.760h.05c.44-.83 1.520-1.710 3.120-1.710 3.340 0 3.960 2.200 3.960 5.060V20.500H14.700v-6.900c0-1.650-.03-2.770-1.700-2.770-1.700 0-2 1.330-2 2.680V20.500H7.700Z" transform="translate(1.600 -.1)"/></svg><b>LinkedIn</b><small>Vishnu MK</small><svg class="go" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a></li>
+            <li><a href="https://www.behance.net/vishnu_mk" target="_blank" rel="noopener"><svg class="so" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.681-1.786Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.617h3.293ZM21.62 5.122h-5.976v1.527h5.976V5.122Z" fill-rule="evenodd"/></svg><b>Behance</b><small>vishnu_mk</small><svg class="go" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a></li>
+            <li><a href="https://www.instagram.com/vishmk_design/" target="_blank" rel="noopener"><svg class="so" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.200"/><circle cx="12" cy="12" r="4.200"/></g><circle cx="17.200" cy="6.800" r="1.300"/></svg><b>Instagram</b><small>@vishmk_design</small><svg class="go" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a></li>
+          </ul></div>
+          <div class="ct-in"><h2>Based in<time data-clock="Asia/Kolkata"></time></h2><p>Pollachi, Tamil Nadu, India<small>India Standard Time (UTC+5:30)</small></p></div>
+          <div class="ct-in"><h2>Currently</h2><p>UI/UX Designer at Arijentek Solution<small>Open to new projects and conversations</small></p></div>
+          <div class="ct-in ct-cv"><h2>Résumé</h2><p>Experience, education and tools in one file</p><a class="btn light" href="assets/Vishnu-MK-Resume.pdf?v=fcfaa959a321" download>Download résumé (PDF) <span class="ic"><svg viewBox="0 0 14 14"><path d="M7 1v12M2 8l5 5 5-5"/></svg><svg viewBox="0 0 14 14"><path d="M7 1v12M2 8l5 5 5-5"/></svg></span></a><i class="ct-sheet" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i></div>
         </div>
       </div>
     </section>
@@ -120,7 +134,7 @@
             <p class="ft-av"><i class="dot"></i>Available for work</p>
             <p class="ft-mu">Pollachi, Tamil Nadu · Working with teams anywhere</p>
           </div>
-          <div><h4>Site</h4><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+          <div><h4>Site</h4><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="playground.html">Playground</a></li><li><a href="contact.html">Contact</a></li></ul></div>
           <div><h4>Services</h4><ul><li><a href="services.html#ui-ux">UI/UX design</a></li><li><a href="services.html#branding">Branding</a></li><li><a href="services.html#ai-video-motion">AI video &amp; motion</a></li><li><a href="services.html#ai-development">AI development</a></li><li><a href="services.html#web-design">Web design</a></li></ul></div>
           <div><h4>Follow</h4><ul><li><a href="https://www.linkedin.com/in/vishnu-mk-a056a72b9/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/vishnu_mk" target="_blank" rel="noopener">Behance</a></li><li><a href="https://www.instagram.com/vishmk_design/" target="_blank" rel="noopener">Instagram</a></li><li><a href="assets/Vishnu-MK-Resume.pdf?v=fcfaa959a321" target="_blank" rel="noopener">Résumé (PDF)</a></li></ul></div>
         </div>
@@ -136,7 +150,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="main.js?v=e7a5f15d" defer></script>
-  <script src="fx.js?v=e7a5f15d" defer></script>
+  <script src="main.js?v=8cf15ad6" defer></script>
+  <script src="fx.js?v=8cf15ad6" defer></script>
 </body>
 </html>
