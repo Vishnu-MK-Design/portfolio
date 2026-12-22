@@ -144,6 +144,10 @@
   initFooterWord();
   initWork();
   initCopy();
+  $('[data-top]')?.addEventListener('click', () => {
+    if (window.lenis) window.lenis.scrollTo(0, { duration: 1.6 });
+    else scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
   addEventListener('scroll', onScrollUI, { passive: true });
   onScrollUI();
 
@@ -187,7 +191,6 @@
     history.replaceState(null, '', id === '#top' ? location.pathname : id);
     scrollToEl(t);
   }));
-  $('[data-top]')?.addEventListener('click', () => lenis ? lenis.scrollTo(0, { duration: 1.6 }) : scrollTo({ top: 0, behavior: 'smooth' }));
   new ResizeObserver(() => { clearTimeout(window.__rz); window.__rz = setTimeout(() => ST.refresh(), 160); }).observe($('main'));
 
   /* ------------------------------------------------------------
@@ -253,7 +256,7 @@
   if (ahw) {
     const hero = heroEl, box = $('[data-box]'), panel = $('[data-panel]');
     const nameEl = $('[data-name]'), cut = $('[data-cut]'), logo = $('.ah-logo');
-    const wide = () => innerWidth > 900;
+    const wide = () => matchMedia('(min-width: 1001px)').matches;
     const fitName = () => {
       const left = parseFloat(getComputedStyle(logo).left) || 24;
       const gap = parseFloat(getComputedStyle(panel).right) || 12;
@@ -268,7 +271,7 @@
     addEventListener('resize', fitName);
     let mx = 0, hx = 0;
     addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; });
-    G.ticker.add(() => { hx += (mx - hx) * .06; if (wide() && cut) cut.style.transform = `translateX(${hx * 14}px)`; });
+    if (fine) G.ticker.add(() => { hx += (mx - hx) * .06; if (cut) cut.style.transform = wide() ? `translateX(${hx * 14}px)` : ''; });
     Promise.all([document.fonts ? document.fonts.ready : 0, Promise.race([window.__ldr, new Promise(r => setTimeout(r, 7000))])]).then(() => {
       fitName();
       const show = () => requestAnimationFrame(() => ahw.classList.add('is-in'));
@@ -381,15 +384,30 @@
      ============================================================ */
   function initMenu() {
     const b = $('.mb'), m = $('#mnav'); if (!b || !m) return;
+    const links = $$('a', m);
+    const controls = [b, ...links];
+    const background = $$('main, footer, .skip');
     const set = v => {
       doc.classList.toggle('m-open', v); b.setAttribute('aria-expanded', String(v));
       $('b', b).textContent = v ? 'Close' : 'Menu';
+      m.inert = !v;
+      background.forEach(el => { el.inert = v; });
       v ? window.lenis?.stop() : window.lenis?.start();
     };
     b.addEventListener('click', () => set(!doc.classList.contains('m-open')));
-    $$('a', m).forEach(a => a.addEventListener('click', () => set(false)));
-    addEventListener('keydown', e => { if (e.key === 'Escape' && doc.classList.contains('m-open')) { set(false); b.focus(); } });
-    addEventListener('resize', () => { if (innerWidth > 1000 && doc.classList.contains('m-open')) set(false); });
+    links.forEach(a => a.addEventListener('click', () => set(false)));
+    addEventListener('keydown', e => {
+      if (!doc.classList.contains('m-open')) return;
+      if (e.key === 'Escape') { set(false); b.focus(); }
+      if (e.key !== 'Tab') return;
+      const current = controls.indexOf(document.activeElement);
+      if (current === -1 || (e.shiftKey ? current === 0 : current === controls.length - 1)) {
+        e.preventDefault();
+        (e.shiftKey ? controls.at(-1) : b).focus();
+      }
+    });
+    const desktop = matchMedia('(min-width: 1001px)');
+    desktop.addEventListener('change', e => { if (e.matches && doc.classList.contains('m-open')) set(false); });
   }
 
   function initIndex() {
@@ -488,11 +506,13 @@
       c.addEventListener('pointerleave', () => { c.classList.remove('play'); v.pause(); });
     });
     // index rows: dim others, show the floating preview
-    rows.forEach(r => {
-      r.addEventListener('pointerenter', () => { index.classList.add('hov'); rows.forEach(x => x.classList.toggle('act', x === r)); });
-    });
-    index.addEventListener('pointerleave', () => { index.classList.remove('hov'); rows.forEach(x => x.classList.remove('act')); });
-    if (hasG) followPreview(index, rows, $('.wprev'));
+    if (fine) {
+      rows.forEach(r => {
+        r.addEventListener('pointerenter', () => { index.classList.add('hov'); rows.forEach(x => x.classList.toggle('act', x === r)); });
+      });
+      index.addEventListener('pointerleave', () => { index.classList.remove('hov'); rows.forEach(x => x.classList.remove('act')); });
+      if (hasG) followPreview(index, rows, $('.wprev'));
+    }
   }
 
   /* Contact form: 4 steps, then opens an email draft (nothing is sent elsewhere) */
@@ -685,7 +705,7 @@
     const hero = heroEl; if (!hero) return;
     const nameEl = $('[data-name]'), panel = $('[data-panel]');
     const fit = () => {
-      const wideNow = innerWidth > 900;
+      const wideNow = matchMedia('(min-width: 1001px)').matches;
       const avail = wideNow ? hero.clientWidth - panel.offsetWidth - 40 : $('[data-box]').clientWidth;
       nameEl.style.fontSize = '100px';
       const r = nameEl.getBoundingClientRect();
