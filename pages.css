@@ -192,17 +192,24 @@ html.pg-in .pg-fade { opacity: 1; transform: none; }
 .cs-res .cs-list { margin-top: 20px; }
 .cs-res p.sub { margin-top: 20px; max-width: 62ch; color: var(--ink-2); }
 .cs-out { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.cs-next { display: block; position: relative; overflow: hidden; isolation: isolate; margin: clamp(80px, 9vw, 150px) 10px clamp(60px, 6vw, 100px); min-height: min(78svh, 720px); border-radius: var(--r-1); color: #fff; background: #111; }
-.cs-next img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--ease); }
-.cs-next::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.76) 0%, rgba(0,0,0,.62) 11%, rgba(0,0,0,.05) 38%, rgba(0,0,0,.78) 100%); }
-.cs-next:hover img { transform: scale(1.05); }
-.cs-next-in { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(20px, 2.6vw, 40px); }
+.cs-next { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin: clamp(80px, 9vw, 150px) 10px clamp(60px, 6vw, 100px); padding: 10px; border-radius: var(--r-1); color: #0b0b0b; background: #e6e6e1; transition: background-color .3s var(--ease); }
+.cs-next-im { grid-column: 2; grid-row: 1; overflow: hidden; aspect-ratio: 16 / 10; border-radius: calc(var(--r-1) - 10px); background: #fff; }
+.cs-next img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.cs-next:hover { background: #dededb; }
+.cs-next:hover img { transform: scale(1.02); }
+.cs-next-in { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: clamp(14px, 1.8vw, 28px) clamp(20px, 2.6vw, 40px) clamp(14px, 1.8vw, 28px) clamp(14px, 1.8vw, 28px); }
 .cs-next-top { display: flex; justify-content: space-between; }
-.cs-next h2 { font: 640 clamp(3.4rem, 1rem + 9vw, 12rem)/.84 var(--f); letter-spacing: -.075em; }
-.cs-next-b { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-top: 16px; }
+.cs-next h2 { font: 640 clamp(2.6rem, .6rem + 5vw, 6.4rem)/.92 var(--f); letter-spacing: -.06em; }
+.cs-next-b { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-top: 20px; }
 .cs-next-b .ic { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--acc); transition: transform .6s var(--ease); }
 .cs-next-b .ic svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.7; }
 .cs-next:hover .cs-next-b .ic { transform: rotate(-45deg); }
+@media (max-width: 800px) {
+  .cs-next { grid-template-columns: minmax(0, 1fr); padding: 6px; }
+  .cs-next-im { grid-column: 1; border-radius: calc(var(--r-1) - 6px); }
+  .cs-next-in { grid-row: 2; gap: 22px; padding: 18px 12px 12px; }
+  .cs-next-b .ic { width: 52px; height: 52px; }
+}
 .cs-demo { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; padding: clamp(22px, 2.6vw, 36px); border-radius: var(--r-1); background: linear-gradient(160deg, #1d1d1d, #080808); color: #fff; }
 .cs-demo p { color: rgba(255,255,255,.7); max-width: 52ch; }
 
@@ -628,6 +635,17 @@ html.ap-on [data-ap="line"]:not(.ap-in) { clip-path: inset(-60px calc(100% + 60p
 .mc-o:hover .mc-plus, .mc-o:focus-visible .mc-plus { transform: rotate(90deg); background: var(--acc); }
 .mc-o:hover .mc-plus::before, .mc-o:hover .mc-plus::after, .mc-o:focus-visible .mc-plus::before, .mc-o:focus-visible .mc-plus::after { background: #fff; }
 .cs-gal > figure.mc > .mc-d { display: none; }
+/* a card with a clip: it lies over the still and fades in once it plays */
+.mc-v, .mc-v .im { position: relative; }
+.mc-v .im video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; opacity: 0; transition: opacity .6s var(--ease), transform 1.2s var(--ease); }
+.mc-v .im video.on { opacity: 1; }
+/* the pause button lies beside the card button, so the card keeps its hover look while the pointer is on it */
+.mc-v:hover .im :is(img, video) { transform: scale(1.02); }
+.mc-v:hover .mc-o { background: #dededb; }
+@media (hover: hover) {
+  .mc-v:hover .mc-o { box-shadow: var(--sh-lg); transform: translateY(-3px); }
+  .mc-v:hover > .vbtn { translate: 0 -3px; }
+}
 
 dialog.mcm { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; color: var(--ink); background: rgba(8,8,8,0); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); transition: background-color .45s var(--ease), backdrop-filter .45s var(--ease), -webkit-backdrop-filter .45s var(--ease); overscroll-behavior: contain; }
 dialog.mcm[open] { display: grid; place-items: center; }
@@ -636,6 +654,7 @@ dialog.mcm.on { background: rgba(8,8,8,.58); -webkit-backdrop-filter: blur(6px);
 .mcm-p { position: relative; width: min(100%, max(var(--cw, 0px), min(1360px, max(460px, 76svh * var(--ar, 1.6)), max(768px, var(--nw, 1240) * 1px)))); max-height: calc(100svh - 32px); overflow: auto; padding: 4px; border-radius: 18px; background: #fff; box-shadow: 0 50px 100px -40px rgba(0,0,0,.55); transform-origin: 0 0; scrollbar-width: thin; }
 .mcm-im { overflow: hidden; border-radius: 14px; background: var(--paper-2); }
 .mcm-im img { display: block; width: 100%; height: auto; }
+.mcm-im video { display: block; width: 100%; aspect-ratio: var(--ar, 1.6); object-fit: cover; }   /* the still's shape, so nothing moves when the clip loads */
 .mcm-tx { display: grid; gap: 8px; padding: 18px 18px 16px; }
 .mcm-tx h3 { font-size: clamp(20px, 1.6vw, 24px); font-weight: 620; letter-spacing: -.025em; }
 .mcm-tx p { color: var(--ink-2); font-size: 15.5px; line-height: 1.55; max-width: 62ch; }
@@ -798,6 +817,8 @@ html { overflow-x: clip; }
 .vbtn .i-pa, .vbtn.is-on .i-pl { opacity: 0; }
 .vbtn .i-pl, .vbtn.is-on .i-pa { opacity: 1; }
 .vbtn path { transition: opacity .25s var(--ease); }
+/* on a card: 12px in from the bottom right corner of the picture (--r = its height / width), however tall the title bar is */
+.mc-v > .vbtn { top: 0; right: 17px; bottom: auto; margin-top: calc((100% - 10px) * var(--r) + 5px - 56px); transition: background-color .3s var(--ease), transform .45s var(--ease), translate .5s var(--ease); }
 
 /* Hero: the small line wraps short, so it never reaches the T-shirt */
 .ah-trust p { max-width: 148px; }
@@ -866,6 +887,7 @@ html.show-all .scr-v img { position: static; }
 html.show-all :is(.ldr, .gblur, .cur, .mb, .pm, .mc-plus, .wk-bar, .ct-copy, .cl-cap) { display: none; }
 html.show-all .cs-gal > figure.mc > .mc-d { display: block; padding: 8px 16px 0; }
 html.show-all .mc-o { cursor: default; }
+html.show-all :is(.mc-v > .vbtn, .mc-v .im video) { display: none; }
 html.show-all .ft-word { --fw: 21.5vw; }
 @media (max-width: 1000px) { html.show-all .ah-name { font-size: 32vw; } }
 

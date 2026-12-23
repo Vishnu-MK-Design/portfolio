@@ -642,12 +642,14 @@
   }
 
   /* Reels on case pages: play only while on screen, with a pause button.
-     Nothing plays by itself for people who asked for less motion. */
+     Nothing plays by itself for people who asked for less motion.
+     A clip on a picture card lies over its still, and rests while the card's popup is open (fx.js). */
   function initVideos() {
     $$('video[data-auto]').forEach(v => {
-      const b = v.nextElementSibling; if (!b || !b.matches('.vbtn')) return;
+      const card = v.closest('[data-mc]');
+      const b = card ? $('.vbtn', card) : v.nextElementSibling; if (!b || !b.matches('.vbtn')) return;
       const lab = $('.sr-only', b);
-      let want = !reduce, seen = false;
+      let want = !reduce, seen = false, held = false;
       v.removeAttribute('controls'); b.hidden = false;
       const play = () => { const p = v.play(); p && p.catch(() => {}); };
       const show = () => { b.classList.toggle('is-on', !v.paused); lab.textContent = v.paused ? 'Play video' : 'Pause video'; };
@@ -655,9 +657,16 @@
       b.addEventListener('click', () => { want = v.paused; want ? play() : v.pause(); });
       new IntersectionObserver(es => {
         seen = es[es.length - 1].isIntersecting;
-        if (!seen) v.pause(); else if (want) play();
+        if (!seen) v.pause(); else if (want && !held) play();
       }, { threshold: .15 }).observe(v);
       show();
+      if (!card) return;
+      v.addEventListener('playing', () => v.classList.add('on'));   // until then the still shows
+      // no source works: it is a plain picture card again
+      v.addEventListener('error', e => { if (e.target === v || e.target === v.lastElementChild) { want = false; v.remove(); b.remove(); } }, true);
+      if (!reduce) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); v.preload = 'auto'; } }, { rootMargin: '300px' }).observe(v);
+      card.addEventListener('mc-open', e => { held = true; if (!want) e.detail.play = false; v.pause(); });
+      card.addEventListener('mc-close', () => { held = false; if (want && seen) play(); });
     });
   }
 

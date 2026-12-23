@@ -95,10 +95,11 @@
     dlg.innerHTML = '<div class="mcm-p"><button class="mcm-x" type="button" aria-label="Close"></button>' +
       '<div class="mcm-im"><img alt=""></div><div class="mcm-tx"><h3 id="mcm-h"></h3><p></p></div></div>';
     document.body.appendChild(dlg);
-    const panel = $('.mcm-p', dlg), img = $('img', dlg), title = $('h3', dlg), text = $('p', dlg);
+    const panel = $('.mcm-p', dlg), box = $('.mcm-im', dlg), img = $('img', dlg), title = $('h3', dlg), text = $('p', dlg);
     const EASE = 'cubic-bezier(.22, 1, .36, 1)';
     const root = document.documentElement;
     let cur = null, anim = null, closing = false;
+    let film = null, plays = false;   // the clip in the popup, and whether it started by itself
 
     // FLIP: the panel starts exactly over the card (uniform scale, bottom clipped) and settles
     const fromCard = card => {
@@ -108,6 +109,27 @@
       return { transform: `translate(${c.left - r.left}px, ${c.top - r.top}px) scale(${s})`, clipPath: `inset(0px 0px ${cut}px 0px round ${18 / s}px)` };
     };
     const settled = { transform: 'none', clipPath: 'inset(0px 0px 0px 0px round 18px)' };
+
+    // a card with a clip: the popup plays the same file, from the moment the card had reached
+    const showFilm = (card, clip) => {
+      const ask = { play: !reduce };
+      card.dispatchEvent(new CustomEvent('mc-open', { detail: ask }));   // main.js pauses the card, and says no if the visitor had paused it
+      const v = document.createElement('video'), at = clip.currentTime;
+      const fits = $$('source', clip).find(s => !s.media || matchMedia(s.media).matches);
+      v.muted = v.loop = v.playsInline = v.controls = true; v.preload = 'auto'; v.poster = img.src;
+      v.setAttribute('aria-label', title.textContent + ', silent video');
+      if (at) v.addEventListener('loadedmetadata', () => { v.currentTime = at; }, { once: true });
+      v.addEventListener('error', () => { if (film === v) v.replaceWith(img); });
+      v.src = clip.currentSrc || fits.src;
+      film = v; plays = ask.play;
+      box.replaceChildren(v);
+    };
+    const dropFilm = () => {
+      if (!film) return;
+      const v = film; film = null;
+      v.pause(); v.removeAttribute('src'); v.load();
+      box.replaceChildren(img);
+    };
 
     const open = card => {
       if (dlg.open) return;
@@ -119,7 +141,10 @@
       img.src = im.currentSrc || im.src; img.alt = im.alt;
       title.textContent = $('.mc-bar b', card).textContent;
       text.textContent = $('.mc-d', card).textContent;
+      const clip = $('.im video', card);
+      if (clip) showFilm(card, clip);
       dlg.showModal();
+      if (film && plays) film.play().catch(() => {});
       panel.scrollTop = 0;
       root.classList.add('mc-open'); window.lenis?.stop();
       requestAnimationFrame(() => dlg.classList.add('on'));
@@ -136,11 +161,17 @@
       anim?.cancel(); anim = null;
       dlg.classList.remove('on');
       root.classList.remove('mc-open'); window.lenis?.start();
-      if (card) { card.style.visibility = ''; $('.mc-o', card).focus({ preventScroll: true }); }
+      dropFilm();
+      if (card) { card.style.visibility = ''; $('.mc-o', card).focus({ preventScroll: true }); card.dispatchEvent(new CustomEvent('mc-close')); }
     });
     const close = () => {
       if (!dlg.open || closing) return;
       dlg.classList.remove('on');
+      if (film) {
+        film.pause();
+        const clip = $('.im video', cur);   // the card goes on from the picture the popup ends on
+        if (clip && plays && film.readyState) clip.currentTime = film.currentTime;
+      }
       if (reduce || !cur) { dlg.close(); return; }
       closing = true;
       panel.scrollTop = 0;
