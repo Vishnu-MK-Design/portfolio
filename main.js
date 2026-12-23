@@ -175,7 +175,7 @@
   initFooterWord();
   initWork();
   initCopy();
-  initVideos();
+  initVideos(); initFilms();
   $('[data-top]')?.addEventListener('click', () => {
     if (window.lenis) window.lenis.scrollTo(0, { duration: 1.6 });
     else scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
@@ -658,6 +658,30 @@
         if (!seen) v.pause(); else if (want) play();
       }, { threshold: .15 }).observe(v);
       show();
+    });
+  }
+
+  /* Logo animations: play once when on screen and rest on the finished logo; click to play again.
+     With reduced motion, or if the video cannot start, the still logo stays and the button plays it. */
+  function initFilms() {
+    $$('[data-film]').forEach(f => {
+      const v = $('video', f), b = $('button', f); let ended = false, asked = !reduce;
+      if (reduce) f.classList.add('still');
+      b.hidden = false; v.muted = true;
+      const load = () => { if (!v.getAttribute('src')) v.src = v.dataset.src; };
+      const play = () => {
+        load(); const p = v.play();
+        p && p.then(() => f.classList.remove('still')).catch(e => { if (e.name !== 'AbortError') { asked = false; f.classList.add('still'); } });
+      };
+      v.addEventListener('playing', () => f.classList.add('playing'));
+      v.addEventListener('pause', () => f.classList.remove('playing'));
+      v.addEventListener('ended', () => { ended = true; f.classList.remove('playing'); });
+      v.addEventListener('error', () => f.classList.add('still'));
+      f.addEventListener('click', () => { load(); asked = true; ended = false; v.currentTime = 0; play(); });
+      if (!reduce) new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); load(); v.preload = 'auto'; } }, { rootMargin: '700px' }).observe(f);
+      Promise.resolve(window.__ldr).then(() => wait(750)).then(() => new IntersectionObserver(es => {
+        if (!es[es.length - 1].isIntersecting) v.pause(); else if (asked && !ended) play();
+      }, { threshold: .4 }).observe(f));
     });
   }
 

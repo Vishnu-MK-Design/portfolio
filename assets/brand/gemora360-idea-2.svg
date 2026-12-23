@@ -1,0 +1,17 @@
+<svg width="201.41" height="199.19" viewBox="1.25 2.44 201.41 199.19" fill="none" xmlns="http://www.w3.org/2000/svg"><mask id="gemora360-mark-light-1" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="205" height="205">
+<circle cx="102.001" cy="102.001" r="102.001" fill="white"/>
+</mask><defs>
+<radialGradient id="gemora360-mark-light-2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(77.8274 85.1959) rotate(68.1986) scale(65.0894)">
+<stop stop-color="#F0C36B"/>
+<stop offset="1" stop-color="#D89B37"/>
+</radialGradient>
+<radialGradient id="gemora360-mark-light-3" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(77.8274 85.1959) rotate(68.1986) scale(65.0894)">
+<stop stop-color="#F0C36B"/>
+<stop offset="1" stop-color="#D89B37"/>
+</radialGradient>
+</defs><g opacity=".16"><g mask="url(#gemora360-mark-light-1)">
+<circle cx="226.996" cy="217.559" r="102.001" fill="#1D3D73"/>
+<circle cx="-20.6361" cy="-15.3332" r="102.001" fill="#1D3D73"/>
+<circle cx="-20.6361" cy="217.559" r="102.001" fill="#1D3D73"/>
+<circle cx="226.996" cy="-15.3332" r="102.001" fill="#1D3D73"/>
+</g></g><path d="M102.419 102.059L75.6445 75.2432L18.8674 102.059H102.419Z" fill="#D89B37"/><path d="M75.6445 75.2432L102.419 102.059L101.822 18.8652L75.6445 75.2432Z" fill="#F0C36B"/><path d="M102.419 102.059L129.194 75.2432L101.822 18.8652L102.419 102.059Z" fill="#D89B37"/><path d="M129.194 75.2432L102.419 102.059H185.135L129.194 75.2432Z" fill="#F0C36B"/><path d="M102.419 102.059L129.194 128.874L185.135 102.059H102.419Z" fill="#D89B37"/><path d="M129.194 128.874L102.419 102.059L101.822 185.132L129.194 128.874Z" fill="#F0C36B"/><path d="M102.419 102.059L75.6445 128.874L101.822 185.132L102.419 102.059Z" fill="#D89B37"/><path d="M75.6445 128.874L102.419 102.059H18.8674L75.6445 128.874Z" fill="#F0C36B"/><g opacity=".16"><path d="M102.001 58.3691L116.193 87.8079L145.631 102L116.193 116.191L102.001 145.63L87.8094 116.191L58.3706 102L87.8094 87.8079L102.001 58.3691Z" fill="url(#gemora360-mark-light-2)"/></g><g opacity=".16"><path d="M102.001 58.3691L116.193 87.8079L145.631 102L116.193 116.191L102.001 145.63L87.8094 116.191L58.3706 102L87.8094 87.8079L102.001 58.3691Z" fill="url(#gemora360-mark-light-3)"/></g></svg>
